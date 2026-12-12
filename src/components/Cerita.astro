@@ -124,31 +124,35 @@ const sungai = [
     .st__daun :global(img) { display: block; width: 100%; height: auto; filter: drop-shadow(0 7px 5px rgb(48 41 34 / 0.35)); }
 
     :global(.js) .b { position: absolute; inset: 0 auto 0 0; display: block; }
-    :global(.js) .b .b__w { position: absolute; top: 58svh; left: var(--gutter); width: calc(100vw - var(--gutter) * 2); gap: var(--s3); }
-    :global(.js) .b .b__m { position: absolute; top: calc(var(--header-slim) + 3svh); left: var(--gutter); width: calc(100vw - var(--gutter) * 2); }
-    :global(.js) .b .b__m .ph { aspect-ratio: auto; max-height: none; height: 38svh; }
+    :global(.js) .b .b__w { position: absolute; top: calc(var(--header-slim) + 4svh); left: var(--gutter); width: calc(100vw - var(--gutter) * 2); gap: var(--s3); }
+    :global(.js) .b .b__m { position: absolute; }
+    :global(.js) .b1 .b__m { top: 52svh; left: 40vw; width: calc(60vw - var(--gutter)); }
+    :global(.js) .b3 .b__m { top: 46svh; left: var(--gutter); width: calc(100vw - var(--gutter) * 2); }
+    :global(.js) .b .b__m .ph { aspect-ratio: auto; max-height: none; height: 42svh; }
+    :global(.js) .b3 .b__m .ph { height: min(36svh, 72vw); }
     :global(.js) .b figcaption { position: absolute; right: 8px; bottom: 6px; margin: 0; color: var(--cream); text-shadow: 0 1px 4px rgb(0 0 0 / 0.8); }
     :global(.js) .b2 { left: 100vw; width: 130vw; }
     :global(.js) .b3 { left: 230vw; width: 100vw; }
     :global(.js) .b__h { display: block; }
     :global(.js) .hid { position: absolute; top: calc(var(--y) * 1svh); left: calc(var(--x) * 1vw); width: calc(var(--w) * 1vw); translate: calc(-50% + var(--g, 0) * 5vw) -50%; will-change: translate; }
-    .hid--0 { --x: 28; --y: 32; --w: 46; }
-    .hid--1 { --x: 70; --y: 39; --w: 40; }
-    .hid--2 { --x: 111; --y: 31; --w: 48; }
+    .hid--0 { --x: 28; --y: 55; --w: 56; }
+    .hid--1 { --x: 72; --y: 70; --w: 46; }
+    .hid--2 { --x: 112; --y: 53; --w: 54; }
     /* Foto bergeser di dalam bingkainya, dan bingkai meja terbuka saat tiba */
     :global(.js) .b__in { width: 116%; margin-left: -8%; transform: translateX(calc(var(--g, 0) * 7%)); will-change: transform; }
     :global(.js) .b__buka { clip-path: inset(calc((1 - var(--t, 0)) * 26%) calc((1 - var(--t, 0)) * 34%)); }
 
     /* HP pendek: semua dirapatkan supaya teks tidak terpotong */
     @media (max-width: 599px) and (max-height: 740px) {
-      :global(.js) .b .b__w { top: 54svh; gap: var(--s2); }
-      :global(.js) .b .b__m .ph { height: 34svh; }
+      :global(.js) .b .b__w { top: calc(var(--header-slim) + 2svh); gap: var(--s2); }
+      :global(.js) .b1 .b__m .ph { height: 40svh; }
+      :global(.js) .b1 .b__m { top: 54svh; }
       .b h2, .b h3 { font-size: 2rem; }
       .b__p { font-size: 1rem; line-height: 1.5; }
     }
     @media (min-width: 600px) and (max-width: 899px) {
-      :global(.js) .b .b__w { top: 60svh; gap: var(--s5); }
-      :global(.js) .b .b__m .ph { height: 44svh; }
+      :global(.js) .b .b__w { gap: var(--s5); }
+      :global(.js) .b3 .b__m .ph { height: 42svh; }
       .b h2, .b h3 { font-size: clamp(3rem, 8.4vw, 4.5rem); }
       .b__p { font-size: 1.25rem; }
       .hid__n { font-size: 1.75rem; }

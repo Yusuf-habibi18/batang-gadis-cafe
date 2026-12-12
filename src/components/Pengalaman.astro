@@ -84,11 +84,18 @@ const rooms = [
     .rm__n { top: auto; bottom: 100%; right: auto; left: 0; font-size: 6rem; margin-bottom: -0.1em; position: relative; bottom: auto; }
   }
   /* Panel bertumpuk hanya bila layarnya cukup tinggi untuk memuat satu panel utuh. */
-  @media (min-width: 900px) and (min-height: 680px) {
+  @media (min-width: 900px) and (min-height: 680px), (max-width: 899px) and (min-height: 640px) {
     .rm { position: sticky; top: var(--header-slim); display: grid; align-items: center; min-height: calc(100svh - var(--header-slim)); }
     .rm + .rm { box-shadow: 0 -24px 60px -20px rgb(0 0 0 / 0.5); }
     /* Panel yang sedang ditutupi mundur dan meredup (skrip di bawah) */
     .rm__in { will-change: transform; }
+  }
+  @media (max-width: 899px) and (min-height: 640px) {
+    .rm__in { width: 100%; gap: clamp(16px, 3svh, 40px); padding-block: clamp(16px, 3svh, 40px); }
+    .rm__ph .ph { aspect-ratio: auto; height: min(38svh, 75vw); }
+  }
+  @media (max-width: 599px) and (min-height: 640px) and (max-height: 720px) { .rm__ph .ph { height: 32svh; } .rm__in { padding-block: 14px; gap: 14px; } .rm .md { font-size: 1rem; line-height: 1.5; } }
+  @media (min-width: 900px) and (min-height: 680px), (max-width: 899px) and (min-height: 640px) {
     .rm__t { display: block; position: absolute; inset: 0; background: #17110d; opacity: 0; pointer-events: none; will-change: opacity; }
   }
 </style>
@@ -96,7 +103,7 @@ const rooms = [
 <script>
   import { ikutiGulir, jepit, tenang } from '../scripts/gulir.ts';
 
-  const bertumpuk = matchMedia('(min-width: 900px) and (min-height: 680px)'); // sama dengan CSS di atas
+  const bertumpuk = matchMedia('(min-width: 900px) and (min-height: 680px), (max-width: 899px) and (min-height: 640px)'); // sama dengan CSS di atas
   const panel = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
   if (!tenang.matches)
     panel.slice(0, -1).forEach((p, i) =>

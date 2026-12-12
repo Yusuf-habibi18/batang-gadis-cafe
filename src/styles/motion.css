@@ -88,7 +88,7 @@ dialog.fx:not([open]) { translate: var(--from, 0 24px); }
 
 /* Foto yang bergeser halus di dalam bingkainya (--g dari -1 sampai 1, diisi scripts/site.ts) */
 @media (prefers-reduced-motion: no-preference) {
-  .js .jendela .img { position: relative; top: -6%; height: 112%; translate: 0 calc(var(--g, 0) * 5%); will-change: translate; }
+  .js .jendela .img { position: absolute; inset: -6% 0 auto; height: 112%; translate: 0 calc(var(--g, 0) * 5%); will-change: translate; }
 }
 
 /* Galeri: foto membesar dari tempatnya ke layar penuh */

@@ -8,7 +8,7 @@ export type Titik = [number, number];
 /** Layar lebar: dunia 300vw. HP & tablet: 330vw. */
 export const SUNGAI = {
   lebar: { panjang: 300, titik: [[-6, 90], [22, 93], [50, 80], [74, 62], [98, 74], [120, 84], [142, 60], [164, 68], [187, 50], [212, 82], [242, 90], [270, 74], [306, 66]] as Titik[] },
-  sempit: { panjang: 330, titik: [[-10, 50], [30, 47], [70, 51], [100, 46], [128, 36], [168, 43], [208, 35], [240, 46], [280, 51], [340, 47]] as Titik[] },
+  sempit: { panjang: 330, titik: [[-10, 84], [22, 88], [60, 76], [95, 70], [128, 59], [170, 72], [210, 57], [244, 82], [278, 90], [340, 83]] as Titik[] },
 };
 
 /** Tinggi tengah sungai (%) di posisi x (vw), dilengkungkan halus antartitik. */
