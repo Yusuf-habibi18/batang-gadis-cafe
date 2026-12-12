@@ -484,7 +484,7 @@ input[type='date'].input { min-height: 52px; }
 /* ---------- Pola bagian halaman utama ---------- */
 .band { padding-block: var(--section-y); }
 .band--low { background: var(--surface-low); }
-.band h2, .ex h2 { font-size: clamp(2.375rem, 1.4rem + 4vw, 4.5rem); line-height: 1; letter-spacing: -0.02em; font-weight: 500; }
+.band h2, .ex h2 { font-size: var(--fs-judul); line-height: 1; letter-spacing: -0.02em; font-weight: 500; }
 .md { font-size: 1rem; line-height: 1.6; color: var(--muted); }
 .head { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s6); margin-bottom: var(--s10); }
 .head__l { display: grid; gap: var(--s3); max-width: 46rem; justify-items: start; }

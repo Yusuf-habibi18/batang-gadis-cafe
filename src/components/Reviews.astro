@@ -4,16 +4,16 @@
  * Bintang per ulasan sesuai data (dikonfirmasi pemilik). Tidak ada rating agregat:
  * ini ulasan pilihan, jadi rata-rata akan menyesatkan.
  *
- * Kartu bergerak terus ke kanan seperti eskalator (loop mulus: daftar diduplikasi).
- * Berhenti saat disorot, disentuh, atau difokus papan ketik, dan diam bila
- * pengguna memilih "kurangi gerakan".
+ * Setiap ulasan hanya ada satu kali di halaman. Semua kartu menempuh lintasan yang sama ke
+ * kanan dengan selisih waktu tetap, jadi barisannya menyambung tanpa salinan. Berhenti saat
+ * disorot atau difokus, bisa digeser sendiri, dan diam bila pengguna memilih "kurangi gerakan".
  */
 import Icon from './Icon.astro';
 import reviews from '../data/reviews.json';
 import { mapsUrl } from '../lib/business';
 
-// Warna kartu senada dengan panggung menu (kontras teks ≥ 4,5:1).
-const tones = ['emas', 'marun', 'gading', 'zaitun', 'tembaga', 'pasir', 'kopi'] as const;
+// Gading dan pasir dominan; marun dan zaitun hanya sebagai aksen (kontras teks ≥ 4,5:1).
+const tones = ['marun', 'gading', 'pasir', 'zaitun', 'gading', 'pasir', 'gading'] as const;
 const items = reviews.items;
 // Durasi sebanding jumlah kartu supaya kecepatannya tetap.
 const duration = items.length * 5;
@@ -29,67 +29,60 @@ const duration = items.length * 5;
       <p class="eyebrow" data-r="up">Ulasan tamu</p>
       <h2 id="ulasan-title" data-r="up" style="--d:80ms">Apa kata mereka yang <em>sudah mampir</em></h2>
     </div>
-    <div class="reviews__src" data-r="up" style="--d:160ms">
-      <p>Dikutip apa adanya dari ulasan {reviews.source}, {reviews.collected}.</p>
-      <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
-        <span>Baca semua ulasan</span><Icon name="external" size={16} /><span class="visually-hidden"> di Google Maps (membuka tab baru)</span>
-      </a>
-    </div>
+    <p class="reviews__src" data-r="up" style="--d:160ms">Dikutip apa adanya dari ulasan {reviews.source}, {reviews.collected}.</p>
   </div>
 
-  <div class="marquee" tabindex="0" role="region" aria-label="Ulasan pengunjung" style={`--dur:${duration}s`}>
-    <div class="marquee__track">
-      {
-        [0, 1].map((copy) => (
-          <ul class="marquee__list" role="list" aria-hidden={copy === 1 ? 'true' : undefined} data-copy={copy}>
-            {items.map((r, i) => (
-              <li class={`rv rv--${tones[i % tones.length]}`}>
-                <figure class="rv__fig">
-                  <svg class="rv__motif" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true"><path d="M100 4l96 96-96 96L4 100zM100 34l66 66-66 66-66-66zM100 64l36 36-36 36-36-36z" /><path d="M100 86l14 14-14 14-14-14z" fill="currentColor" /></svg>
-                  <span class="rv__quote" aria-hidden="true">“</span>
-                  <p class="rv__stars" aria-label={copy === 0 ? `Rating ${r.rating} dari 5 bintang` : undefined} role={copy === 0 ? 'img' : undefined}>
-                    {Array.from({ length: 5 }, (_, s) => (
-                      <span class:list={['rv__star', s < r.rating && 'is-on']} aria-hidden="true" />
-                    ))}
-                  </p>
-                  <blockquote class="rv__text">
-                    <p>{r.text}</p>
-                  </blockquote>
-                  <figcaption class="rv__by">
-                    <span class="rv__avatar" aria-hidden="true">{r.name.charAt(0)}</span>
-                    <span>
-                      <span class="rv__name">{r.name}</span>
-                      <span class="rv__meta">
-                        {r.badge ? `${r.badge} · ` : ''}Ulasan {reviews.source}
-                      </span>
-                    </span>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        ))
-      }
-    </div>
+  <div class="marquee" tabindex="0" role="region" aria-label="Ulasan tamu, bisa digeser" data-ulasan style={`--dur:${duration}s;--n:${items.length}`}>
+    <ul class="marquee__list" role="list">
+      {items.map((r, i) => (
+        <li class={`rv rv--${tones[i % tones.length]}`} style={`--i:${i}`}>
+          <figure class="rv__fig">
+            <svg class="rv__motif" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true"><path d="M100 4l96 96-96 96L4 100zM100 34l66 66-66 66-66-66zM100 64l36 36-36 36-36-36z" /><path d="M100 86l14 14-14 14-14-14z" fill="currentColor" /></svg>
+            <span class="rv__quote" aria-hidden="true">“</span>
+            <p class="rv__stars" aria-label={`Rating ${r.rating} dari 5 bintang`} role="img">
+              {Array.from({ length: 5 }, (_, s) => (
+                <span class:list={['rv__star', s < r.rating && 'is-on']} aria-hidden="true" />
+              ))}
+            </p>
+            <blockquote class="rv__text">
+              <p>{r.text}</p>
+            </blockquote>
+            <figcaption class="rv__by">
+              <span class="rv__avatar" aria-hidden="true">{r.name.charAt(0)}</span>
+              <span>
+                <span class="rv__name">{r.name}</span>
+                <span class="rv__meta">
+                  {r.badge ? `${r.badge} · ` : ''}Ulasan {reviews.source}
+                </span>
+              </span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
   </div>
-
+  <div class="container reviews__cta" data-r="up">
+    <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+      <span>Baca semua ulasan</span><Icon name="external" size={16} /><span class="visually-hidden"> di Google Maps (membuka tab baru)</span>
+    </a>
+  </div>
 </section>
 
 <style>
   .reviews { position: relative; isolation: isolate; overflow: clip; padding-block: var(--section-y) clamp(40px, 6vw, 80px); background: radial-gradient(60% 55% at 50% 72%, rgb(198 161 91 / 0.3), transparent 75%), var(--paper); }
   .reviews__pola { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; color: var(--gold); opacity: 0.16; -webkit-mask: linear-gradient(transparent 12%, #000 60%); mask: linear-gradient(transparent 12%, #000 60%); }
   .reviews__head { display: grid; gap: var(--s6); }
-  .reviews h2 { max-width: 13em; margin-top: var(--s3); font-size: clamp(2.375rem, 1.4rem + 4vw, 4.5rem); line-height: 1; letter-spacing: -0.02em; font-weight: 500; text-wrap: balance; }
-  .reviews__src { display: grid; gap: var(--s4); justify-items: start; color: var(--muted); }
-  .reviews__src p { max-width: 30ch; }
+  .reviews h2 { max-width: 13em; margin-top: var(--s3); font-size: var(--fs-judul); line-height: 1; letter-spacing: -0.02em; font-weight: 500; text-wrap: balance; }
+  .reviews__src { max-width: 30ch; margin: 0; color: var(--muted); }
+  .reviews__cta { display: flex; justify-content: center; }
   @media (min-width: 900px) {
     .reviews__head { grid-template-columns: 1fr auto; align-items: end; gap: var(--s12); }
   }
 
   /* ---------- Barisan kartu ---------- */
-  .marquee { overflow: hidden; margin-top: var(--s4); padding-block: var(--s10) var(--s16); }
-  .marquee__track { display: flex; width: max-content; }
-  .marquee__list { display: flex; align-items: center; gap: clamp(20px, 2.4vw, 36px); padding-right: clamp(20px, 2.4vw, 36px); }
+  /* --langkah = jarak antarkartu. Kartu melebar di layar sangat lebar supaya lintasan selalu lebih panjang dari layar. */
+  .marquee { --lebar: min(82vw, max(400px, 17vw)); --sela: clamp(20px, 2.4vw, 36px); --langkah: calc(var(--lebar) + var(--sela)); overflow: hidden; margin-top: var(--s4); padding-block: var(--s10) var(--s16); }
+  .marquee__list { display: flex; align-items: center; gap: var(--sela); }
   @media (min-width: 760px) {
     /* Tepi memudar: gradasi biasa, lebih ringan daripada mask di atas lapisan bergerak */
     .marquee { position: relative; }
@@ -98,31 +91,28 @@ const duration = items.length * 5;
     .marquee::after { right: 0; background: linear-gradient(-90deg, var(--paper), transparent); }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .marquee__track { animation: rv-escalator var(--dur) linear infinite; }
-    .marquee:hover .marquee__track,
-    .marquee:focus-within .marquee__track { animation-play-state: paused; }
+    .marquee { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+    .marquee.is-seret { cursor: grabbing; }
+    .marquee__list { display: grid; }
+    .rv { grid-area: 1 / 1; align-self: center; animation: rv-jalan var(--dur) linear infinite; animation-delay: calc(var(--dur) * -1 * (var(--i) + 1.1) / var(--n)); }
+    .marquee:hover .rv, .marquee:focus-within .rv, .marquee.is-seret .rv, .marquee.is-jauh .rv { animation-play-state: paused; }
   }
-  .marquee:focus-visible .marquee__track { animation-play-state: paused; }
-  /* Bergerak ke kanan: mulai dari salinan kedua, berakhir di salinan pertama. */
-  @keyframes rv-escalator {
-    from { transform: translateX(-50%); }
-    to { transform: translateX(0); }
+  /* Satu putaran: dari satu langkah di luar tepi kiri sampai keluar di tepi kanan */
+  @keyframes rv-jalan {
+    from { transform: translateX(calc(var(--langkah) * -1)); }
+    to { transform: translateX(calc(var(--langkah) * (var(--n) - 1))); }
   }
   @media (prefers-reduced-motion: reduce) {
     .marquee { overflow-x: auto; padding-inline: var(--gutter); scroll-snap-type: x mandatory; }
     .marquee::before, .marquee::after { content: none; }
-    .marquee__list[data-copy='1'] { display: none; }
     .rv { scroll-snap-align: start; scroll-margin-left: var(--gutter); }
   }
 
   /* ---------- Kartu ---------- */
-  .rv { --bg: #fffdf9; --ink: #302922; --soft: #5e554d; --acc: #8e2025; width: min(82vw, 400px); flex: none; }
-  .rv--emas { --bg: #d3a65b; --soft: #463624; --acc: #78141a; }
+  .rv { --bg: #fffdf9; --ink: #302922; --soft: #5e554d; --acc: #8e2025; width: var(--lebar); flex: none; }
   .rv--pasir { --bg: #e8d5b5; --soft: #54483b; }
   .rv--marun { --bg: #7a1b20; --ink: #f5efe5; --soft: #efd9c4; --acc: #e9c98f; }
   .rv--zaitun { --bg: #454f31; --ink: #f5efe5; --soft: #e4dcc6; --acc: #e0bd78; }
-  .rv--tembaga { --bg: #98492a; --ink: #fbf7f0; --soft: #fbe9d6; --acc: #ffdfa8; }
-  .rv--kopi { --bg: #3b2b21; --ink: #f5efe5; --soft: #e8d5b5; --acc: #e0b877; }
   .rv__fig {
     position: relative; isolation: isolate; overflow: clip; display: grid; gap: var(--s5); margin: 0;
     padding: clamp(24px, 2.4vw, 34px);
@@ -130,10 +120,10 @@ const duration = items.length * 5;
     background: linear-gradient(160deg, color-mix(in srgb, var(--bg) 90%, #fff), var(--bg) 45%, color-mix(in srgb, var(--bg) 96%, #000));
     color: var(--ink);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent), 0 2px 4px rgb(42 26 20 / 0.1), 0 26px 44px -22px rgb(42 26 20 / 0.5);
-    rotate: -1.1deg; translate: 0 -16px;
+    rotate: -0.7deg; translate: 0 -12px;
     transition: rotate 600ms var(--e-out), translate 600ms var(--e-out), scale 600ms var(--e-out), box-shadow 400ms ease;
   }
-  .rv:nth-child(even) .rv__fig { rotate: 1deg; translate: 0 18px; }
+  .rv:nth-child(even) .rv__fig { rotate: 0.6deg; translate: 0 14px; }
   @media (hover: hover) {
     .rv:hover .rv__fig, .rv:nth-child(even):hover .rv__fig { rotate: 0deg; translate: 0 -4px; scale: 1.035; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent), 0 40px 60px -26px rgb(42 26 20 / 0.6); }
     .rv:hover .rv__motif { rotate: 45deg; }
@@ -170,3 +160,57 @@ const duration = items.length * 5;
   .rv__meta { display: block; font-size: 0.8125rem; color: var(--soft); }
   @media (prefers-reduced-motion: reduce) { .rv__fig, .rv__motif { transition: none; } }
 </style>
+
+<script>
+  // Geser sendiri (jari atau tetikus), dan panah kiri/kanan: waktu animasi semua kartu dimajukan bersama.
+  const box = document.querySelector<HTMLElement>('[data-ulasan]')!;
+  const cards = [...box.querySelectorAll<HTMLElement>('.rv')];
+  const gerak = () => cards.flatMap((c) => c.getAnimations());
+  const langkah = () => cards[0].offsetWidth + (parseFloat(getComputedStyle(cards[0].parentElement!).columnGap) || 0);
+
+  /** Majukan barisan sejauh `px` (positif = ke kanan). */
+  const maju = (px: number) => {
+    for (const a of gerak()) {
+      const dur = Number(a.effect!.getTiming().duration);
+      // Waktu negatif berarti animasi belum mulai, jadi dimajukan satu putaran (posisinya sama).
+      let t = Number(a.currentTime ?? 0) + (px / (langkah() * cards.length)) * dur;
+      while (t < 0) t += dur;
+      a.currentTime = t;
+    }
+  };
+
+  // Di luar layar barisan berhenti, supaya bagian lain tetap ringan digulir
+  new IntersectionObserver(([e]) => box.classList.toggle('is-jauh', !e.isIntersecting), { rootMargin: '100px' }).observe(box);
+
+  let id: number | null = null;
+  let x = 0;
+  box.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || !e.isPrimary || !gerak().length) return;
+    id = e.pointerId;
+    x = e.clientX;
+  });
+  box.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== id) return;
+    const dx = e.clientX - x;
+    if (!box.classList.contains('is-seret')) {
+      if (Math.abs(dx) < 6) return;
+      box.setPointerCapture(e.pointerId);
+      box.classList.add('is-seret');
+    }
+    x = e.clientX;
+    maju(dx);
+  });
+  const lepas = (e: PointerEvent) => {
+    if (e.pointerId !== id) return;
+    id = null;
+    box.classList.remove('is-seret');
+  };
+  box.addEventListener('pointerup', lepas);
+  box.addEventListener('pointercancel', lepas);
+  box.addEventListener('keydown', (e) => {
+    const d = e.key === 'ArrowRight' ? -1 : e.key === 'ArrowLeft' ? 1 : 0;
+    if (!d || !gerak().length) return;
+    e.preventDefault();
+    maju(d * langkah());
+  });
+</script>

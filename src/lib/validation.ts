@@ -67,7 +67,7 @@ export function validateReservation(d: ReservationData, ctx: ReservationContext)
     if (!win) {
       e.jam = `Kami tutup di hari ${DAY_NAMES[day]}.`;
     } else if (t < win.first || t > win.last) {
-      e.jam = `Untuk hari ${DAY_NAMES[day]}, reservasi bisa pukul ${formatTime(win.first)}–${formatTime(win.last)}.`;
+      e.jam = `Untuk hari ${DAY_NAMES[day]}, reservasi bisa pukul ${formatTime(win.first)} sampai ${formatTime(win.last)}.`;
     } else if (d.tanggal === ctx.now.date && t < ctx.now.minutes + ctx.rules.minLeadMinutes) {
       e.jam = `Jam ini sudah terlalu dekat. Pilih paling cepat ${ctx.rules.minLeadMinutes} menit dari sekarang.`;
     }
@@ -93,7 +93,7 @@ export function validateEvent(d: EventData, ctx: { now: ZonedNow; types: string[
   if (!tamu) e.tamu = 'Isi perkiraan jumlah tamu.';
   else if (!/^\d+$/.test(tamu)) e.tamu = 'Tulis jumlah tamu dalam angka.';
   else if (Number(tamu) < LIMITS.tamu.min || Number(tamu) > LIMITS.tamu.max)
-    e.tamu = `Jumlah tamu antara ${LIMITS.tamu.min}–${LIMITS.tamu.max} orang.`;
+    e.tamu = `Jumlah tamu antara ${LIMITS.tamu.min} sampai ${LIMITS.tamu.max} orang.`;
 
   const tanggal = validateDate(d.tanggal, ctx.now);
   if (tanggal) e.tanggal = tanggal === 'Pilih tanggal kedatangan.' ? 'Pilih tanggal acara.' : tanggal;

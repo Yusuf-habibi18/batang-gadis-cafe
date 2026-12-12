@@ -1,5 +1,5 @@
 ---
-/** Galeri asimetris + lightbox (sebelumnya/berikutnya, panah papan ketik, geser, Esc). */
+/** Galeri asimetris + lightbox (gambar kecil, sebelumnya/berikutnya, panah papan ketik, geser, Esc). */
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import { foto, pic } from '../lib/foto';
@@ -28,7 +28,7 @@ const n = photos.length;
     </div>
     <div class="gal">
       {photos.map((p, i) => {
-        const caption = `${p.title} — ${p.note ?? 'ilustrasi'}`;
+        const caption = `${p.title} (${p.note ?? 'ilustrasi'})`;
         return (
           <button type="button" class={`gal__i gal__i--${p.area} zoom`} data-r="mask" style={`--d:${(i % 3) * 50}ms`} data-lb={foto(p.foto).src} data-caption={caption} aria-haspopup="dialog" aria-label={`Perbesar foto: ${caption}`}>
             <span class="ph"><Picture src={foto(p.foto)} alt="" {...pic} /><span class="gal__cap">{p.title}</span></span>
@@ -46,6 +46,11 @@ const n = photos.length;
       <img id="lb-img" alt="" draggable="false" />
       <figcaption><span id="lb-caption"></span><span class="lb__n" data-lb-n aria-live="polite">1 / {n}</span></figcaption>
     </figure>
+    <div class="lb__th" role="group" aria-label="Pilih foto" data-lb-th>
+      {photos.map((p, i) => (
+        <button type="button" data-lb-ke={i} aria-label={`Foto ${i + 1}: ${p.title}`}><Picture src={foto(p.foto)} alt="" widths={[120]} sizes="60px" formats={['webp']} quality={70} /></button>
+      ))}
+    </div>
     <button type="button" class="lb__btn lb__prev" data-lb-go="-1" aria-label="Foto sebelumnya"><Icon name="arrow-left" size={22} /></button>
     <button type="button" class="lb__btn lb__next" data-lb-go="1" aria-label="Foto berikutnya"><Icon name="arrow" size={22} /></button>
   </div>
@@ -60,8 +65,8 @@ const n = photos.length;
   .gal__i--a { grid-row: span 2; aspect-ratio: auto; }
   .gal__i--c, .gal__i--e { aspect-ratio: 1; }
   .gal__i--f, .gal__i--g { aspect-ratio: 3 / 4; }
-    @media (min-width: 900px) {
-    .gal { grid-template-columns: repeat(12, 1fr); grid-auto-rows: 84px; gap: var(--s4); }
+  @media (min-width: 680px) {
+    .gal { grid-template-columns: repeat(12, 1fr); grid-auto-rows: clamp(48px, 6vw, 84px); gap: var(--s4); }
     .gal .gal__i { aspect-ratio: auto; }
     .gal__i--a { grid-area: 1 / 1 / 7 / 5; }
     .gal__i--b { grid-area: 1 / 5 / 6 / 13; }
@@ -71,17 +76,24 @@ const n = photos.length;
     .gal__i--f { grid-area: 10 / 1 / 15 / 6; }
     .gal__i--g { grid-area: 10 / 6 / 15 / 9; }
     .gal__i--h { grid-area: 11 / 9 / 15 / 13; }
-    .gal .gal__cap { font-size: 1.375rem; }
   }
+  @media (min-width: 900px) { .gal .gal__cap { font-size: 1.375rem; } }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .gal .gal__cap { opacity: 0; translate: 0 14px; transition: opacity 400ms ease, translate 600ms var(--e-out); }
     .gal__i:hover .gal__cap, .gal__i:focus-visible .gal__cap { opacity: 1; translate: 0 0; }
   }
 
   .lb { --from: 0 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(29 23 19 / 0.98); color: var(--cream); overflow: hidden; }
-  .lb__in { display: grid; place-items: center; height: 100%; padding: 72px var(--s4) 84px; touch-action: pan-y pinch-zoom; }
+  .lb__in { display: grid; place-items: center; height: 100%; padding: 72px var(--s4) 160px; touch-action: pan-y pinch-zoom; }
   figure { margin: 0; display: grid; gap: var(--s4); width: min(100%, 860px); min-height: 0; }
-  .lb img { width: 100%; max-height: calc(100dvh - 250px); object-fit: contain; user-select: none; }
+  #lb-img { width: 100%; max-height: calc(100dvh - 300px); object-fit: contain; user-select: none; }
+  /* Gambar kecil: lompat langsung ke foto mana pun */
+  .lb__th { position: absolute; inset: auto 0 84px; display: flex; gap: 6px; justify-content: safe center; overflow-x: auto; scrollbar-width: none; padding: 4px var(--s4); }
+  .lb__th button { flex: none; width: 52px; height: 52px; border-radius: 3px; overflow: hidden; opacity: 0.65; outline-offset: 2px; transition: opacity 250ms ease; }
+  .lb__th :global(picture) { display: contents; }
+  .lb__th :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .lb__th button:hover { opacity: 1; }
+  .lb__th button[aria-current] { opacity: 1; box-shadow: 0 0 0 2px #1d1713, 0 0 0 4px var(--gold); }
   figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); font-family: var(--font-display); font-size: 1.25rem; line-height: 1.3; }
   .lb__n { flex: none; font-family: var(--font-body); font-size: 0.875rem; color: var(--sand); font-variant-numeric: tabular-nums; }
   .lb__btn { position: absolute; display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid rgb(245 239 229 / 0.45); border-radius: 50%; color: var(--cream); background: rgb(29 23 19 / 0.5); transition: background-color 250ms ease, color 250ms ease; }
@@ -90,13 +102,17 @@ const n = photos.length;
   .lb__prev { bottom: var(--s5); left: calc(50% - 60px); }
   .lb__next { bottom: var(--s5); left: calc(50% + 8px); }
   @media (min-width: 900px) {
+    .lb__in { padding-bottom: 116px; }
+    #lb-img { max-height: calc(100dvh - 260px); }
+    .lb__th { bottom: var(--s6); gap: var(--s2); }
+    .lb__th button { width: 60px; height: 60px; }
     .lb__prev, .lb__next { bottom: auto; top: calc(50% - 26px); }
     .lb__prev { left: var(--s8); }
     .lb__next { left: auto; right: var(--s8); }
     .lb__x { top: var(--s6); right: var(--s8); }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .lb img.is-new { animation: lb 600ms var(--e-out); }
+    #lb-img.is-new { animation: lb 600ms var(--e-out); }
     @keyframes lb { from { opacity: 0; transform: translateX(calc(var(--dir, 0) * 48px)) scale(0.98); } }
   }
 </style>
@@ -106,6 +122,8 @@ const n = photos.length;
   const img = document.getElementById('lb-img') as HTMLImageElement;
   const cap = document.getElementById('lb-caption')!;
   const num = lb.querySelector<HTMLElement>('[data-lb-n]')!;
+  const strip = lb.querySelector<HTMLElement>('[data-lb-th]')!;
+  const thumbs = [...strip.querySelectorAll<HTMLButtonElement>('[data-lb-ke]')];
   const items = [...document.querySelectorAll<HTMLButtonElement>('[data-lb]')];
   let at = 0;
 
@@ -120,13 +138,21 @@ const n = photos.length;
     img.classList.add('is-new');
     cap.textContent = b.dataset.caption!;
     num.textContent = `${at + 1} / ${items.length}`;
+    thumbs.forEach((t, k) => {
+      if (k !== at) return t.removeAttribute('aria-current');
+      t.setAttribute('aria-current', 'true');
+      strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2 });
+    });
+    // Foto tetangga disiapkan supaya perpindahan tidak berkedip
+    for (const d of [1, -1]) new Image().src = items[(at + d + items.length) % items.length].dataset.lb!;
   };
   items.forEach((b, i) =>
     b.addEventListener('click', () => {
-      show(i);
       lb.showModal();
+      show(i);
     }),
   );
+  thumbs.forEach((t, i) => t.addEventListener('click', () => i !== at && show(i, i > at ? 1 : -1)));
   lb.querySelectorAll<HTMLButtonElement>('[data-lb-go]').forEach((b) => {
     const d = Number(b.dataset.lbGo);
     b.addEventListener('click', () => show(at + d, d));
@@ -139,7 +165,7 @@ const n = photos.length;
   });
   // Geser dengan jari; ketuk area kosong untuk menutup.
   let x0: number | null = null;
-  lb.addEventListener('touchstart', (e) => (x0 = e.touches.length === 1 ? e.touches[0].clientX : null), { passive: true });
+  lb.addEventListener('touchstart', (e) => (x0 = e.touches.length === 1 && !(e.target as HTMLElement).closest('.lb__th') ? e.touches[0].clientX : null), { passive: true });
   lb.addEventListener('touchend', (e) => {
     if (x0 === null) return;
     const dx = e.changedTouches[0].clientX - x0;

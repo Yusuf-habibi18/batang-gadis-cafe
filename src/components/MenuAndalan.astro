@@ -1,7 +1,7 @@
 ---
 /**
- * Panggung menu: satu hidangan, satu suasana. Geser di mana saja dalam kotak (jari, tetikus,
- * touchpad), klik piringnya, atau papan ketik untuk berpindah; warna panggung ikut berubah.
+ * Panggung menu: satu hidangan, satu suasana. Berpindah dengan panah di tepi, geser di mana saja
+ * dalam kotak (jari, tetikus, touchpad), klik piringnya, atau papan ketik; warna panggung ikut berubah.
  * Data di lib/sajian.ts (narasi + visual) dan menu.json (nama + harga).
  * Tanpa JavaScript: semua hidangan tampil berurutan ke bawah.
  */
@@ -17,9 +17,12 @@ import { kelompok, sajian } from '../lib/sajian';
 
 const { meta } = getMenu();
 const tema = (s: (typeof sajian)[number]) => `--bg:${s.tema.bg};--ink:${s.tema.ink};--soft:${s.tema.soft};--acc:${s.tema.acc}`;
-const cut = { formats: ['avif', 'webp'] as ('avif' | 'webp')[], quality: 88, fallbackFormat: 'png' as const };
-/** Foto besar: versi kecil untuk HP, versi penuh untuk layar besar/retina. */
-const besar = (n: string) => { const w = potongan(n).width; return { widths: w > 700 ? [560, w] : [w], sizes: '(min-width: 760px) 50vw, 88vw' }; };
+const cut = { formats: ['avif', 'webp'] as ('avif' | 'webp')[], quality: 70, fallbackFormat: 'png' as const };
+/** Foto besar: lebar berkas mengikuti ukuran piring di layar (`lebar` % dari kolom foto), jadi tidak pernah kurang tajam dari sumbernya. */
+const besar = (n: string, lebar: number) => {
+  const w = potongan(n).width;
+  return { widths: w > 960 ? [480, 760, 960, w] : [w], sizes: `(min-width: 1280px) ${Math.round(6.9 * lebar)}px, (min-width: 760px) ${Math.round(0.54 * lebar)}vw, ${Math.round(0.9 * lebar)}vw` };
+};
 ---
 
 <section id="menu" class="mn" aria-labelledby="menu-title">
@@ -82,7 +85,7 @@ const besar = (n: string) => { const w = potongan(n).width; return { widths: w >
             <div class="ds__plate">
               <div class="ds__bob">
                 {s.uap && <span class="uap" aria-hidden="true"><i></i><i></i><i></i></span>}
-                <Picture src={potongan(s.foto)} alt={s.alt} {...cut} {...besar(s.foto)} class="ds__img" draggable="false" />
+                <Picture src={potongan(s.foto)} alt={s.alt} {...cut} {...besar(s.foto, s.lebar)} class="ds__img" draggable="false" />
               </div>
             </div>
             <div class="ds__bahan" aria-hidden="true">
@@ -99,11 +102,8 @@ const besar = (n: string) => { const w = potongan(n).width; return { widths: w >
       ))}
     </ol>
 
-    {/* Cadangan untuk papan ketik & pembaca layar: baru terlihat saat difokus */}
-    <div class="pg__alt">
-      <button type="button" data-ke="-1">Hidangan sebelumnya</button>
-      <button type="button" data-ke="1">Hidangan berikutnya</button>
-    </div>
+    <button type="button" class="pg__ke pg__ke--kiri" data-ke="-1" aria-label="Hidangan sebelumnya"><Icon name="arrow-left" size={22} /></button>
+    <button type="button" class="pg__ke pg__ke--kanan" data-ke="1" aria-label="Hidangan berikutnya"><Icon name="arrow" size={22} /></button>
     <p class="visually-hidden" aria-live="polite" data-kabar></p>
   </div>
 </section>
@@ -122,7 +122,7 @@ const besar = (n: string) => { const w = potongan(n).width; return { widths: w >
   .pg__eb::before { background: currentColor; }
   h2 { margin-top: var(--s1); font-size: clamp(1.625rem, 1.3rem + 1.5vw, 2.75rem); line-height: 1.05; font-weight: 500; letter-spacing: -0.01em; }
   .pg h2 em { color: inherit; }
-  .pg__kat { display: none; gap: var(--s4); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; }
+  .pg__kat { display: none; gap: var(--s2); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; }
   .pg__kat button { position: relative; flex: none; min-height: 44px; padding-left: 18px; font-family: var(--font-display); font-size: 1.3125rem; line-height: 1; opacity: 0.9; transition: opacity 300ms ease; }
   .pg__kat button::before { content: ''; position: absolute; left: 1px; top: calc(50% - 4px); width: 8px; height: 8px; background: currentColor; transform: rotate(-45deg) scale(0); transition: transform 500ms var(--e-out); }
   .pg__kat button:hover, .pg__kat button[aria-pressed='true'] { opacity: 1; }
@@ -164,13 +164,20 @@ const besar = (n: string) => { const w = potongan(n).width; return { widths: w >
   .uap i { position: absolute; bottom: 0; width: 34%; height: 78%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 250 240 / 0.34), transparent); opacity: 0; }
   .uap i:nth-child(1) { left: 4%; } .uap i:nth-child(2) { left: 34%; } .uap i:nth-child(3) { left: 62%; }
 
-  .pg__alt { display: none; }
-  .pg__alt button { position: absolute; z-index: 3; bottom: var(--s4); left: 50%; translate: -50% 0; padding: var(--s3) var(--s5); border-radius: var(--radius-pill); background: var(--ink); color: var(--bg); font-weight: 700; }
-  .pg__alt button:not(:focus-visible) { opacity: 0; pointer-events: none; }
+  /* Panah di tepi kiri & kanan. HP: setinggi tengah piring. Layar lebar: tengah kotak. */
+  .pg__ke { --besar: 42px; position: absolute; z-index: 3; top: calc(106px + clamp(180px, 27svh, 320px) / 2); display: none; place-items: center; width: var(--besar); height: var(--besar); margin-top: calc(var(--besar) / -2); border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); border-radius: 50%; background: color-mix(in srgb, var(--bg) 82%, transparent); color: var(--ink); transition: background-color 300ms ease, color 300ms ease, translate 400ms var(--e-out); }
+  .pg__ke--kiri { left: 6px; }
+  .pg__ke--kanan { right: 6px; }
+  .pg__ke:hover { background: var(--ink); color: var(--bg); }
+  .pg__ke:disabled { opacity: 0.4; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .pg__ke--kiri:hover { translate: -3px 0; }
+    .pg__ke--kanan:hover { translate: 3px 0; }
+  }
 
   /* ---------- Dengan JavaScript: hidangan ditumpuk, satu yang tampil ---------- */
   :global(.js) .pg__kat { display: flex; }
-  :global(.js) .pg__alt { display: block; }
+  :global(.js) .pg__ke { display: grid; }
   :global(.js) .pg { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
   .pg__kat { touch-action: pan-x pan-y; }
   :global(.js) .pg__list { display: grid; flex: 1; padding-bottom: var(--s6); }
@@ -182,15 +189,19 @@ const besar = (n: string) => { const w = potongan(n).width; return { widths: w >
 
   @media (min-width: 760px) {
     :global(.js) .pg { min-height: min(calc(100svh - var(--header-slim)), 62vw + 320px, 940px); }
-    .pg__motif { left: 69%; top: 50%; width: min(44vw, 64svh, 600px); margin: 0; opacity: 0.2; translate: -50% -50%; }
+    .pg__motif { left: 69%; top: 50%; width: min(50vw, 72svh, 680px); margin: 0; opacity: 0.2; translate: -50% -50%; }
+    .pg__ke { top: 50%; }
+    .pg__ke--kiri { left: 3px; }
+    .pg__ke--kanan { right: 3px; }
     .pg .pg__eb { display: inline-flex; }
     .pg__kat button { font-size: 1.375rem; }
     .pg__top { grid-template-columns: 1fr auto; align-items: end; padding-top: clamp(16px, 3.5svh, 32px); gap: var(--s4); }
     .pg__kat { margin: 0; padding: 0; gap: var(--s6); overflow: visible; }
-    .ds { grid-template-columns: 11fr 13fr; grid-template-rows: auto; align-items: center; align-content: center; gap: var(--s6); padding-block: var(--s4); }
-    .ds__art { order: 0; width: 100%; height: clamp(250px, calc(100svh - 340px), 520px); }
-    .ds__plate { width: calc(var(--w) * 0.86); max-width: none; }
-    .ds__plate :global(.ds__img) { max-height: clamp(250px, calc(100svh - 340px), 520px); }
+    .ds { grid-template-columns: 5fr 7fr; grid-template-rows: auto; align-items: center; align-content: center; gap: var(--s6); padding-block: var(--s4); }
+    /* Tinggi ikut lebar layar juga, supaya di tablet tegak piring tidak mengambang jauh dari bayangannya */
+    .ds__art { --tinggi: clamp(250px, min(100svh - 290px, 44vw), 600px); order: 0; width: 100%; height: var(--tinggi); }
+    .ds__plate { width: var(--w); max-width: none; }
+    .ds__plate :global(.ds__img) { max-height: var(--tinggi); }
     .bh { width: var(--s); }
     .ds__t { gap: clamp(8px, 1.8svh, 16px); align-content: center; }
     .ds__h { font-size: clamp(3.75rem, min(8vw, 13.5svh), 7.75rem); }
@@ -199,9 +210,19 @@ const besar = (n: string) => { const w = potongan(n).width; return { widths: w >
     .ds__c { gap: var(--s3); }
   }
 
+  /* Tablet: teks tidak menyentuh piring */
+  @media (min-width: 760px) and (max-width: 999px) { .ds__d { max-width: 25ch; } }
+
+  @media (min-width: 1340px) {
+    .pg__ke { --besar: 56px; }
+    .pg__ke--kiri { left: clamp(16px, (100vw - var(--container)) / 4 - 28px, 96px); }
+    .pg__ke--kanan { right: clamp(16px, (100vw - var(--container)) / 4 - 28px, 96px); }
+  }
+
   /* Laptop pendek: judul & jarak dirapatkan supaya bilah bawah tidak terpotong */
   @media (min-width: 760px) and (max-height: 720px) {
     .ds { padding-block: 0; }
+    .pg__motif { top: 54%; width: 56svh; }
     .ds__h { font-size: clamp(3rem, min(7vw, 11svh), 5rem); }
     .ds__p { font-size: 1.875rem; }
     .ds__c { padding-top: 0; }
@@ -254,7 +275,7 @@ const besar = (n: string) => { const w = potongan(n).width; return { widths: w >
   .ix { padding-block: clamp(32px, 4vw, 56px); }
   .ix__h { display: grid; grid-template-columns: 48px auto; justify-content: start; align-items: center; gap: var(--s3) var(--s4); }
   /* Gaya sama dengan judul bagian Cerita */
-  .ix__t { grid-column: 1 / -1; margin: 0; font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem); line-height: 1.04; letter-spacing: -0.015em; font-variant-numeric: lining-nums; }
+  .ix__t { grid-column: 1 / -1; margin: 0; font-size: var(--fs-judul); line-height: 1; letter-spacing: -0.015em; font-variant-numeric: lining-nums; }
   .ix__f { margin-top: var(--s3); font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
   /* Panah penunjuk ke tombol */
   .ix__a { display: flex; align-items: center; color: var(--chili); }
@@ -285,6 +306,7 @@ const besar = (n: string) => { const w = potongan(n).width; return { widths: w >
   let busy = false;
   let pending: [number, number] | null = null;
   let turn = 0;
+  let touched = false; // sudah pernah dipindah: goyangan petunjuk tidak perlu lagi
 
   const paint = () => {
     for (const k of ['--bg', '--ink', '--soft', '--acc']) pg.style.setProperty(k, slides[on].style.getPropertyValue(k));
@@ -327,13 +349,24 @@ const besar = (n: string) => { const w = potongan(n).width; return { widths: w >
   };
   const step = (d: number) => order.length > 1 && go(order[(order.indexOf(on) + d + order.length) % order.length], d);
 
-  // ---------- Papan ketik & tombol cadangan
-  arrows.forEach((a) => a.addEventListener('click', () => step(Number(a.dataset.ke))));
-  pg.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-      e.preventDefault();
-      step(e.key === 'ArrowRight' ? 1 : -1);
-    }
+  // ---------- Panah di tepi & papan ketik (berlaku selama panggung ada di tengah layar, tanpa perlu diklik dulu)
+  arrows.forEach((a) =>
+    a.addEventListener('click', () => {
+      touched = true;
+      step(Number(a.dataset.ke));
+    }),
+  );
+  document.addEventListener('keydown', (e) => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || document.querySelector('dialog[open]')) return;
+    const di = e.target as HTMLElement;
+    if (di.closest?.('input, select, textarea, [data-ulasan]')) return;
+    const r = pg.getBoundingClientRect();
+    const tengah = window.innerHeight / 2;
+    if (!pg.contains(di) && (r.top > tengah || r.bottom < tengah)) return;
+    e.preventDefault();
+    touched = true;
+    step(d);
   });
 
   // ---------- Kelompok
@@ -354,7 +387,6 @@ const besar = (n: string) => { const w = potongan(n).width; return { widths: w >
   let id: number | null = null;
   let drag = false;
   let onPlate = false;
-  let touched = false; // sudah pernah digeser/diklik: goyangan petunjuk tidak perlu lagi
   const end = (dx: number) => {
     const slide = slides[on];
     const was = drag;

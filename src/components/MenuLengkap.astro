@@ -1,140 +1,295 @@
 ---
-/** Menu lengkap dalam dialog: semua kategori dari menu.json, bisa dicari. */
+/**
+ * Menu lengkap dalam dialog: semua kategori dari menu.json, bisa dicari dan disaring.
+ * Bisa dibuka langsung lewat tautan /#menu-lengkap. Tanpa JavaScript: tampil biasa di bawah halaman.
+ */
 import Icon from './Icon.astro';
-import { serviceFeeNote } from '../lib/business';
-import { formatPrice, getCategories, getMenu } from '../lib/menu';
+import { serviceFeeNote, waHref, waMessages } from '../lib/business';
+import { indeks } from '../lib/cari';
+import { countPriced, formatPrice, getCategories, getMenu, type MenuItem } from '../lib/menu';
 
 const cats = getCategories();
 const { meta } = getMenu();
+/** Jumlah mengikuti angka di halaman utama: pilihan sambal tanpa harga tidak dihitung sebagai menu. */
+const jumlah = (c?: string) => countPriced(c);
+const cari = (i: MenuItem, bagian: string, kategori: string) => indeks(i.name, bagian, kategori, ...(i.contents ?? []));
 ---
 
 <dialog class="fx ml" id="menu-lengkap" aria-labelledby="ml-title">
   <div class="ml__top">
-    <div class="ml__h">
-      <h2 id="ml-title">Menu lengkap</h2>
-      <button type="button" class="ml__x" data-close aria-label="Tutup menu lengkap"><Icon name="close" size={22} /></button>
-    </div>
+    <h2 id="ml-title">Menu <em>lengkap</em></h2>
     <label class="ml__s">
-      <Icon name="search" size={18} />
+      <Icon name="search" size={20} />
       <span class="visually-hidden">Cari menu</span>
-      <input type="search" placeholder="Cari hidangan atau minuman" autocomplete="off" data-cari />
+      <input type="search" placeholder="Cari, misalnya holat atau kopi susu" autocomplete="off" enterkeyhint="search" data-cari />
+      <button type="button" class="ml__clr" data-hapus hidden aria-label="Hapus pencarian"><Icon name="close" size={18} /></button>
     </label>
-    <div class="ml__c" role="group" aria-label="Kategori">
-      <button type="button" aria-pressed="true" data-kat="">Semua</button>
-      {cats.map((c) => <button type="button" aria-pressed="false" data-kat={c.id}>{c.name}</button>)}
-    </div>
+    <button type="button" class="ml__x" data-close aria-label="Tutup menu lengkap"><Icon name="close" size={22} /></button>
+  </div>
+
+  <div class="ml__c" role="group" aria-label="Kategori" data-kats>
+    <button type="button" aria-pressed="true" data-kat="">Semua <span data-n>{jumlah()}</span></button>
+    {cats.map((c) => <button type="button" aria-pressed="false" data-kat={c.id} data-label={c.name}>{c.name} <span data-n>{jumlah(c.id)}</span></button>)}
   </div>
 
   <div class="ml__b" data-isi tabindex="0" role="region" aria-label="Daftar menu">
-    <p class="ml__n">{meta.sourceLabel}. {serviceFeeNote}</p>
-    <p class="visually-hidden" role="status" data-jumlah></p>
+    <div class="ml__n">
+      <p class="ml__r" role="status" data-jumlah data-total={jumlah()}>{jumlah()} menu</p>
+      <p>{meta.sourceLabel}. {serviceFeeNote}</p>
+    </div>
     {cats.map((c) => (
-      <section class="ml__cat" data-cat={c.id}>
-        <h3>{c.name}</h3>
-        <div class="ml__secs">
-          {c.sections.map((s) => (
-            <div class="ml__sec" data-sec>
-              <h4>{s.name}</h4>
-              <ul role="list">
-                {s.items.map((i) => (
-                  <li data-item={[i.name, s.name, ...(i.contents ?? [])].join(' ').toLowerCase()}>
-                    <span class="ml__i">{i.name}{i.contents?.length ? <small>{i.contents.join(' · ')}</small> : null}{i.needsConfirmation && <small>Harga perlu konfirmasi</small>}</span>
-                    {i.price !== null && <span class="ml__p">{formatPrice(i.price)}</span>}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+      <section class="ml__cat" data-cat={c.id} aria-labelledby={`ml-${c.id}`}>
+        <h3 id={`ml-${c.id}`}>{c.name}</h3>
+        {c.sections.map((s) => (
+          <div class="ml__sec" data-sec>
+            <h4>{s.name}</h4>
+            {s.display === 'choices' && <p class="ml__pil">Harga tidak tercantum di menu kami. Tanyakan ke staf saat memesan.</p>}
+            <ul role="list">
+              {s.items.map((i) => (
+                <li data-item={cari(i, s.name, c.name)} data-menu={i.price !== null ? '' : undefined}>
+                  <span class="ml__i">
+                    <span data-teks>{i.name}</span>
+                    {i.contents?.length ? <small data-teks>{i.contents.join(' · ')}</small> : null}
+                    {i.needsConfirmation && i.price !== null && (
+                      <a class="ml__q" href={waHref(waMessages.harga(i.name))} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="tanya-harga">Harga perlu konfirmasi, <b>tanya dulu</b><span class="visually-hidden"> lewat WhatsApp (membuka tab baru)</span></a>
+                    )}
+                  </span>
+                  {i.price !== null && <span class:list={['ml__p', i.needsConfirmation && 'ml__p--q']}>{formatPrice(i.price)}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
     ))}
-    <p class="ml__none" data-kosong hidden>Tidak ada menu yang cocok. Coba kata lain, misalnya “holat” atau “kopi”.</p>
+    <div class="ml__none" data-kosong hidden>
+      <p><b data-kosong-judul></b></p>
+      <p data-kosong-teks></p>
+      <button type="button" class="btn btn--secondary" data-reset><span data-reset-teks></span></button>
+    </div>
   </div>
 </dialog>
 
 <style>
-  .ml { --from: 0 40px; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--cream); color: var(--charcoal); overflow: hidden; }
+  .ml { --from: 0 40px; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--charcoal); overflow: hidden; }
   .ml[open] { display: flex; flex-direction: column; }
   .ml::backdrop { background: rgb(29 23 19 / 0.75); }
-  .ml__top { flex: none; display: grid; gap: var(--s3); padding: var(--s4) var(--s5) var(--s3); background: var(--surface-low); border-bottom: 1px solid var(--gold); }
-  .ml__top > * { min-width: 0; }
-  .ml__h { display: flex; align-items: center; justify-content: space-between; }
-  h2 { font-size: 2rem; }
+
+  .ml__top { flex: none; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s3) var(--s4); padding: var(--s3) var(--s5); background: var(--surface-low); }
+  h2 { font-size: 2rem; font-weight: 500; letter-spacing: -0.015em; }
+  h2 em { font-style: italic; font-weight: 400; color: var(--chili); }
   .ml__x { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--outline); border-radius: var(--radius-pill); }
-  .ml__x:hover { background: var(--sand); }
-  .ml__s { display: flex; align-items: center; gap: var(--s3); padding-inline: var(--s4); background: var(--cream); border: 1px solid var(--outline); border-radius: var(--radius-pill); }
-  .ml__s:focus-within { outline: 2px solid var(--charcoal); outline-offset: 1px; }
-  .ml__s input { flex: 1; min-width: 0; min-height: 46px; border: 0; background: none; font-size: 1rem; outline: none; }
+  .ml__x:hover, .ml__clr:hover { background: var(--sand); }
+  .ml__s { grid-column: 1 / -1; order: 3; display: flex; align-items: center; gap: var(--s3); padding: 0 4px 0 var(--s4); background: var(--paper); border: 1.5px solid var(--outline); border-radius: var(--radius-pill); color: var(--chili); }
+  .ml__s:focus-within { border-color: var(--chili); outline: 3px solid color-mix(in srgb, var(--chili) 25%, transparent); }
+  .ml__s input { flex: 1; min-width: 0; min-height: 50px; border: 0; background: none; font-size: 1.0625rem; color: var(--charcoal); outline: none; }
   .ml__s input::placeholder { color: var(--muted); opacity: 1; }
-  .ml__c { display: flex; gap: var(--s2); overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--s5) * -1); padding: 2px var(--s5) var(--s1); }
-  .ml__c button { flex: none; min-height: 44px; padding-inline: var(--s4); border: 1px solid var(--outline-variant); border-radius: var(--radius-pill); font-size: 0.875rem; font-weight: 700; background: var(--cream); transition: background-color 250ms ease, color 250ms ease; }
+  .ml__s input::-webkit-search-cancel-button { display: none; }
+  .ml__clr { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--charcoal); }
+  .ml__clr[hidden] { display: none; }
+
+  /* Kategori: baris geser di HP, daftar tegak di layar lebar */
+  .ml__c { flex: none; display: flex; gap: var(--s2); overflow-x: auto; scrollbar-width: none; padding: 2px var(--s5) var(--s3); background: var(--surface-low); border-bottom: 1px solid var(--gold); }
+  .ml__c button { flex: none; display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding-inline: var(--s4); border: 1px solid var(--outline-variant); border-radius: var(--radius-pill); font-size: 0.9375rem; font-weight: 700; background: var(--paper); transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease; }
+  .ml__c span { font-size: 0.8125rem; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
   .ml__c button:hover { border-color: var(--charcoal); }
   .ml__c button[aria-pressed='true'] { background: var(--chili); border-color: var(--chili); color: var(--cream); }
-  .ml__b { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: var(--s5) var(--s5) var(--s16); }
+  .ml__c button[aria-pressed='true'] span { color: var(--cream); }
+  .ml__c button.is-nol { border-style: dashed; font-weight: 400; color: var(--muted); }
+  .ml__c button.is-nol[aria-pressed='true'] { color: var(--cream); }
+
+  .ml__b { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--s5) var(--s16); }
   .ml__b:focus { outline: none; }
-  .ml__n { font-size: 0.875rem; color: var(--muted); }
-  .ml__cat { padding-top: var(--s8); }
-  .ml__cat h3 { font-size: 2rem; font-style: italic; color: var(--chili); margin-bottom: var(--s4); }
-  .ml__secs { display: grid; gap: var(--s8); }
-  .ml__sec h4 { font-family: var(--font-body); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding-bottom: var(--s2); border-bottom: 1px solid var(--gold); }
-  .ml__sec li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); padding-block: var(--s2); border-bottom: 1px solid var(--outline-variant); }
-  .ml__i small { display: block; font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
-  .ml__p { flex: none; font-size: 0.9375rem; font-variant-numeric: tabular-nums; color: var(--muted); }
-  .ml__none { padding-block: var(--s12); text-align: center; color: var(--muted); }
-  @media (min-width: 768px) {
-    .ml { width: min(1040px, calc(100vw - 64px)); height: min(860px, calc(100dvh - 64px)); margin: auto; border: 1px solid var(--outline-variant); border-radius: var(--radius); }
-    .ml__top { padding: var(--s5) var(--s8) var(--s4); }
-    .ml__c { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; }
-    .ml__b { padding-inline: var(--s8); }
-    .ml__secs { grid-template-columns: 1fr 1fr; column-gap: var(--s12); align-items: start; }
+  .ml__n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s3); padding-block: var(--s4) var(--s2); font-size: 0.875rem; color: var(--muted); }
+  .ml__r { font-weight: 700; font-size: 1rem; color: var(--charcoal); }
+
+  .ml__cat h3 { position: sticky; top: 0; z-index: 1; margin-inline: calc(var(--s5) * -1); padding: var(--s3) var(--s5) var(--s2); background: var(--paper); font-size: 1.875rem; font-style: italic; line-height: 1.1; color: var(--chili); }
+  .ml__cat { padding-bottom: var(--s6); }
+  .ml__sec { padding-top: var(--s2); }
+  .ml__sec:not([hidden]) ~ .ml__sec { margin-top: var(--s6); } /* bagian yang tersaring tidak menyisakan jarak */
+  .ml__sec h4 { font-family: var(--font-body); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding-bottom: var(--s2); border-bottom: 2px solid var(--gold); }
+  .ml__pil { padding-top: var(--s2); font-size: 0.875rem; color: var(--muted); }
+  .ml__sec li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: var(--s5); padding-block: 11px; border-bottom: 1px solid var(--outline-variant); break-inside: avoid; font-size: 1.0625rem; line-height: 1.4; }
+  .ml__sec li[hidden] { display: none; }
+  .ml__i small { display: block; margin-top: 2px; font-size: 0.875rem; line-height: 1.5; color: var(--muted); }
+  .ml__q { display: block; padding-block: 3px; font-size: 0.8125rem; line-height: 1.4; color: var(--muted); text-decoration: none; }
+  .ml__q b { color: var(--chili); text-decoration: underline; text-underline-offset: 3px; }
+  .ml__p { min-width: 5.5em; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+  .ml__p--q { font-weight: 400; color: var(--muted); }
+  :global(::highlight(cari)) { background: #f3dca6; color: #302922; }
+
+  .ml__none { display: grid; justify-items: center; gap: var(--s2); padding: var(--s14) var(--s4); text-align: center; color: var(--muted); }
+  .ml__none[hidden] { display: none; }
+  .ml__none b { font-family: var(--font-display); font-size: 1.75rem; font-weight: 500; line-height: 1.15; color: var(--charcoal); overflow-wrap: anywhere; }
+  .ml__none .btn { margin-top: var(--s4); }
+
+  @media (min-width: 640px) {
+    .ml__sec ul { columns: 2; column-gap: var(--s10); }
   }
+  @media (min-width: 768px) {
+    .ml { width: min(1180px, calc(100vw - 64px)); height: min(900px, calc(100dvh - 48px)); margin: auto; border-radius: 6px; }
+    .ml__top { grid-template-columns: auto 1fr auto; gap: var(--s8); padding: var(--s4) var(--s8); }
+    .ml__s { grid-column: auto; order: 0; }
+    .ml__c, .ml__b { padding-inline: var(--s8); }
+    .ml__cat h3 { margin-inline: calc(var(--s8) * -1); padding-inline: var(--s8); font-size: 2.25rem; }
+  }
+  @media (min-width: 1000px) {
+    .ml[open] { display: grid; grid-template: auto minmax(0, 1fr) / 250px minmax(0, 1fr); }
+    .ml__top { grid-column: 1 / -1; grid-template-columns: calc(250px - var(--s8)) 1fr auto; gap: 0 var(--s8); border-bottom: 1px solid var(--gold); }
+    .ml__c { flex-direction: column; gap: 2px; overflow: hidden auto; padding: var(--s5) var(--s4); background: color-mix(in srgb, var(--surface-low) 55%, var(--paper)); border: 0; border-right: 1px solid var(--outline-variant); }
+    .ml__c button, .ml__c button.is-nol { justify-content: space-between; min-height: 46px; border: 0; border-radius: 6px; background: none; text-align: left; }
+    .ml__c button:hover { background: var(--sand); }
+    .ml__c button[aria-pressed='true'] { background: var(--chili); }
+    .ml__b { padding-left: var(--s8); }
+  }
+
+  /* Tanpa JavaScript: daftar biasa di bawah halaman, tanpa tombol yang tidak bisa bekerja */
+  :global(html:not(.js)) .ml { display: block; position: static; width: auto; height: auto; opacity: 1; translate: 0 0; }
+  :global(html:not(.js)) .ml :is(.ml__s, .ml__x, .ml__c) { display: none; }
 </style>
 
 <script>
+  import { cocok, kataKunci } from '../lib/cari.ts';
+
+  const HASH = '#menu-lengkap';
   const dlg = document.getElementById('menu-lengkap') as HTMLDialogElement;
-  const input = dlg.querySelector<HTMLInputElement>('[data-cari]')!;
-  const isi = dlg.querySelector<HTMLElement>('[data-isi]')!;
+  const q = <T extends HTMLElement = HTMLElement>(s: string) => dlg.querySelector<T>(s)!;
+  const input = q<HTMLInputElement>('[data-cari]');
+  const hapus = q<HTMLButtonElement>('[data-hapus]');
+  const isi = q('[data-isi]');
+  const baris = q('[data-kats]');
+  const status = q('[data-jumlah]');
+  const none = q('[data-kosong]');
   const chips = [...dlg.querySelectorAll<HTMLButtonElement>('[data-kat]')];
-  const cats = [...dlg.querySelectorAll<HTMLElement>('[data-cat]')];
-  const status = dlg.querySelector<HTMLElement>('[data-jumlah]')!;
-  const none = dlg.querySelector<HTMLElement>('[data-kosong]')!;
+  const awal = chips.map((c) => c.querySelector('[data-n]')!.textContent!);
+  // Susunan menu dibaca sekali saja; saat mengetik cukup membandingkan teks.
+  const cats = [...dlg.querySelectorAll<HTMLElement>('[data-cat]')].map((el) => ({
+    el,
+    id: el.dataset.cat!,
+    secs: [...el.querySelectorAll<HTMLElement>('[data-sec]')].map((sec) => ({
+      el: sec,
+      items: [...sec.querySelectorAll<HTMLElement>('[data-item]')].map((li) => ({ el: li, teks: li.dataset.item!, menu: 'menu' in li.dataset })),
+    })),
+  }));
   let kat = '';
 
-  const apply = () => {
-    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-    let n = 0;
-    cats.forEach((c) => {
-      let inCat = 0;
-      c.querySelectorAll<HTMLElement>('[data-sec]').forEach((s) => {
-        let inSec = 0;
-        s.querySelectorAll<HTMLElement>('[data-item]').forEach((li) => {
-          const ok = (!kat || kat === c.dataset.cat) && words.every((w) => li.dataset.item!.includes(w));
-          li.hidden = !ok;
-          if (ok) inSec++;
-        });
-        s.hidden = !inSec;
-        inCat += inSec;
-      });
-      c.hidden = !inCat;
-      n += inCat;
+  /** Menandai kata yang cocok tanpa mengubah isi halaman (CSS Custom Highlight). */
+  const tandai = (kata: string[]) => {
+    if (!('highlights' in CSS)) return;
+    CSS.highlights.delete('cari');
+    if (!kata.length) return;
+    const ranges: Range[] = [];
+    isi.querySelectorAll<HTMLElement>('li:not([hidden]) [data-teks]').forEach((el) => {
+      const node = el.firstChild;
+      const teks = node?.textContent?.toLowerCase() ?? '';
+      for (const k of kata) {
+        const at = teks.indexOf(k);
+        if (!node || at < 0) continue;
+        const r = new Range();
+        r.setStart(node, at);
+        r.setEnd(node, at + k.length);
+        ranges.push(r);
+      }
     });
-    none.hidden = n > 0;
-    status.textContent = words.length || kat ? `${n} menu ditampilkan` : '';
+    CSS.highlights.set('cari', new Highlight(...ranges));
+  };
+
+  const apply = () => {
+    const ketikan = input.value.trim();
+    const kata = kataKunci(ketikan);
+    let tampil = 0; // di kategori terpilih
+    let semua = 0; // di seluruh menu
+    const perKat = new Map<string, number>();
+    for (const c of cats) {
+      let cocokKat = 0;
+      for (const s of c.secs) {
+        let ada = 0;
+        for (const i of s.items) {
+          const ok = cocok(i.teks, kata);
+          i.el.hidden = !ok;
+          if (ok) {
+            ada++;
+            if (kata.length || i.menu) cocokKat++;
+          }
+        }
+        s.el.hidden = !ada;
+      }
+      perKat.set(c.id, cocokKat);
+      semua += cocokKat;
+      c.el.hidden = !cocokKat || (!!kat && kat !== c.id);
+      if (!c.el.hidden) tampil += cocokKat;
+    }
+    chips.forEach((b, i) => {
+      const n = b.dataset.kat ? perKat.get(b.dataset.kat)! : semua;
+      b.querySelector('[data-n]')!.textContent = kata.length ? String(n) : awal[i];
+      b.classList.toggle('is-nol', !n);
+    });
+    const label = chips.find((b) => b.dataset.kat === kat)?.dataset.label;
+    hapus.hidden = !input.value;
+    status.textContent = (kata.length ? `${tampil} hasil untuk “${ketikan}”` : `${tampil} menu`) + (label ? ` di ${label}` : '');
+    none.hidden = tampil > 0;
+    if (!tampil) {
+      const pindah = !!kat && semua > 0;
+      none.querySelector('[data-kosong-judul]')!.textContent = `“${ketikan}” tidak ada ${label ? `di ${label}` : 'di menu kami'}`;
+      none.querySelector('[data-kosong-teks]')!.textContent = pindah ? `Tapi ada ${semua} hasil di kategori lain.` : 'Coba kata yang lebih pendek, misalnya “holat” atau “kopi”.';
+      none.querySelector('[data-reset-teks]')!.textContent = pindah ? 'Lihat di semua kategori' : 'Tampilkan semua menu';
+      none.dataset.pindah = String(pindah);
+    }
+    tandai(kata);
     isi.scrollTop = 0;
   };
-  input.addEventListener('input', apply);
+
   const pick = (id: string) => {
     kat = chips.some((c) => c.dataset.kat === id) ? id : '';
-    chips.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.kat === kat)));
+    chips.forEach((b) => {
+      const on = b.dataset.kat === kat;
+      b.setAttribute('aria-pressed', String(on));
+      // Kategori terpilih selalu terlihat di baris geser
+      if (on) baris.scrollTo({ left: b.offsetLeft - baris.offsetLeft - (baris.clientWidth - b.offsetWidth) / 2 });
+    });
     apply();
   };
-  chips.forEach((b) => b.addEventListener('click', () => pick(b.dataset.kat!)));
-  document.querySelectorAll<HTMLElement>('[data-open-menu]').forEach((b) =>
-    b.addEventListener('click', () => {
+
+  const buka = (id = '') => {
+    input.value = '';
+    if (!dlg.open) dlg.showModal();
+    pick(id);
+    // Komputer: langsung bisa mengetik. HP: jangan memunculkan papan ketik.
+    (matchMedia('(hover: hover) and (pointer: fine)').matches ? input : isi).focus({ preventScroll: true });
+  };
+
+  input.addEventListener('input', apply);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') isi.focus({ preventScroll: true }); // menutup papan ketik HP
+    if (e.key === 'Escape' && input.value) {
+      e.preventDefault(); // Esc pertama menghapus ketikan, Esc kedua menutup dialog
       input.value = '';
-      pick(b.dataset.openMenu ?? '');
-      dlg.showModal();
-      isi.focus({ preventScroll: true }); // jangan langsung memunculkan papan ketik HP
+      apply();
+    }
+  });
+  hapus.addEventListener('click', () => {
+    input.value = '';
+    apply();
+    input.focus();
+  });
+  q('[data-reset]').addEventListener('click', () => {
+    if (none.dataset.pindah !== 'true') input.value = '';
+    pick('');
+    isi.focus({ preventScroll: true });
+  });
+  const diam = matchMedia('(prefers-reduced-motion: reduce)');
+  chips.forEach((b) =>
+    b.addEventListener('click', () => {
+      pick(b.dataset.kat!);
+      if (diam.matches) return;
+      cats.forEach((c) => !c.el.hidden && c.el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' }));
     }),
   );
+  document.querySelectorAll<HTMLElement>('[data-open-menu]').forEach((b) => b.addEventListener('click', () => buka(b.dataset.openMenu)));
+
+  // Tautan langsung: /#menu-lengkap
+  const dariHash = () => location.hash === HASH && buka();
+  window.addEventListener('hashchange', dariHash);
+  dlg.addEventListener('close', () => location.hash === HASH && history.replaceState(null, '', location.pathname + location.search));
+  dariHash();
 </script>

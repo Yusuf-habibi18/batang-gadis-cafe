@@ -15,7 +15,7 @@
     "needsVerification": true
   },
   "phone": {
-    "display": "0853-5388-9465",
+    "display": "0853 5388 9465",
     "e164": "+6285353889465",
     "whatsapp": "6285353889465"
   },
@@ -41,7 +41,7 @@
     "partySizes": ["2", "4", "6", "8+"],
     "purposes": ["Makan", "Nongki", "Kerja", "Karaoke"]
   },
-  "priceRange": "Rp25.000–100.000",
+  "priceRange": "Rp25.000 sampai Rp100.000",
   "priceRangeNote": "per orang",
   "serviceFeePercent": 5,
   "servesCuisine": ["Masakan Mandailing", "Masakan Indonesia", "Kopi"],

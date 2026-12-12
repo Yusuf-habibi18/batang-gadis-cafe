@@ -1,10 +1,12 @@
 ---
+import BrandMark from './BrandMark.astro';
 import { addressLines, business, hoursSummary, waHref, waMessages } from '../lib/business';
 import { diBeranda, jalur } from '../lib/jalur';
 
 const year = new Date().getFullYear();
 const home = diBeranda(Astro.url.pathname);
 const p = home ? '' : jalur('/');
+const [nama1, ...nama2] = business.shortName.split(' ');
 const links = [
   { label: 'Cerita kami', href: `${p}#cerita` },
   { label: 'Menu andalan', href: `${p}#menu` },
@@ -18,7 +20,7 @@ const links = [
   <div class="container">
     <div class="ft__grid">
       <div class="ft__brand">
-        <p class="ft__name">{business.shortName}</p>
+        <p class="ft__name"><BrandMark size={56} /><span>{nama1} <em>{nama2.join(' ')}</em></span></p>
         <p>Tempat makan, ngopi, dan berkumpul dengan cita rasa Mandailing dan Tapanuli Selatan di {business.areaLabel}.</p>
       </div>
       <nav class="ft__col" aria-label="Navigasi footer">
@@ -45,14 +47,17 @@ const links = [
   .ft { background: var(--charcoal); color: var(--sand); border-top: 2px solid var(--gold); padding-block: var(--s16); font-size: 0.9375rem; line-height: 1.6; }
   .ft__grid { display: grid; gap: var(--s8); padding-bottom: var(--s12); border-bottom: 1px solid var(--outline); }
   .ft__brand { display: grid; gap: var(--s4); align-content: start; }
-  .ft__brand p:last-child { max-width: 24rem; }
-  .ft__name { font-family: var(--font-display); font-weight: 600; font-size: 2.25rem; line-height: 1.17; color: var(--cream); }
+  .ft__brand p { max-width: 24rem; }
+  .ft__name em { font-style: italic; font-weight: 500; color: #e9c98f; }
+  .ft__name :global(img) { filter: drop-shadow(0 0 0.6px #fbf7f0) drop-shadow(0 0 0.6px #fbf7f0) drop-shadow(0 0 0.8px #fbf7f0); }
+  .ft__name { display: flex; align-items: center; gap: var(--s3); font-family: var(--font-display); font-weight: 600; font-size: 2.25rem; line-height: 1.17; color: var(--cream); }
   .ft__h { margin-bottom: var(--s2); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); }
-  .ft a { display: inline-flex; align-items: center; min-height: 32px; color: var(--sand); text-decoration: none; }
+  .ft a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sand); text-decoration: none; }
   .ft a:hover { color: var(--cream); text-decoration: underline; }
   .ft__contact { display: grid; gap: var(--s2); align-content: start; justify-items: start; }
   .ft .ft__ig { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: underline; color: var(--cream); }
   .ft .ft__ig:hover { color: var(--gold); }
-  .ft__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s4); padding-top: var(--s6); font-size: 0.75rem; }
+  @media (max-width: 767px) { .ft__col ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s4); } }
+  .ft__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); padding-top: var(--s6); font-size: 0.75rem; }
   @media (min-width: 768px) { .ft__grid { grid-template-columns: 5fr 3fr 4fr; } }
 </style>

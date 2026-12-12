@@ -18,7 +18,7 @@ const [nama1, ...nama2] = business.shortName.split(' ');
 
 <header class:list={['hd', home ? 'hd--over' : 'is-solid']} id="site-header">
   <div class="container hd__in">
-    <a href={to('#beranda')} class="hd__brand" aria-label={`${business.shortName} — kembali ke atas`}>
+    <a href={to('#beranda')} class="hd__brand" aria-label={`${business.shortName}, kembali ke atas`}>
       <BrandMark size={52} eager />
       <span class="hd__text">{nama1} <em>{nama2.join(' ')}</em></span>
     </a>
@@ -30,7 +30,6 @@ const [nama1, ...nama2] = business.shortName.split(' ');
     </nav>
 
     <div class="hd__actions">
-      <a href={to('#lokasi')} class="btn btn--primary hd__cta"><span>Kunjungi kami</span></a>
       <button type="button" class="hd__toggle" id="nav-toggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="nav-drawer">
         <Icon name="menu" size={22} /><span class="visually-hidden">Buka navigasi</span>
       </button>
@@ -42,7 +41,7 @@ const [nama1, ...nama2] = business.shortName.split(' ');
 <dialog class="fx dr on-dark" id="nav-drawer" aria-label="Navigasi seluler">
   <div class="dr__in">
     <div class="dr__top">
-      <span class="dr__name">{nama1} <em>{nama2.join(' ')}</em></span>
+      <span class="dr__name"><BrandMark size={44} /><span>{nama1} <em>{nama2.join(' ')}</em></span></span>
       <button type="button" class="dr__x" data-close aria-label="Tutup navigasi"><Icon name="close" size={22} /></button>
     </div>
     <nav aria-label="Navigasi seluler">
@@ -52,7 +51,8 @@ const [nama1, ...nama2] = business.shortName.split(' ');
     </nav>
     <div class="dr__ft">
       <p>{hoursSummary}</p>
-      <a class="btn btn--light btn--block" href={waHref(waMessages.general)} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="navigasi"><Icon name="chat" size={20} /><span>Chat via WhatsApp</span></a>
+      <a class="btn btn--light btn--block" href={to('#menu-lengkap')}><Icon name="bowl" size={20} /><span>Lihat menu lengkap</span></a>
+      <a class="btn btn--outline-light btn--block" href={waHref(waMessages.general)} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="navigasi"><Icon name="chat" size={20} /><span>Chat via WhatsApp</span></a>
     </div>
   </div>
 </dialog>
@@ -76,7 +76,6 @@ const [nama1, ...nama2] = business.shortName.split(' ');
   .hd__nav a:hover::after, .hd__nav a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
   .hd.is-solid .hd__nav a:hover, .hd.is-solid .hd__nav a[aria-current] { color: var(--chili); }
   .hd__actions { display: flex; align-items: center; gap: var(--s4); }
-  .hd__cta { display: none; min-height: 44px; padding: 0 var(--s6); }
   .hd__toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: var(--radius-pill); }
   .hd__bar { position: absolute; inset: auto 0 -1px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; }
 
@@ -96,23 +95,27 @@ const [nama1, ...nama2] = business.shortName.split(' ');
   .dr { --from: 0 -24px; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--maroon); color: var(--cream); overflow-y: auto; }
   .dr__in { display: flex; flex-direction: column; min-height: 100%; padding: 0 var(--gutter) var(--s6); background: repeating-linear-gradient(45deg, rgb(198 161 91 / 0.07) 0 1px, transparent 1px 28px), repeating-linear-gradient(-45deg, rgb(198 161 91 / 0.07) 0 1px, transparent 1px 28px); }
   .dr__top { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
-  .dr__name { font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; letter-spacing: -0.025em; }
+  .dr__name { display: inline-flex; align-items: center; gap: var(--s3); font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; letter-spacing: -0.025em; }
   .dr__x { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgb(245 239 229 / 0.45); border-radius: var(--radius-pill); }
   .dr nav { flex: 1; display: grid; align-content: center; padding-block: var(--s4); }
   .dr nav a { display: flex; align-items: center; gap: var(--s4); min-height: 52px; padding-block: var(--s1); font-family: var(--font-display); font-size: clamp(1.9rem, 5.6svh, 2.75rem); line-height: 1.1; color: var(--cream); text-decoration: none; }
   .dr nav a::before { content: ''; width: 9px; height: 9px; background: var(--gold); transform: rotate(45deg) scale(0.45); transition: transform 400ms var(--e-out); }
   .dr nav a[aria-current]::before, .dr nav a:hover::before { transform: rotate(45deg) scale(1); }
   .dr nav a[aria-current] { font-style: italic; }
-  .dr__ft { display: grid; gap: var(--s4); font-size: 0.875rem; color: var(--sand); }
+  /* Garis cokelat logo tetap terbaca di atas marun */
+  .dr__name :global(img) { filter: drop-shadow(0 0 0.6px #fbf7f0) drop-shadow(0 0 0.6px #fbf7f0) drop-shadow(0 0 0.8px #fbf7f0); }
+  .dr__ft { display: grid; gap: var(--s3); font-size: 0.875rem; color: var(--sand); }
 
   @media (prefers-reduced-motion: no-preference) {
     .dr[open] li { animation: dr-in 700ms var(--e-out) both; animation-delay: calc(90ms + var(--i) * 55ms); }
     @keyframes dr-in { from { opacity: 0; transform: translateY(26px); } }
   }
   @media (prefers-reduced-motion: reduce) { .hd::before, .hd__in, .hd__nav a::after { transition: none; } }
-  @media (min-width: 640px) { .hd__cta { display: inline-flex; } }
   @media (min-width: 1080px) {
     .hd__nav { display: block; }
-    .hd__toggle { display: none; }
+    .hd__actions { display: none; }
+    /* Menu tepat di tengah layar, berapa pun lebar logonya */
+    .hd__in { display: grid; grid-template-columns: 1fr auto 1fr; }
+    .hd__brand { justify-self: start; }
   }
 </style>

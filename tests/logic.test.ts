@@ -11,6 +11,7 @@ import {
   type DayHours,
 } from '../src/lib/hours.ts';
 import { buildEventMessage, buildReservationMessage, waUrl } from '../src/lib/whatsapp.ts';
+import { cocok, indeks, kataKunci } from '../src/lib/cari.ts';
 import { validateEvent, validateReservation } from '../src/lib/validation.ts';
 
 const business = JSON.parse(readFileSync(new URL('../src/data/business.json', import.meta.url), 'utf8'));
@@ -52,7 +53,7 @@ test('status buka/tutup mengikuti jam Jumat & Sabtu', () => {
 });
 
 test('ringkasan jam buka', () => {
-  assert.equal(summarizeHours(hours), 'Setiap hari 10.00–22.00 · Jumat & Sabtu sampai 23.00');
+  assert.equal(summarizeHours(hours), 'Setiap hari 10.00 sampai 22.00 · Jumat & Sabtu sampai 23.00');
 });
 
 test('slot reservasi: batas 1 jam sebelum tutup, Jumat/Sabtu sampai 22.00', () => {
@@ -94,9 +95,9 @@ test('validasi reservasi: tanggal lewat & jam di luar jam buka', () => {
   assert.match(validateReservation({ ...valid, tanggal: '2026-12-09' }, c).tanggal!, /sudah lewat/);
   assert.match(validateReservation({ ...valid, tanggal: '2026-02-30' }, c).tanggal!, /tidak valid/);
   // Kamis 21.30 ditolak, Jumat 22.00 diterima, Jumat 22.30 ditolak
-  assert.match(validateReservation({ ...valid, tanggal: '2026-12-10', jam: '21:30' }, c).jam!, /10\.00–21\.00/);
+  assert.match(validateReservation({ ...valid, tanggal: '2026-12-10', jam: '21:30' }, c).jam!, /10\.00 sampai 21\.00/);
   assert.equal(validateReservation({ ...valid, tanggal: '2026-12-11', jam: '22:00' }, c).jam, undefined);
-  assert.match(validateReservation({ ...valid, tanggal: '2026-12-11', jam: '22:30' }, c).jam!, /Jumat.*10\.00–22\.00/);
+  assert.match(validateReservation({ ...valid, tanggal: '2026-12-11', jam: '22:30' }, c).jam!, /Jumat.*10\.00 sampai 22\.00/);
   assert.match(validateReservation({ ...valid, tanggal: '2026-12-12', jam: '09:30' }, c).jam!, /Sabtu/);
   // Hari ini, jam sudah lewat
   assert.match(validateReservation({ ...valid, tanggal: '2026-12-10', jam: '10:00' }, c).jam!, /terlalu dekat/);
@@ -162,4 +163,13 @@ test('data menu: jumlah entri sesuai audit dan tidak ada ID ganda', () => {
   const paket = items.filter((i: any) => i.contents);
   assert.equal(paket.length, 10);
   assert.equal(paket.reduce((n: number, p: any) => n + p.contents.length, 0), 99);
+});
+
+test('pencarian menu: tanda baca, spasi, singkatan, dan urutan kata tidak berpengaruh', () => {
+  const ada = (teks: string[], ketikan: string) => cocok(indeks(...teks), kataKunci(ketikan));
+  for (const k of ['tuk-tuk', 'tuktuk', 'TUK TUK', 'sambal tuk', 'tuk sambal']) assert.ok(ada(['Sambal Tuk-tuk', 'Lauk dan gulai'], k), k);
+  assert.ok(ada(['Nasi Goreng Kampung'], 'nasgor'));
+  assert.ok(ada(['Café Latte'], 'cafe'));
+  assert.ok(ada(['Apa saja'], '  '));
+  assert.ok(!ada(['Sambal Tuk-tuk'], 'rendang'));
 });

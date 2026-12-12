@@ -37,14 +37,14 @@ const raw: Raw[] = [
   },
   {
     id: 'daun-ubi-tumbuk', item: 'daun-ubi-tumbuk', foto: 'daun-ubi-tumbuk', judul: ['Daun Ubi', 'Tumbuk'], jenis: 'Masakan rumahan',
-    teks: 'Daun singkong muda yang ditumbuk halus lalu dimasak berkuah — hidangan rumahan yang akrab di meja Mandailing.',
+    teks: 'Daun singkong muda yang ditumbuk halus lalu dimasak berkuah, hidangan rumahan yang akrab di meja Mandailing.',
     bagian: 'lauk-dan-gulai', bagianJudul: 'Lauk dan gulai lainnya', alt: 'Daun ubi tumbuk dalam mangkuk keramik krem (ilustrasi)',
     tema: { bg: '#454f31', ink: '#f5efe5', soft: '#e4dcc6', acc: '#e0bd78' }, lebar: 98,
     bahan: [['svg:ranting', 0, 16, 120, -28, 0.4, 0], ['svg:ranting', 86, 66, 120, 140, 0.8, 0], ['b-cabai-iris', 93, 14, 66, 18, 0.9, 0], ['b-daun', 4, 88, 64, 60, 0.7, 0]],
   },
   {
     id: 'ikan-sale-balado', item: 'ikan-sale-balado', foto: 'ikan-sale-balado', judul: ['Ikan Sale', 'Balado'], jenis: 'Ikan asap',
-    teks: 'Ikan asap yang dimasak dengan sambal balado — aroma asap bertemu pedasnya cabai.',
+    teks: 'Ikan asap yang dimasak dengan sambal balado. Aroma asap bertemu pedasnya cabai.',
     bagian: 'ikan-dan-sayur', bagianJudul: 'Ikan dan sayur lainnya', alt: 'Ikan sale berbalut cabai merah di piring krem (ilustrasi)',
     tema: { bg: '#7a1b20', ink: '#f5efe5', soft: '#efd9c4', acc: '#e9c98f' }, lebar: 112, uap: true,
     bahan: [['b-cabai', 6, 6, 74, 10, 0.9, 0], ['b-limau', 96, 84, 84, 24, 0.8, 0], ['b-bawang-2', 94, 8, 60, -18, 0.5, 0], ['b-cabai', -2, 86, 52, 120, 0.5, 0]],
@@ -65,7 +65,7 @@ const raw: Raw[] = [
   },
   {
     id: 'kopi-susu-medan', item: 'kopi-susu-medan', foto: 'kopi-susu-medan', judul: ['Kopi Susu', 'Medan'], jenis: 'Kopi Sian Huta',
-    teks: 'Kopi susu Medan dari deretan Kopi Sian Huta — untuk siang yang santai dan sore yang produktif.',
+    teks: 'Kopi susu Medan dari deretan Kopi Sian Huta, untuk siang yang santai dan sore yang produktif.',
     bagian: 'kopi-sian-huta', bagianJudul: 'Kopi Sian Huta lainnya', alt: 'Segelas kopi susu dengan es (ilustrasi)',
     tema: { bg: '#3b2b21', ink: '#f5efe5', soft: '#e8d5b5', acc: '#e0b877' }, lebar: 40,
     bahan: [['svg:biji', 10, 8, 50, 30, 0.6, 0], ['svg:biji', 88, 14, 66, -20, 0.9, 0], ['svg:biji', 84, 82, 44, 64, 0.5, 0], ['svg:biji', 6, 72, 70, -48, 0.8, 0]],

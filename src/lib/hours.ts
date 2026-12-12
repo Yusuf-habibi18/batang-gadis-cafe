@@ -150,14 +150,14 @@ export function reservationSlots(
   return slots;
 }
 
-/** Ringkasan jam buka, mis. "Setiap hari 10.00–22.00 · Jumat & Sabtu sampai 23.00" */
+/** Ringkasan jam buka, mis. "Setiap hari 10.00 sampai 22.00 · Jumat & Sabtu sampai 23.00" */
 export function summarizeHours(hours: DayHours[]): string {
   const key = (h: DayHours) => `${h.open}-${h.close}`;
   const counts = new Map<string, number>();
   for (const h of hours) counts.set(key(h), (counts.get(key(h)) ?? 0) + 1);
   const [mainKey] = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
   const main = hours.find((h) => key(h) === mainKey)!;
-  const base = `${hours.length === 7 ? 'Setiap hari' : 'Buka'} ${formatTime(toMinutes(main.open))}–${formatTime(toMinutes(main.close))}`;
+  const base = `${hours.length === 7 ? 'Setiap hari' : 'Buka'} ${formatTime(toMinutes(main.open))} sampai ${formatTime(toMinutes(main.close))}`;
   const exceptions = WEEK_ORDER.map((d) => hoursFor(hours, d)).filter(
     (h): h is DayHours => !!h && key(h) !== mainKey,
   );
@@ -167,6 +167,6 @@ export function summarizeHours(hours: DayHours[]): string {
   const joined = names.length > 1 ? `${names.slice(0, -1).join(', ')} & ${names.at(-1)}` : names[0];
   if (sameOpen) return `${base} · ${joined} sampai ${formatTime(toMinutes(exceptions[0].close))}`;
   return `${base} · ${exceptions
-    .map((h) => `${DAY_NAMES[h.day]} ${formatTime(toMinutes(h.open))}–${formatTime(toMinutes(h.close))}`)
+    .map((h) => `${DAY_NAMES[h.day]} ${formatTime(toMinutes(h.open))} sampai ${formatTime(toMinutes(h.close))}`)
     .join(' · ')}`;
 }

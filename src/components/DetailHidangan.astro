@@ -15,7 +15,7 @@ const { meta } = getMenu();
   {sajian.map((s) => (
     <article class="dt__a" data-detail={s.id} data-nama={s.nama} hidden>
       <div class="dt__ph" style={`--bg:${s.tema.bg};--w:${s.lebar > 80 ? 78 : s.lebar > 50 ? 52 : 26}%`}>
-        <Picture src={potongan(s.foto)} alt={s.alt} formats={['avif', 'webp']} quality={88} fallbackFormat="png" />
+        <Picture src={potongan(s.foto)} alt={s.alt} widths={[480, 760]} sizes="(min-width: 760px) 400px, 80vw" formats={['avif', 'webp']} quality={70} fallbackFormat="png" />
       </div>
       <div class="dt__b">
         <p class="dt__k">{s.kategori}</p>

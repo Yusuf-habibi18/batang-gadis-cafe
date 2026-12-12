@@ -28,7 +28,7 @@ export const hoursTable = WEEK_ORDER.map((day) => {
   return {
     day,
     name: DAY_NAMES[day],
-    text: h ? `${formatTime(toMinutes(h.open))}–${formatTime(toMinutes(h.close))}` : 'Tutup',
+    text: h ? `${formatTime(toMinutes(h.open))} sampai ${formatTime(toMinutes(h.close))}` : 'Tutup',
   };
 });
 
@@ -37,9 +37,10 @@ export const serviceFeeNote = `Harga belum termasuk service fee ${raw.serviceFee
 /** Pesan pembuka WhatsApp yang sering dipakai */
 export const waMessages = {
   general: 'Halo Batang Gadis, saya mau tanya-tanya dulu.',
-  kerja: 'Halo Batang Gadis, saya mau tanya: apakah ada Wi-Fi dan colokan listrik kalau mau kerja di sana? Jam berapa biasanya lebih sepi?',
+  kerja: 'Halo Batang Gadis, saya mau tanya: apakah ada WiFi dan colokan listrik kalau mau kerja di sana? Jam berapa biasanya lebih sepi?',
   karaoke: 'Halo Batang Gadis, saya mau tanya soal karaoke: ruangan, kapasitas, dan harganya.',
   acara: 'Halo Batang Gadis, saya mau tanya soal tempat untuk acara.',
   pesan: (hidangan: string) => `Halo Batang Gadis, saya mau pesan ${hidangan}. Apakah tersedia hari ini?`,
+  harga: (hidangan: string) => `Halo Batang Gadis, saya mau tanya harga ${hidangan} saat ini.`,
   nongki: 'Halo Batang Gadis, saya mau tanya: hari ini masih ada tempat buat nongki?',
 };
