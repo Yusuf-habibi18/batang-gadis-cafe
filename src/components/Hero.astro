@@ -1,104 +1,193 @@
 ---
 /**
- * Layar pembuka. Foto sumber hanya ±512 px, jadi suasana layar penuh datang dari
- * latar yang sengaja buram; foto tajam tampil di depan dengan ukuran terbatas.
+ * Layar pembuka: meja makan dilihat lewat lensa. Latar (foto yang sama dengan `hero`) sengaja
+ * lepas fokus, hidangan di depan tajam, uap digambar langsung. Saat digulir kamera mendekat
+ * ke meja lalu layar berikutnya menutupnya. Belum ada rekaman asli, jadi tidak memakai video.
  */
 import { Picture } from 'astro:assets';
 import Button from './Button.astro';
 import { business } from '../lib/business';
-import { foto, pic } from '../lib/foto';
+import { foto, potongan } from '../lib/foto';
+
+// Urut dari belakang ke depan. z = kedalaman (0 jauh, 1 dekat) untuk paralaks.
+const meja = [
+  { foto: 'daun-ubi-tumbuk', z: 0.25, w: 27 },
+  { foto: 'holat', z: 0.45, w: 34 },
+  { foto: 'ikan-sale-balado', z: 0.75, w: 47 },
+  { foto: 'sambal-tuk-tuk', z: 1, w: 27 },
+];
 ---
 
-<section id="beranda" class="hero on-dark" aria-labelledby="page-title">
-  <div class="hero__bg" aria-hidden="true">
-    <Picture src={foto('latar-hero')} alt="" loading="eager" formats={['webp']} quality={70} class="hero__bgimg" />
+<section class="hero on-dark" aria-labelledby="page-title" data-hero>
+  <div class="hero__bg" aria-hidden="true" data-bg>
+    <Picture src={foto('latar-hero')} alt="" loading="eager" formats={['avif', 'webp']} quality={78} widths={[720, 1440]} sizes="(max-width: 899px) 150vw, 100vw" class="hero__bgimg" />
+  </div>
+
+  <div class="hero__meja" role="img" aria-label="Ikan sale balado, holat, daun ubi tumbuk, dan sambal tuk-tuk di atas meja (ilustrasi)">
+    {meja.map((m, i) => (
+      <div class={`sj sj--${i}`} style={`--k:${i}`} data-z={m.z} aria-hidden="true">
+        <div class="sj__m">
+          <span class="sj__by"></span>
+          <Picture src={potongan(m.foto)} alt="" loading="eager" fetchpriority={i === 2 ? 'high' : 'auto'} formats={['avif', 'webp']} fallbackFormat="png" quality={70} widths={[480, 760, 960, potongan(m.foto).width]} sizes={`(max-width: 899px) ${Math.round(m.w * 1.9)}vw, ${m.w}vw`} class="sj__img" />
+        </div>
+      </div>
+    ))}
+    <canvas class="hero__uap" data-uap="0.66,0.3,0.2,0.68;0.36,0.02,0.2,0.8;0.22,0.34,0.13,0.6" aria-hidden="true"></canvas>
   </div>
 
   <div class="container hero__in">
-    <div class="hero__copy">
-      <h1 id="page-title">
-        <span class="ln"><span style="--i:0">Cita Rasa</span></span>
-        <span class="ln"><span style="--i:1">yang <em>Membawa</em></span></span>
-        <span class="ln"><span style="--i:2"><em>Pulang.</em></span></span>
-      </h1>
-      <p class="hero__lead hero__a" style="--i:3">
+    <h1 id="page-title">
+      <span class="ln" data-baris="-9"><span style="--i:0">Cita Rasa yang</span></span>
+      <span class="ln" data-baris="7"><span style="--i:1"><em>Membawa Pulang.</em></span></span>
+    </h1>
+    <div class="hero__b" data-isi-hero>
+      <p class="hero__lead hero__a" style="--i:0">
         Hangatnya dapur tepi sungai di Tapanuli Selatan, kini di {business.areaLabel}, untuk makan bersama keluarga, kopi sore, dan pertemuan yang berarti.
       </p>
-      <div class="hero__cta hero__a" style="--i:4">
+      <div class="hero__cta hero__a" style="--i:1">
         <Button href="#menu" size="lg" data-magnet>Lihat menu</Button>
         <Button href="#kontak" variant="outline-light" size="lg">Rencanakan kunjungan</Button>
       </div>
-      <p class="hero__cap hero__cap--hp hero__a" style="--i:6" aria-hidden="true">Meja khas Tabagsel · foto ilustrasi</p>
     </div>
-
-    <div class="hero__art">
-      <svg class="hero__motif" viewBox="0 0 400 400" fill="none" stroke="#C6A15B" aria-hidden="true">
-        <path d="M200 6l194 194-194 194L6 200z" />
-        <path d="M200 40l160 160-160 160L40 200z" stroke-dasharray="2 7" />
-        <path d="M200 74l126 126-126 126L74 200z" />
-        {[0, 90, 180, 270].map((r) => <path d="M200 6l17 17-17 17-17-17z" transform={`rotate(${r} 200 200)`} fill="#C6A15B" fill-opacity=".35" />)}
-      </svg>
-      <figure class="hero__main">
-        <div class="ph"><Picture src={foto('hero')} alt="Ikan bakar, daun ubi tumbuk, sambal, dan nasi hangat di meja kayu (ilustrasi)" loading="eager" fetchpriority="high" {...pic} /></div>
-      </figure>
-      <div class="hero__inset" aria-hidden="true">
-        <div class="ph"><Picture src={foto('sambal-tuktuk')} alt="" loading="eager" {...pic} /></div>
-      </div>
-      <p class="hero__cap hero__a" style="--i:6">Meja khas Tabagsel · foto ilustrasi</p>
-    </div>
+    <p class="hero__cap hero__a" style="--i:2">Foto ilustrasi</p>
   </div>
+  <span class="hero__tirai" data-tirai aria-hidden="true"></span>
 </section>
 
 <style>
-  .hero { position: relative; display: flex; flex-direction: column; min-height: 100svh; overflow: clip; background: #1d1713; color: var(--cream); }
-  .hero__bg { position: absolute; inset: 0; }
-  .hero__bg :global(.hero__bgimg) { width: 100%; height: 100%; object-fit: cover; }
-  .hero__bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(29 23 19 / 0.94) 0%, rgb(29 23 19 / 0.78) 45%, rgb(29 23 19 / 0.5) 100%), linear-gradient(0deg, rgb(29 23 19 / 0.85), transparent 45%); }
-  .hero__in { position: relative; flex: 1; display: flex; flex-direction: column; padding-top: calc(var(--header-h) + var(--s4)); padding-bottom: var(--s16); }
-  .hero__copy { position: relative; z-index: 2; display: grid; gap: var(--s5); justify-items: start; margin-top: calc(var(--s10) * -1); }
-  h1 { font-size: clamp(2.5rem, 14vw, 4.25rem); line-height: 0.98; font-weight: 500; letter-spacing: -0.02em; text-shadow: 0 2px 30px rgb(29 23 19 / 0.55); }
-  h1 em { color: #e9c98f; }
-  .ln { display: block; white-space: nowrap; overflow: clip; overflow-clip-margin: 0.05em; padding-block: 0.06em 0.16em; margin-bottom: -0.2em; }
+  .hero { position: sticky; top: 0; height: 100svh; min-height: 600px; overflow: clip; background: #17110d; color: var(--cream); }
+  .hero__bg { position: absolute; inset: -4%; }
+  .hero__bg :global(.hero__bgimg) { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
+  /* Pencahayaan: gelap di sisi teks, hangat di meja */
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background:
+    linear-gradient(180deg, rgb(23 17 13 / 0.72), transparent 26%),
+    linear-gradient(90deg, rgb(23 17 13 / 0.94) 0%, rgb(23 17 13 / 0.8) 32%, rgb(23 17 13 / 0.35) 66%, rgb(23 17 13 / 0.3) 100%),
+    linear-gradient(0deg, rgb(23 17 13 / 0.85), transparent 46%); }
+  /* Tirai gelap saat bagian berikutnya naik */
+  .hero__tirai { position: absolute; inset: 0; z-index: 5; background: #17110d; opacity: 0; pointer-events: none; will-change: opacity; }
+
+  .hero__in { position: relative; z-index: 4; height: 100%; display: flex; flex-direction: column; gap: var(--s5); padding-top: calc(var(--header-h) + 3svh); pointer-events: none; }
+  .hero__in :global(a) { pointer-events: auto; }
+  /* Lapisan sendiri supaya guliran hanya menggeser, tidak menggambar ulang */
+  .hero__bg, .sj { will-change: translate, scale; }
+  .ln, .hero__b { will-change: translate; }
+  h1 { font-size: clamp(2.75rem, 13.4vw, 5.5rem); line-height: 0.9; font-weight: 500; letter-spacing: -0.035em; text-shadow: 0 4px 40px rgb(23 17 13 / 0.6); }
+  h1 em { font-weight: 400; color: #e9c98f; }
+  .ln { display: block; overflow: clip; overflow-clip-margin: 0.06em; padding-block: 0.06em 0.2em; margin-bottom: -0.16em; }
   .ln > span { display: block; }
-  .hero__lead { max-width: 44ch; font-size: 1.0625rem; line-height: 1.65; color: var(--sand); }
+  .hero__b { display: grid; gap: var(--s5); justify-items: start; }
+  .hero__lead { max-width: 40ch; font-size: 1.0625rem; line-height: 1.6; color: var(--sand); }
   .hero__cta { display: flex; flex-wrap: wrap; gap: var(--s3); }
-  @media (max-width: 479px) { .hero__cta { width: 100%; } .hero__cta :global(.btn) { flex: 1 1 100%; } }
+  .hero__cap { position: absolute; right: var(--gutter); bottom: 10px; font-size: 0.75rem; color: var(--sand); text-shadow: 0 1px 4px #17110d; }
 
+  /* ---------- Meja ---------- */
+  .hero__meja { --u: 1vw; position: absolute; z-index: 2; right: -14vw; bottom: 0; width: 120vw; height: 46svh; }
+  .sj { position: absolute; width: calc(var(--w) * var(--u)); }
+  .sj__m { position: relative; }
+  .sj :global(picture) { display: contents; }
+  .sj :global(.sj__img) { position: relative; display: block; width: 100%; height: auto; }
+  .sj--0 :global(.sj__img), .sj--1 :global(.sj__img) { opacity: 0.86; } /* meredup ke latar gelap; lebih ringan daripada filter */
+  .sj__by { position: absolute; inset: 34% -7% -9% -7%; border-radius: 50%; background: radial-gradient(closest-side, rgb(12 7 4 / 0.85), rgb(12 7 4 / 0.5) 55%, transparent); }
+  .sj--0 { --w: 52; left: 4vw; bottom: 15svh; }
+  .sj--1 { --w: 64; left: 46vw; bottom: 13svh; }
+  .sj--2 { --w: 84; left: 18vw; bottom: -5svh; }
+  .sj--3 { display: none; }
+  .hero__uap { position: absolute; left: 0; bottom: 14svh; width: 100%; height: 46svh; opacity: 0; transition: opacity 2.4s ease 1.1s; pointer-events: none; }
+  .hero__uap.is-hidup { opacity: 1; }
 
-  .hero__art { position: relative; order: -1; margin: calc((var(--header-h) + var(--s4)) * -1) calc(var(--gutter) * -1) 0; }
-  .hero__main { margin: 0; }
-  .hero__main .ph { aspect-ratio: 1; max-height: max(230px, 100svh - 470px); background: none; mask-image: linear-gradient(#000 62%, transparent); }
-  .hero__main .ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(29 23 19 / 0.8) 0%, transparent 50%), linear-gradient(180deg, rgb(29 23 19 / 0.8), transparent 34%); }
-  .hero__motif, .hero__inset, .hero__cap { display: none; }
-  .hero__cap--hp { display: block; font-size: 0.75rem; color: var(--sand); }
+  @media (max-width: 479px) { .hero__cta { width: min(100%, 340px); } .hero__cta :global(.btn) { flex: 1 1 100%; } }
+  /* HP pendek: meja mundur supaya tombol tidak tertutup */
+  @media (max-width: 599px) and (max-height: 740px) { .hero__meja { bottom: -13svh; } .hero__in { padding-top: calc(var(--header-h) + 1svh); gap: var(--s4); } .hero__b { gap: var(--s4); } .hero__lead { font-size: 1rem; line-height: 1.5; } .hero__cap { text-shadow: 0 0 6px #17110d, 0 0 3px #17110d; } }
+  @media (min-width: 600px) and (max-width: 899px) { .hero__meja { --u: 0.86vw; } }
 
   @media (min-width: 900px) {
-    .hero__in { display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; padding-block: calc(var(--header-h) + var(--s6)) var(--s20); }
-    .hero__copy { grid-column: 1 / 8; grid-row: 1; margin: 0; gap: var(--s6); }
-    h1 { font-size: clamp(3.75rem, min(8vw, 13svh), 7.75rem); }
-    /* Foto mengalir sampai tepi kanan layar; rasionya mengikuti foto asli supaya tidak banyak diperbesar */
-    .hero__art { grid-column: 6 / 13; grid-row: 1; order: 0; margin: 0 calc(-1 * clamp(var(--gutter), (100vw - var(--container)) / 2, 280px)) 0 0; }
-    .hero__main .ph { aspect-ratio: 8 / 5; max-height: calc(100svh - var(--header-h) - 180px); border-radius: var(--radius) 0 0 var(--radius); mask-image: none; }
-    .hero__main .ph::after { background: linear-gradient(90deg, rgb(29 23 19 / 0.82) 0%, rgb(29 23 19 / 0.2) 42%, transparent 60%); }
-    .hero__motif { display: block; position: absolute; width: 62%; right: 4%; top: -24%; opacity: 0.45; }
-    .hero__inset { display: block; position: absolute; right: 16%; bottom: -56px; width: 26%; padding: 6px; background: var(--cream); box-shadow: 0 24px 50px -20px rgb(0 0 0 / 0.7); }
-    .hero__inset .ph { aspect-ratio: 4 / 3; }
-    .hero__cap--hp { display: none; }
-    .hero__art .hero__cap { display: block; position: absolute; right: calc(42% + 20px); top: calc(100% + 12px); white-space: nowrap; font-size: 0.75rem; letter-spacing: 0.04em; color: var(--sand); }
+    .hero__in { padding-top: calc(var(--header-h) + 5svh); padding-bottom: 8svh; justify-content: space-between; }
+    h1 { font-size: clamp(4.5rem, min(10.4vw, 19svh), 12rem); }
+    .hero__b { width: min(40%, 460px); }
+    .hero__cap { right: auto; left: max(var(--gutter), (100% - var(--container)) / 2); bottom: 2.6svh; }
+    .hero__meja { --u: min(1vw, 1.72svh); right: 0; width: calc(66 * var(--u)); height: calc(40 * var(--u)); }
+    .sj--0 { --w: 27; left: calc(1 * var(--u)); bottom: calc(13 * var(--u)); }
+    .sj--1 { --w: 34; left: calc(27 * var(--u)); bottom: calc(11 * var(--u)); }
+    .sj--2 { --w: 47; left: calc(7 * var(--u)); bottom: calc(-4 * var(--u)); }
+    .sj--3 { --w: 27; display: block; left: calc(47 * var(--u)); bottom: calc(-5.5 * var(--u)); }
+    .hero__uap { bottom: calc(12 * var(--u)); height: calc(36 * var(--u)); }
   }
 
+  @media (min-width: 900px) and (max-width: 1199px) { .hero__meja { --u: min(0.94vw, 1.5svh); } .hero__b { width: 31%; } }
+
+  /* ---------- Pembukaan: cahaya, meja ditata, lalu judul ---------- */
   @media (prefers-reduced-motion: no-preference) {
-    .ln > span { animation: ln 1200ms var(--e-out) both; animation-delay: calc(250ms + var(--i) * 130ms); }
-    .hero__a { animation: rise 1000ms var(--e-out) both; animation-delay: calc(300ms + var(--i) * 120ms); }
-    .hero__main .ph { animation: curtain 1500ms var(--e-inout) 100ms both; }
-    .hero__main :global(.img) { animation: slow 16s ease-out both; }
-    .hero__inset { animation: rise 1100ms var(--e-out) 1200ms both; }
-    .hero__bg :global(.hero__bgimg) { animation: slow 20s ease-out both; }
-    .hero__motif { animation: spin 140s linear infinite; }
-    @keyframes ln { from { transform: translateY(115%) rotate(2deg); } }
+    .hero__bg :global(.hero__bgimg) { animation: fokus 2600ms var(--e-out) both; }
+    .sj__m { animation: tata 1500ms var(--e-out) calc(250ms + var(--k) * 130ms) both; }
+    .ln > span { animation: ln 1250ms var(--e-out) calc(350ms + var(--i) * 150ms) both; }
+    .hero__a { animation: rise 1000ms var(--e-out) calc(750ms + var(--i) * 130ms) both; }
+    @keyframes fokus { from { opacity: 0; transform: scale(1.14); } }
+    @keyframes tata { from { opacity: 0; transform: translate(9vw, 16vh) scale(1.12); } 45% { opacity: 1; } }
+    @keyframes ln { from { transform: translateY(112%) rotate(2.5deg); } }
     @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
-    @keyframes curtain { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-    @keyframes slow { from { transform: scale(1.16); } to { transform: scale(1.02); } }
-    @keyframes spin { to { transform: rotate(360deg); } }
   }
 </style>
+
+<script>
+  import { ikutiGulir, jepit, tenang } from '../scripts/gulir.ts';
+  import { pasangUap } from '../scripts/uap.ts';
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]')!;
+  pasangUap(hero.querySelector('canvas')!);
+
+  // Gaya dipasang langsung ke elemen yang bergerak. (Variabel CSS di induk memaksa browser
+  // menghitung ulang gaya seluruh isi hero di setiap gambar.)
+  const satu = (q: string) => hero.querySelector<HTMLElement>(q)!;
+  const bg = satu('[data-bg]');
+  const isi = satu('[data-isi-hero]');
+  const tirai = satu('[data-tirai]');
+  const piring = [...hero.querySelectorAll<HTMLElement>('[data-z]')].map((el) => ({ el, z: Number(el.dataset.z) }));
+  const baris = [...hero.querySelectorAll<HTMLElement>('[data-baris]')].map((el) => ({ el, d: Number(el.dataset.baris) }));
+  let p = 0; // 0 = hero penuh, 1 = tertutup bagian berikutnya
+  let cx = 0;
+  let cy = 0;
+  const gambar = () => {
+    bg.style.translate = `${cx * 10}px ${cy * 6}px`;
+    bg.style.scale = String(1 + p * 0.14);
+    for (const { el, z } of piring) {
+      el.style.translate = `${cx * z * -26}px ${cy * z * -14 + p * (z - 0.15) * 0.22 * innerHeight}px`;
+      el.style.scale = String(1 + p * z * 0.2);
+    }
+    for (const { el, d } of baris) el.style.translate = `${p * d}vw 0`;
+    isi.style.translate = `0 ${p * -60}px`;
+    isi.style.opacity = String(Math.max(0, 1 - p * 1.6));
+    tirai.style.opacity = String(p * 0.75);
+  };
+
+  if (!tenang.matches) {
+    // Kamera mendekat mengikuti guliran. Setelah tertutup penuh, hero disembunyikan supaya uapnya berhenti.
+    ikutiGulir(
+      () => jepit(scrollY / hero.offsetHeight),
+      (v) => {
+        p = v;
+        hero.style.visibility = p > 0.995 ? 'hidden' : '';
+        gambar();
+      },
+      0.2,
+    );
+    // Paralaks penunjuk: hanya tetikus
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      let tx = 0, ty = 0, raf = 0;
+      const tick = () => {
+        cx += (tx - cx) * 0.06;
+        cy += (ty - cy) * 0.06;
+        gambar();
+        raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.004 ? requestAnimationFrame(tick) : 0;
+      };
+      hero.addEventListener('pointermove', (e) => {
+        tx = (e.clientX / innerWidth - 0.5) * 2;
+        ty = (e.clientY / innerHeight - 0.5) * 2;
+        raf ||= requestAnimationFrame(tick);
+      });
+      hero.addEventListener('pointerleave', () => {
+        tx = ty = 0;
+        raf ||= requestAnimationFrame(tick);
+      });
+    }
+  }
+</script>

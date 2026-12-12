@@ -79,3 +79,19 @@ dialog.fx:not([open]) { translate: var(--from, 0 24px); }
 @media (prefers-reduced-motion: reduce) {
   dialog.fx, dialog.fx::backdrop, .btn::before, .ul { transition: none; }
 }
+
+/* Penanda yang meluncur ke pilihan aktif (scripts/penanda.ts) */
+.punya-penanda { position: relative; isolation: isolate; }
+.penanda { position: absolute; z-index: -1; left: 0; top: 0; width: var(--w); height: var(--h); transform: translate(var(--x), var(--y)); pointer-events: none; }
+.penanda.is-siap { transition: transform 600ms var(--e-out), width 600ms var(--e-out), height 600ms var(--e-out); }
+@media (prefers-reduced-motion: reduce) { .penanda.is-siap { transition: none; } }
+
+/* Foto yang bergeser halus di dalam bingkainya (--g dari -1 sampai 1, diisi scripts/site.ts) */
+@media (prefers-reduced-motion: no-preference) {
+  .js .jendela .img { position: relative; top: -6%; height: 112%; translate: 0 calc(var(--g, 0) * 5%); will-change: translate; }
+}
+
+/* Galeri: foto membesar dari tempatnya ke layar penuh */
+::view-transition-group(foto) { animation-duration: 620ms; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); z-index: 1; }
+::view-transition-old(foto), ::view-transition-new(foto) { width: 100%; height: 100%; object-fit: cover; overflow: clip; animation-duration: 620ms; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 420ms; }

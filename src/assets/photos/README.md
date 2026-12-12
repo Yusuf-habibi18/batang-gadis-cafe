@@ -3,7 +3,7 @@
 Semua foto halaman ada di folder `beranda/`. Untuk mengganti, timpa dengan nama yang sama:
 hero, ruang-makan, daun-ubi-tumbuk, ikan-sale, holat, sambal-tuktuk, kopi, keluarga, karaoke, paviliun.
 
-`latar-hero.jpg` dan `latar-karaoke.jpg` adalah versi buram dari `hero` dan `karaoke` untuk latar. Bila foto aslinya diganti, buat ulang juga latarnya.
+`latar-hero.jpg` (dibalik mendatar, lepas fokus) dan `latar-karaoke.jpg` adalah versi buram dari `hero` dan `karaoke` untuk latar. Hidangan tajam di layar pembuka memakai potongan di `menu/`. Bila foto aslinya diganti, buat ulang juga latarnya.
 
 Ukuran yang disarankan: lebar minimal 1600 px (.jpg, .png, atau .webp). Foto sekarang adalah ilustrasi AI dari mockup.
 

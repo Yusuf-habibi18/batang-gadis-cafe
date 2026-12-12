@@ -1,5 +1,7 @@
 /** Skrip global: kepala situs, navigasi HP, penanda bagian, gerak masuk, tombol bermagnet, pelacakan klik. */
 import { track, type TrackEvent } from '../lib/track.ts';
+import { ikutiGulir, jepit, tenang } from './gulir.ts';
+import { pasangPenanda } from './penanda.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
 
@@ -30,6 +32,7 @@ const header = $('site-header');
 const wa = $('wa-melayang');
 const contact = $('kontak');
 const stage = document.querySelector<HTMLElement>('[data-panggung]');
+const cerita = document.querySelector<HTMLElement>('[data-cerita]');
 const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-spy]')];
 const targets = [...new Set(links.map((a) => a.hash.slice(1)))].map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
 
@@ -43,7 +46,10 @@ const update = () => {
     // Di layar sempit, panggung menu punya tombol WhatsApp sendiri di posisi yang sama.
     const box = stage?.getBoundingClientRect();
     const onStage = window.innerWidth < 1280 && !!box && box.top < vh * 0.5 && box.bottom > vh * 0.6;
-    const on = window.scrollY > vh * 0.8 && !nearContact && !onStage;
+    // Di HP pendek, teks cerita memenuhi layar sampai ke sudut tombol.
+    const kotak = cerita?.getBoundingClientRect();
+    const diCerita = window.innerWidth < 600 && vh < 760 && !!kotak && kotak.top < vh * 0.5 && kotak.bottom > vh * 0.6;
+    const on = window.scrollY > vh * 0.8 && !nearContact && !onStage && !diCerita;
     wa.classList.toggle('is-on', on);
     wa.inert = !on;
   }
@@ -62,6 +68,26 @@ const queue = () => {
 window.addEventListener('scroll', queue, { passive: true });
 window.addEventListener('resize', queue);
 update();
+
+// ---------- Penanda meluncur di menu kepala situs
+document.querySelectorAll<HTMLElement>('[data-penanda]').forEach((el) => pasangPenanda(el, '[aria-current], [aria-pressed="true"]'));
+
+// ---------- Foto bergeser di dalam bingkainya mengikuti posisi di layar
+const jendela = [...document.querySelectorAll<HTMLElement>('.jendela')];
+if (jendela.length && !tenang.matches) {
+  const terlihat = new Set<HTMLElement>();
+  const io = new IntersectionObserver((es) => es.forEach((e) => terlihat[e.isIntersecting ? 'add' : 'delete'](e.target as HTMLElement)), { rootMargin: '15% 0px' });
+  jendela.forEach((el) => io.observe(el));
+  ikutiGulir(
+    () => window.scrollY / 1000,
+    () => {
+      const vh = window.innerHeight;
+      const letak = [...terlihat].map((el) => [el, el.getBoundingClientRect()] as const);
+      for (const [el, r] of letak) el.style.setProperty('--g', jepit((r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2), -1, 1).toFixed(3));
+    },
+    0.3,
+  );
+}
 
 // ---------- Gerak masuk: sekali saja per elemen
 const reveal = (rootMargin: string, selector: string) => {

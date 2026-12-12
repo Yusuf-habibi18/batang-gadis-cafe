@@ -35,6 +35,7 @@ const besar = (n: string, lebar: number) => {
     <p class="ix__f">{meta.sourceLabel}. {serviceFeeNote} Foto hidangan adalah ilustrasi; penyajian bisa berbeda.</p>
   </div>
   <div class="pg" data-panggung tabindex="0" role="group" aria-roledescription="galeri hidangan" aria-label="Menu andalan, geser atau gunakan panah kiri dan kanan di papan ketik" style={tema(sajian[0])}>
+    <span class="pg__sapu" aria-hidden="true" data-sapu></span>
     <svg class="pg__pola" aria-hidden="true">
       <defs><pattern id="pola-ketupat" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M28 0l28 28-28 28L0 28zM28 18l10 10-10 10-10-10z" fill="none" stroke="currentColor" /></pattern></defs>
       <rect width="100%" height="100%" fill="url(#pola-ketupat)" />
@@ -112,7 +113,9 @@ const besar = (n: string, lebar: number) => {
 
 <style>
   /* ---------- Panggung ---------- */
-  .pg { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); --focus: var(--ink); transition: background-color 800ms var(--e-out); }
+  .pg { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; background: var(--latar, var(--bg)); color: var(--ink); --focus: var(--ink); }
+  /* Warna hidangan berikutnya menyebar dari sisi datangnya piring */
+  .pg__sapu { position: absolute; z-index: -2; left: 50%; top: 55%; width: 260vmax; height: 260vmax; margin: -130vmax 0 0 -130vmax; border-radius: 50%; background: var(--bg); transform: scale(0); visibility: hidden; }
   .pg:focus-visible { outline-offset: -6px; }
   .pg__pola { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0.06; will-change: transform; }
   .pg__motif { position: absolute; z-index: -1; left: 50%; top: 262px; width: 290px; max-width: none; margin: -145px 0 0 -145px; opacity: 0.16; rotate: calc(var(--n, 0) * 45deg); transition: rotate 1300ms var(--e-out); }
@@ -269,7 +272,7 @@ const besar = (n: string, lebar: number) => {
 
     .ds.is-balik .ds__plate, .ds.is-balik .ds__t { transition: translate 600ms var(--e-out); }
   }
-  @media (prefers-reduced-motion: reduce) { .pg, .pg__motif { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .pg__motif { transition: none; } }
 
   /* ---------- Ajakan ke menu lengkap ---------- */
   .ix { padding-block: clamp(32px, 4vw, 56px); }
@@ -315,6 +318,22 @@ const besar = (n: string, lebar: number) => {
     slides.forEach((s, i) => (s.inert = i !== on));
   };
 
+  /** Warna lama bertahan sebagai latar, warna baru menyebar di atasnya. */
+  const noda = pg.querySelector<HTMLElement>('[data-sapu]')!;
+  let gerak: Animation | null = null;
+  const sapu = (lama: string, dir: number) => {
+    gerak?.cancel();
+    pg.style.setProperty('--latar', lama);
+    noda.style.visibility = 'visible';
+    const x = `${dir * 46}vw`;
+    const ini = (gerak = noda.animate([{ transform: `translateX(${x}) scale(0)` }, { transform: `translateX(${x}) scale(1)` }], { duration: 950, easing: 'cubic-bezier(0.22, 0.2, 0.2, 1)' }));
+    ini.onfinish = () => {
+      pg.style.removeProperty('--latar');
+      noda.style.visibility = '';
+      gerak = null;
+    };
+  };
+
   /** Pindah ke hidangan `to`. dir 1 = maju (masuk dari kanan), -1 = mundur. */
   const go = (to: number, dir: number, queue = false) => {
     if (to === on) return;
@@ -325,6 +344,7 @@ const besar = (n: string, lebar: number) => {
     const prev = slides[on];
     const next = slides[to];
     if (prev.contains(document.activeElement)) pg.focus({ preventScroll: true });
+    const warnaLama = pg.style.getPropertyValue('--bg');
     on = to;
     turn += dir;
     pg.style.setProperty('--dir', String(dir));
@@ -333,6 +353,7 @@ const besar = (n: string, lebar: number) => {
     paint();
     kabar.textContent = `${next.dataset.nama}, ${order.indexOf(on) + 1} dari ${order.length}`;
     if (calm.matches) return;
+    sapu(warnaLama, dir);
     busy = true;
     prev.classList.add('is-out');
     next.classList.add('is-masuk');

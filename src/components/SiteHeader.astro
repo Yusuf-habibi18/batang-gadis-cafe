@@ -24,7 +24,7 @@ const [nama1, ...nama2] = business.shortName.split(' ');
     </a>
 
     <nav class="hd__nav" aria-label="Navigasi utama">
-      <ul role="list">
+      <ul role="list" data-penanda>
         {nav.main.map((l, i) => <li><a href={to(l.href)} data-spy aria-current={home && i === 0 ? 'true' : undefined}>{l.label}</a></li>)}
       </ul>
     </nav>
@@ -74,6 +74,11 @@ const [nama1, ...nama2] = business.shortName.split(' ');
   .hd__nav a { position: relative; display: flex; align-items: center; min-height: 44px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; color: inherit; }
   .hd__nav a::after { content: ''; position: absolute; inset: auto 0 8px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 450ms var(--e-out); }
   .hd__nav a:hover::after, .hd__nav a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
+  /* Satu garis yang meluncur ke bagian yang sedang dibaca (garis per tautan tetap untuk sorotan) */
+  .hd__nav :global(.penanda) { border-bottom: 0; }
+  .hd__nav :global(.penanda)::after { content: ''; position: absolute; inset: auto 0 8px; height: 2px; background: currentColor; }
+  .hd__nav ul:global(.punya-penanda) a[aria-current]::after { transform: scaleX(0); }
+  .hd.is-solid .hd__nav :global(.penanda) { color: var(--chili); }
   .hd.is-solid .hd__nav a:hover, .hd.is-solid .hd__nav a[aria-current] { color: var(--chili); }
   .hd__actions { display: flex; align-items: center; gap: var(--s4); }
   .hd__toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: var(--radius-pill); }

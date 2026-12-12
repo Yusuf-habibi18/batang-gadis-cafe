@@ -27,7 +27,7 @@ const cari = (i: MenuItem, bagian: string, kategori: string) => indeks(i.name, b
     <button type="button" class="ml__x" data-close aria-label="Tutup menu lengkap"><Icon name="close" size={22} /></button>
   </div>
 
-  <div class="ml__c" role="group" aria-label="Kategori" data-kats>
+  <div class="ml__c" role="group" aria-label="Kategori" data-kats data-penanda>
     <button type="button" aria-pressed="true" data-kat="">Semua <span data-n>{jumlah()}</span></button>
     {cats.map((c) => <button type="button" aria-pressed="false" data-kat={c.id} data-label={c.name}>{c.name} <span data-n>{jumlah(c.id)}</span></button>)}
   </div>
@@ -95,6 +95,9 @@ const cari = (i: MenuItem, bagian: string, kategori: string) => indeks(i.name, b
   .ml__c button:hover { border-color: var(--charcoal); }
   .ml__c button[aria-pressed='true'] { background: var(--chili); border-color: var(--chili); color: var(--cream); }
   .ml__c button[aria-pressed='true'] span { color: var(--cream); }
+  /* Warna aktif dibawa penanda yang meluncur; tombolnya sendiri jadi bening */
+  .ml__c :global(.penanda) { border-radius: var(--radius-pill); background: var(--chili); }
+  .ml__c:global(.punya-penanda) button[aria-pressed='true'] { background: none; border-color: transparent; }
   .ml__c button.is-nol { border-style: dashed; font-weight: 400; color: var(--muted); }
   .ml__c button.is-nol[aria-pressed='true'] { color: var(--cream); }
 
@@ -140,6 +143,8 @@ const cari = (i: MenuItem, bagian: string, kategori: string) => indeks(i.name, b
     .ml__c button, .ml__c button.is-nol { justify-content: space-between; min-height: 46px; border: 0; border-radius: 6px; background: none; text-align: left; }
     .ml__c button:hover { background: var(--sand); }
     .ml__c button[aria-pressed='true'] { background: var(--chili); }
+    .ml__c:global(.punya-penanda) button[aria-pressed='true'] { background: none; }
+    .ml__c :global(.penanda) { border-radius: 6px; }
     .ml__b { padding-left: var(--s8); }
   }
 

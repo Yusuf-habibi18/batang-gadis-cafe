@@ -1,133 +1,240 @@
 ---
-/** Cerita tiga babak. Layar lebar: foto menempel dan berganti mengikuti babak yang dibaca. */
+/**
+ * Cerita mengikuti sungai (batang = sungai): panggung menempel, dan guliran biasa membawa
+ * kamera ke kanan menyusuri arus, dari nama sungainya, ke hidangannya, sampai ke meja makan.
+ * Tanpa JavaScript, dengan "kurangi gerakan", atau di layar sangat pendek: tiga babak biasa ke bawah.
+ */
 import { Picture } from 'astro:assets';
 import { business } from '../lib/business';
-import { foto, pic } from '../lib/foto';
+import { foto, pic, potongan } from '../lib/foto';
+import { SUNGAI, arus } from '../lib/sungai';
 
-const babak = [
-  { foto: 'ruang-makan', alt: 'Ruang makan bernuansa krem dengan perabot jati dan tanaman (ilustrasi)' },
-  { foto: 'daun-ubi-tumbuk', alt: 'Daun ubi tumbuk (ilustrasi)' },
-  { foto: 'hero', alt: 'Ikan bakar, daun ubi tumbuk, sambal, dan nasi hangat di meja kayu (ilustrasi)' },
+// Hidangan di sepanjang sungai; tombolnya membuka lembar detail yang sama dengan panggung menu.
+const hidangan = [
+  { id: 'holat', foto: 'holat', nama: 'Holat' },
+  { id: 'daun-ubi-tumbuk', foto: 'daun-ubi-tumbuk', nama: 'Daun ubi tumbuk' },
+  { id: 'ikan-sale-balado', foto: 'ikan-sale-balado', nama: 'Ikan sale' },
+];
+const sungai = [
+  { kelas: 'lebar', panjang: SUNGAI.lebar.panjang, d: arus(SUNGAI.lebar, 9, 8.5) },
+  { kelas: 'sempit', panjang: SUNGAI.sempit.panjang, d: arus(SUNGAI.sempit, 7, 4) },
 ];
 ---
 
-<section id="cerita" class="st" aria-labelledby="story-title">
-  <svg class="st__leaf" viewBox="0 0 160 260" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
-    <path d="M86 256C84 196 80 132 64 8" />
-    <path d="M82 214c-22-4-40-18-48-40 22 2 40 16 48 40z" /><path d="M84 180c20-8 36-26 40-50-20 8-36 26-40 50z" />
-    <path d="M76 140c-20-2-38-14-48-34 22 0 40 12 48 34z" /><path d="M76 104c18-10 30-28 32-50-18 10-30 28-32 50z" />
-    <path d="M68 66c-16-4-30-16-36-34 18 2 32 14 36 34z" /><path d="M66 36c10-8 16-20 16-32-10 8-16 20-16 32z" />
-  </svg>
-  <div class="container st__grid">
-    <div class="st__pin" aria-hidden="true">
-      <div class="st__stage">
-        {babak.map((b, i) => (
-          <div class:list={['st__img', i === 0 && 'is-on']} data-img={i}><Picture src={foto(b.foto)} alt="" {...pic} /></div>
-        ))}
-        <p class="st__count"><span data-count>01</span> / 0{babak.length}</p>
-      </div>
-      <p class="st__cap">Foto ilustrasi</p>
-    </div>
+<section id="cerita" class="st" aria-labelledby="story-title" data-cerita>
+  <div class="st__pin" data-pin>
+    <div class="st__dunia" data-dunia>
+      {sungai.map((s) => (
+        <svg class={`st__sungai st__sungai--${s.kelas}`} viewBox={`0 0 ${s.panjang * 10} 1000`} preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <defs><linearGradient id={`arus-${s.kelas}`} gradientUnits="userSpaceOnUse" x1="0" x2={s.panjang * 10} y1="0" y2="0"><stop offset="0" stop-color="#687447" /><stop offset=".45" stop-color="#8a8a4f" /><stop offset=".75" stop-color="#c6a15b" /><stop offset="1" stop-color="#8e2025" /></linearGradient></defs>
+          {s.d.map((d, k) => <path d={d} stroke={`url(#arus-${s.kelas})`} stroke-opacity={k % 2 ? 0.75 : 0.4} stroke-width={k % 3 ? 1.2 : 2.2} vector-effect="non-scaling-stroke" />)}
+        </svg>
+      ))}
+      <div class="st__daun" data-daun aria-hidden="true"><Picture src={potongan('b-daun')} alt="" formats={['avif', 'webp']} fallbackFormat="png" /></div>
 
-    <div class="st__text">
-      <article class="st__b" data-babak="0">
-        <div class="st__m ph" data-r="mask"><Picture src={foto(babak[0].foto)} alt={babak[0].alt} {...pic} /></div>
-        <div class="st__w">
+      <article class="b b1">
+        <figure class="b__m">
+          <div class="ph" data-r="mask"><div class="b__in"><Picture src={foto('ruang-makan')} alt="Ruang makan bernuansa krem dengan perabot jati dan tanaman (ilustrasi)" {...pic} /></div></div>
+          <figcaption>Foto ilustrasi</figcaption>
+        </figure>
+        <div class="b__w">
           <p class="eyebrow eyebrow--olive" data-r="up">Cerita kami</p>
           <h2 id="story-title" data-r="up" style="--d:80ms">Dari Tepi Sungai Batang Gadis ke <em>{business.areaLabel}</em></h2>
-          <p class="st__p" data-r="up" style="--d:160ms">
+          <p class="b__p" data-r="up" style="--d:160ms">
             Di Mandailing dan Tapanuli Selatan (Tabagsel), <i>batang</i> berarti sungai, dan Batang Gadis adalah sungai yang mengalir di Mandailing Natal, tanah asal masakan yang kami sajikan.
           </p>
         </div>
       </article>
 
-      <article class="st__b" data-babak="1">
-        <div class="st__m ph" data-r="mask"><Picture src={foto(babak[1].foto)} alt={babak[1].alt} {...pic} /></div>
-        <div class="st__w">
+      <article class="b b2">
+        <div class="b__w">
           <h3 data-r="up">Rasa yang <em>Dirawat</em></h3>
-          <p class="st__p" data-r="up" style="--d:100ms">
+          <p class="b__p" data-r="up" style="--d:100ms">
             Holat, daun ubi tumbuk, ikan sale, toge Panyabungan, lomang. Nama-nama yang akrab di meja keluarga Mandailing, kini tersaji di {business.areaLabel}.
           </p>
         </div>
+        <ul class="b__h" role="list">
+          {hidangan.map((h, i) => (
+            <li class={`hid hid--${i}`} style={`--k:${i}`} data-hid>
+              <button type="button" data-detail-buka={h.id} aria-haspopup="dialog">
+                <span class="hid__g"><Picture src={potongan(h.foto)} alt="" formats={['avif', 'webp']} fallbackFormat="png" quality={70} widths={[480, 760]} sizes="(min-width: 900px) 24vw, 44vw" /></span>
+                <span class="hid__n">{h.nama}</span><span class="visually-hidden"> lihat detail (foto ilustrasi)</span>
+              </button>
+            </li>
+          ))}
+        </ul>
       </article>
 
-      <article class="st__b" data-babak="2">
-        <div class="st__m ph" data-r="mask"><Picture src={foto(babak[2].foto)} alt={babak[2].alt} {...pic} /></div>
-        <div class="st__w">
+      <article class="b b3" data-tiga>
+        <div class="b__w">
           <h3 data-r="up">Meja yang <em>Menunggumu</em></h3>
-          <p class="st__p" data-r="up" style="--d:100ms">
+          <p class="b__p" data-r="up" style="--d:100ms">
             Entah kamu datang untuk makan besar keluarga di hari Minggu, ngopi, atau menghabiskan malam bersama teman, selalu ada ruang yang hangat untuk berkumpul.
           </p>
         </div>
+        <figure class="b__m">
+          <div class="ph b__buka"><div class="b__in"><Picture src={foto('hero')} alt="Ikan bakar, daun ubi tumbuk, sambal, dan nasi hangat di meja kayu (ilustrasi)" {...pic} /></div></div>
+          <figcaption>Foto ilustrasi</figcaption>
+        </figure>
       </article>
     </div>
   </div>
 </section>
 
 <style>
-  .st { position: relative; overflow: clip; background: var(--surface-low); }
-  .st__leaf { position: absolute; right: -10px; top: 90px; width: clamp(110px, 14vw, 200px); color: #687447; opacity: 0.35; transform-origin: 54% 100%; pointer-events: none; }
-  .st__pin { display: none; }
-  .st__text { padding-block: var(--section-y); display: grid; gap: var(--s16); }
-  .st__b { display: grid; gap: var(--s5); justify-items: start; align-content: center; position: relative; }
-  .st__w { display: grid; gap: var(--s5); justify-items: start; }
-  .st__m { aspect-ratio: 4 / 3; margin-bottom: var(--s3); }
+  .st { position: relative; z-index: 1; background: var(--surface-low); }
   .eyebrow--olive { color: #161f00; }
   .eyebrow--olive::before { background: #687447; }
-  h2, h3 { font-weight: 500; letter-spacing: -0.015em; line-height: 1.04; }
-  h2 { font-size: var(--fs-judul); line-height: 1; }
-  h3 { font-size: var(--fs-anak); }
+  h2, h3 { font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
+  h2 { font-size: var(--fs-judul); }
+  h3 { font-size: var(--fs-judul); }
   h2 em, h3 em { font-style: italic; font-weight: 400; color: var(--chili); }
-  .st__p { max-width: 46ch; font-size: 1.125rem; line-height: 1.7; color: var(--muted); }
-  /* Tablet: foto dan teks berdampingan, sisi berganti-ganti */
-  @media (min-width: 680px) and (max-width: 899px) {
-    .st__b { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--s10); }
-    .st__m { width: 100%; aspect-ratio: 4 / 5; margin: 0; }
-    .st__b:nth-child(even) .st__m { order: 2; }
-  }
-  @media (min-width: 900px) {
-    .st__grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(48px, 6vw, 96px); }
-    .st__pin { display: block; position: sticky; top: calc(var(--header-h) + 24px); align-self: start; padding-block: var(--s6); }
-    .st__stage { position: relative; height: min(640px, calc(100svh - var(--header-h) - 120px)); overflow: clip; border-radius: var(--radius); background: var(--sand); }
-    .st__img { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path 0s 1000ms; }
-    .st__img :global(picture) { display: contents; }
-    .st__img :global(.img) { width: 100%; height: 100%; object-fit: cover; }
-    .st__img.is-on { z-index: 2; clip-path: inset(0); transition: clip-path 1000ms var(--e-inout); }
-    .st__img.was-on { z-index: 1; clip-path: inset(0); }
-    .st__count { position: absolute; z-index: 3; right: 0; bottom: 0; padding: var(--s3) var(--s4); background: var(--surface-low); font-family: var(--font-display); font-size: 1.125rem; font-variant-numeric: lining-nums; }
-    .st__count span { color: var(--chili); font-weight: 700; }
-    .st__cap { margin-top: var(--s2); font-size: 0.75rem; color: var(--muted); }
-    .st__text { gap: 0; padding-block: 0; }
-    .st__b { min-height: min(72svh, 640px); }
-    .st__b:first-child { min-height: min(80svh, 720px); }
-    .st__m { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) { .st__img, .st__img.is-on { transition: none; } }
-  @media (prefers-reduced-motion: no-preference) {
-    .st__leaf { animation: sway 9s ease-in-out infinite alternate; }
-    @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+  .b__w { display: grid; gap: var(--s5); justify-items: start; align-content: start; }
+  .b__p { max-width: 42ch; font-size: 1.0625rem; line-height: 1.65; color: var(--muted); }
+  figure { margin: 0; }
+  figcaption { margin-top: var(--s2); font-size: 0.75rem; color: var(--muted); }
+  .b__in { height: 100%; }
+  .hid button { display: grid; justify-items: center; gap: var(--s2); width: 100%; color: var(--charcoal); cursor: pointer; }
+  .hid__g { position: relative; display: block; width: 100%; }
+  .hid__g :global(picture) { display: contents; }
+  .hid__g :global(img) { position: relative; display: block; width: 100%; height: auto; transition: scale 700ms var(--e-out), rotate 700ms var(--e-out); }
+  .hid__g::before { content: ''; position: absolute; inset: 40% -2% -8%; border-radius: 50%; background: radial-gradient(closest-side, rgb(48 41 34 / 0.5), transparent); }
+  .hid__n { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 1.375rem; line-height: 1.15; background: linear-gradient(currentColor, currentColor) 50% 100% / 0 1px no-repeat; transition: background-size 450ms var(--e-out), color 300ms ease; }
+  .hid button:is(:hover, :focus-visible) .hid__n { color: var(--chili); background-size: 100% 1px; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .hid button:hover .hid__g :global(img) { scale: 1.06; rotate: -2deg; } }
+  :global(html:not(.js)) .hid__n { color: inherit; }
+
+  /* ---------- Susunan biasa ke bawah ---------- */
+  .st__sungai, .st__daun { display: none; }
+  .st__dunia { display: grid; gap: var(--s16); width: min(100% - var(--gutter) * 2, var(--container)); margin-inline: auto; padding-block: var(--section-y); }
+  .b { display: grid; gap: var(--s8); }
+  .b1 .ph { aspect-ratio: 4 / 5; max-height: 80svh; }
+  .b3 .ph { aspect-ratio: 16 / 10; }
+  .b__h { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); align-items: end; }
+  @media (min-width: 900px) { .b1, .b3 { grid-template-columns: 5fr 7fr; align-items: center; gap: var(--s16); } }
+
+  /* ---------- Menyusuri sungai ---------- */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+    :global(.js) .st { --dunia: 330vw; height: 270svh; }
+    :global(.js) .st__pin { position: sticky; top: 0; height: 100svh; overflow: clip; }
+    :global(.js) .st__dunia { position: relative; display: block; width: var(--dunia); height: 100%; margin: 0; padding: 0; will-change: transform; background: linear-gradient(90deg, var(--surface-low), #e7e0c8 34%, #efdfc0 66%, var(--surface-low) 96%); }
+    :global(.js) .st__sungai--sempit { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+    :global(.js) .st__daun { display: block; position: absolute; left: 0; top: 0; width: 46px; margin: -23px 0 0 -23px; will-change: transform; }
+    .st__daun :global(picture) { display: contents; }
+    .st__daun :global(img) { display: block; width: 100%; height: auto; filter: drop-shadow(0 7px 5px rgb(48 41 34 / 0.35)); }
+
+    :global(.js) .b { position: absolute; inset: 0 auto 0 0; display: block; }
+    :global(.js) .b .b__w { position: absolute; top: 58svh; left: var(--gutter); width: calc(100vw - var(--gutter) * 2); gap: var(--s3); }
+    :global(.js) .b .b__m { position: absolute; top: calc(var(--header-slim) + 3svh); left: var(--gutter); width: calc(100vw - var(--gutter) * 2); }
+    :global(.js) .b .b__m .ph { aspect-ratio: auto; max-height: none; height: 38svh; }
+    :global(.js) .b figcaption { position: absolute; right: 8px; bottom: 6px; margin: 0; color: var(--cream); text-shadow: 0 1px 4px rgb(0 0 0 / 0.8); }
+    :global(.js) .b2 { left: 100vw; width: 130vw; }
+    :global(.js) .b3 { left: 230vw; width: 100vw; }
+    :global(.js) .b__h { display: block; }
+    :global(.js) .hid { position: absolute; top: calc(var(--y) * 1svh); left: calc(var(--x) * 1vw); width: calc(var(--w) * 1vw); translate: calc(-50% + var(--g, 0) * 5vw) -50%; will-change: translate; }
+    .hid--0 { --x: 28; --y: 32; --w: 46; }
+    .hid--1 { --x: 70; --y: 39; --w: 40; }
+    .hid--2 { --x: 111; --y: 31; --w: 48; }
+    /* Foto bergeser di dalam bingkainya, dan bingkai meja terbuka saat tiba */
+    :global(.js) .b__in { width: 116%; margin-left: -8%; transform: translateX(calc(var(--g, 0) * 7%)); will-change: transform; }
+    :global(.js) .b__buka { clip-path: inset(calc((1 - var(--t, 0)) * 26%) calc((1 - var(--t, 0)) * 34%)); }
+
+    /* HP pendek: semua dirapatkan supaya teks tidak terpotong */
+    @media (max-width: 599px) and (max-height: 740px) {
+      :global(.js) .b .b__w { top: 54svh; gap: var(--s2); }
+      :global(.js) .b .b__m .ph { height: 34svh; }
+      .b h2, .b h3 { font-size: 2rem; }
+      .b__p { font-size: 1rem; line-height: 1.5; }
+    }
+    @media (min-width: 600px) and (max-width: 899px) {
+      :global(.js) .b .b__w { top: 60svh; gap: var(--s5); }
+      :global(.js) .b .b__m .ph { height: 44svh; }
+      .b h2, .b h3 { font-size: clamp(3rem, 8.4vw, 4.5rem); }
+      .b__p { font-size: 1.25rem; }
+      .hid__n { font-size: 1.75rem; }
+      :global(.js) .st__daun { width: 66px; margin: -33px 0 0 -33px; }
+    }
+
+    @media (min-width: 900px) {
+      :global(.js) .st { --dunia: 300vw; height: 300svh; }
+      :global(.js) .st__sungai--sempit { display: none; }
+      :global(.js) .st__sungai--lebar { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+      :global(.js) .st__daun { width: 76px; margin: -38px 0 0 -38px; }
+      :global(.js) .b .b__w { gap: var(--s6); }
+      :global(.js) .b1 .b__w { top: 19svh; left: max(var(--gutter), (100vw - var(--container)) / 2); width: 46vw; }
+      .b1 h2 { font-size: clamp(3rem, min(5.6vw, 10.5svh), 6.5rem); }
+      .b h3 { font-size: clamp(3rem, min(5.2vw, 10svh), 6rem); }
+      .b__p { font-size: 1.125rem; }
+      :global(.js) .b1 .b__m { top: calc(var(--header-slim) + 5svh); left: 62vw; width: 25vw; }
+      :global(.js) .b1 .b__m .ph { height: 72svh; }
+      :global(.js) .b2 { width: 100vw; }
+      :global(.js) .b2 .b__w { top: 17svh; left: 3vw; width: 27vw; }
+      :global(.js) .b3 { left: 200vw; }
+      :global(.js) .b3 .b__w { top: 19svh; left: 8vw; width: 29vw; }
+      :global(.js) .b3 .b__m { top: calc(var(--header-slim) + 6svh); left: 42vw; width: 52vw; }
+      :global(.js) .b3 .b__m .ph { height: min(70svh, 36vw); }
+      .hid--0 { --x: 43; --y: 53; --w: 25; }
+      .hid--1 { --x: 67; --y: 66; --w: 20; }
+      .hid--2 { --x: 91; --y: 46; --w: 26; }
+      .hid__n { font-size: 1.75rem; }
+    }
   }
 </style>
 
 <script>
-  const imgs = [...document.querySelectorAll<HTMLElement>('[data-img]')];
-  const count = document.querySelector('[data-count]');
-  let now = 0;
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        const i = Number((e.target as HTMLElement).dataset.babak);
-        if (i === now) continue;
-        imgs.forEach((el, k) => {
-          el.classList.toggle('was-on', k === now);
-          el.classList.toggle('is-on', k === i);
-        });
-        now = i;
-        if (count) count.textContent = `0${i + 1}`;
-      }
-    },
-    { rootMargin: '-50% 0px -50% 0px' },
+  import { ikutiGulir, jepit } from '../scripts/gulir.ts';
+  import { SUNGAI, tengah } from '../lib/sungai.ts';
+
+  const st = document.querySelector<HTMLElement>('[data-cerita]')!;
+  const pin = st.querySelector<HTMLElement>('[data-pin]')!;
+  const dunia = st.querySelector<HTMLElement>('[data-dunia]')!;
+  const daun = st.querySelector<HTMLElement>('[data-daun]')!;
+  const tiga = st.querySelector<HTMLElement>('[data-tiga]')!;
+  const geser = [...st.querySelectorAll<HTMLElement>('[data-hid], .b__m')];
+  const boleh = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 560px)');
+  const luas = matchMedia('(min-width: 900px)');
+
+  // Jeda sebentar di awal dan akhir supaya babak pertama dan terakhir sempat dibaca
+  const AWAL = 0.07;
+  const AKHIR = 0.12;
+  const jauh = () => dunia.offsetWidth - pin.clientWidth;
+  let tempat: { el: HTMLElement; x: number }[] = [];
+  const catat = () => {
+    tempat = geser.map((el) => ({ el, x: el.offsetLeft + (el.closest('.b') as HTMLElement).offsetLeft + (el.matches('[data-hid]') ? 0 : el.offsetWidth / 2) }));
+  };
+  const bersih = () => [dunia, daun, tiga, ...geser].forEach((el) => ['transform', '--g', '--t'].forEach((k) => el.style.removeProperty(k)));
+
+  const pakai = (v: number) => {
+    if (!boleh.matches) return bersih();
+    const lw = pin.clientWidth;
+    const x = jepit((v - AWAL) / (1 - AWAL - AKHIR)) * jauh();
+    dunia.style.transform = `translate3d(${-x}px,0,0)`;
+    for (const t of tempat) t.el.style.setProperty('--g', jepit((t.x - x - lw / 2) / lw, -1, 1).toFixed(4));
+    tiga.style.setProperty('--t', jepit((x - (tiga.offsetLeft - lw * 0.75)) / (lw * 0.6)).toFixed(4));
+    // Daun hanyut tetap di sekitar tengah layar, naik turun mengikuti sungai
+    const s = luas.matches ? SUNGAI.lebar : SUNGAI.sempit;
+    const dx = x + lw * (luas.matches ? 0.3 : 0.42);
+    const vw = (dx / lw) * 100;
+    const y = (tengah(s.titik, vw) / 100) * pin.clientHeight;
+    daun.style.transform = `translate3d(${dx.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(vw * 2.4 + Math.sin(vw / 5) * 24).toFixed(1)}deg)`;
+  };
+  let nilai = 0;
+  ikutiGulir(
+    () => jepit(-st.getBoundingClientRect().top / Math.max(1, st.offsetHeight - pin.offsetHeight)),
+    (v) => pakai((nilai = v)),
+    0.12,
   );
-  document.querySelectorAll('[data-babak]').forEach((el) => io.observe(el));
+  const ulang = () => (catat(), pakai(nilai));
+  addEventListener('resize', ulang);
+  boleh.addEventListener('change', ulang);
+  ulang();
+
+  // Papan ketik: hidangan yang difokus dibawa ke tengah layar
+  st.addEventListener('focusin', (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-hid]');
+    if (!el || !boleh.matches || !(e.target as HTMLElement).matches(':focus-visible')) return;
+    const t = tempat.find((x) => x.el === el)!;
+    const v = AWAL + jepit((t.x - pin.clientWidth / 2) / jauh()) * (1 - AWAL - AKHIR);
+    scrollTo({ top: st.getBoundingClientRect().top + scrollY + v * (st.offsetHeight - pin.offsetHeight), behavior: 'instant' });
+  });
 </script>

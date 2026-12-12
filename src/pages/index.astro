@@ -22,8 +22,11 @@ import { business, hoursSummary } from '../lib/business';
   description={`${business.name}: masakan khas Mandailing, kopi, ruang berkumpul, dan karaoke di Jatisampurna, Cibubur. ${hoursSummary}.`}
   jsonLd
 >
-  <Hero />
-  <Cerita />
+  <div class="buka">
+    <span id="beranda" class="atas"></span>
+    <Hero />
+    <Cerita />
+  </div>
   <MenuAndalan />
   <Pengalaman />
   <Reviews />
@@ -34,5 +37,9 @@ import { business, hoursSummary } from '../lib/business';
 </BaseLayout>
 
 <style>
+  /* Hero menempel, Cerita naik menutupinya */
+  .buka { position: relative; }
+  /* Tujuan tautan "Beranda": hero sendiri menempel, jadi tidak bisa jadi patokan posisi */
+  .atas { position: absolute; top: 0; }
   .batas { padding-bottom: var(--section-y); }
 </style>

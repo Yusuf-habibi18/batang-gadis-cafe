@@ -27,10 +27,10 @@ const rooms = [
   </div>
 
   {rooms.map((r, i) => (
-    <article class={`rm rm--${r.id}`}>
+    <article class={`rm rm--${r.id}`} data-panel>
       {r.id === 'karaoke' && <div class="rm__bg" aria-hidden="true"><Picture src={foto('latar-karaoke')} alt="" formats={['webp']} quality={70} class="rm__bgi" /></div>}
       <div class="container rm__in">
-        <div class="rm__ph" data-r="mask"><div class="ph zoom"><Picture src={foto(r.foto)} alt={r.alt} {...pic} /></div></div>
+        <div class="rm__ph" data-r="mask"><div class="ph zoom jendela"><Picture src={foto(r.foto)} alt={r.alt} {...pic} /></div></div>
         <div class="rm__c">
           <span class="rm__n" aria-hidden="true">{i + 1}</span>
           <p class="rm__k" data-r="up">{r.kick}</p>
@@ -39,6 +39,7 @@ const rooms = [
           <p data-r="up" style="--d:240ms"><a class="rm__a" href={waHref(r.wa)} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label={r.track}><span class="ul">{r.cta}</span><span class="visually-hidden"> lewat WhatsApp (membuka tab baru)</span></a></p>
         </div>
       </div>
+      <span class="rm__t" aria-hidden="true"></span>
     </article>
   ))}
 </section>
@@ -61,6 +62,7 @@ const rooms = [
   .rm__bg { position: absolute; inset: 0; z-index: -1; opacity: 0.45; mix-blend-mode: luminosity; }
   .rm__bg :global(.rm__bgi) { width: 100%; height: 100%; object-fit: cover; }
   .rm__bg::after { content: ''; position: absolute; inset: 0; background: rgb(80 14 18 / 0.55); }
+  .rm__t { display: none; }
   .rm__in { display: grid; gap: var(--s6); padding-block: var(--s10) var(--s12); }
   .rm__ph .ph { aspect-ratio: 4 / 3; border-radius: var(--radius); }
   .rm__c { position: relative; display: grid; gap: var(--s4); align-content: center; justify-items: start; }
@@ -85,5 +87,29 @@ const rooms = [
   @media (min-width: 900px) and (min-height: 680px) {
     .rm { position: sticky; top: var(--header-slim); display: grid; align-items: center; min-height: calc(100svh - var(--header-slim)); }
     .rm + .rm { box-shadow: 0 -24px 60px -20px rgb(0 0 0 / 0.5); }
+    /* Panel yang sedang ditutupi mundur dan meredup (skrip di bawah) */
+    .rm__in { will-change: transform; }
+    .rm__t { display: block; position: absolute; inset: 0; background: #17110d; opacity: 0; pointer-events: none; will-change: opacity; }
   }
 </style>
+
+<script>
+  import { ikutiGulir, jepit, tenang } from '../scripts/gulir.ts';
+
+  const bertumpuk = matchMedia('(min-width: 900px) and (min-height: 680px)'); // sama dengan CSS di atas
+  const panel = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+  if (!tenang.matches)
+    panel.slice(0, -1).forEach((p, i) =>
+      ikutiGulir(
+        () => {
+          const a = p.getBoundingClientRect();
+          return jepit((a.bottom - panel[i + 1].getBoundingClientRect().top) / a.height);
+        },
+        (v) => {
+          (p.querySelector('.rm__in') as HTMLElement).style.transform = v && bertumpuk.matches ? `translateY(${v * -3}%) scale(${1 - v * 0.07})` : '';
+          (p.querySelector('.rm__t') as HTMLElement).style.opacity = String(v * 0.6);
+        },
+        0.35,
+      ),
+    );
+</script>
