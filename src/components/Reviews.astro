@@ -159,6 +159,22 @@ const duration = items.length * 5;
   .rv__name { display: block; font-weight: 700; }
   .rv__meta { display: block; font-size: 0.8125rem; color: var(--soft); }
   @media (prefers-reduced-motion: reduce) { .rv__fig, .rv__motif { transition: none; } }
+
+  /* ---------- HP: kartu lebih kecil, kartu berikutnya ikut terlihat ---------- */
+  @media (max-width: 759px) {
+    .marquee { --lebar: clamp(236px, 68vw, 290px); --sela: 14px; margin-top: 0; padding-block: var(--s8) var(--s10); }
+    .rv__fig { gap: var(--s3); padding: 18px; border-radius: 18px; translate: 0 -6px; }
+    .rv:nth-child(even) .rv__fig { translate: 0 8px; }
+    .rv__motif { right: -64px; bottom: -64px; width: 160px; height: 160px; }
+    .rv__quote { font-size: 5.5rem; }
+    .rv__stars { padding: 5px 10px; }
+    .rv__star { width: 15px; height: 15px; }
+    .rv__text p { font-size: 1.125rem; line-height: 1.28; }
+    .rv__by { padding-top: var(--s3); }
+    .rv__avatar { width: 36px; height: 36px; font-size: 1.125rem; }
+    .rv__name { font-size: 0.9375rem; }
+    .rv__meta { font-size: 0.75rem; }
+  }
 </style>
 
 <script>
