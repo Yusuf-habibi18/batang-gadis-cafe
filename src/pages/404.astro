@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import { jalur } from '../lib/jalur';
+
+const links = [
+  { href: jalur('/#menu'), label: 'Menu' },
+  { href: jalur('/#galeri'), label: 'Galeri' },
+  { href: jalur('/#lokasi'), label: 'Lokasi' },
+];
+---
+
+<BaseLayout title="Halaman tidak ditemukan — Batang Gadis" description="Halaman yang kamu cari tidak ada. Kembali ke beranda Batang Gadis." noindex>
+  <section class="nf">
+    <div class="container nf__inner">
+      <div class="nf__plate" aria-hidden="true">
+        <span class="nf__ring"></span>
+        <span class="nf__code">404</span>
+      </div>
+      <div class="nf__copy">
+        <p class="eyebrow">Halaman tidak ditemukan</p>
+        <h1 class="nf__title">Piringnya masih kosong.</h1>
+        <p class="lead">Halaman yang kamu cari tidak ada atau sudah pindah. Yuk, balik ke beranda atau langsung lihat menu.</p>
+        <div class="nf__actions">
+          <Button href={jalur('/')} size="lg" icon="arrow-left">Kembali ke beranda</Button>
+        </div>
+        <ul class="nf__links" role="list">
+          {links.map((l) => <li><a class="text-link" href={l.href}><span>{l.label}</span> <Icon name="arrow" size={16} /></a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf { padding-block: var(--s16) var(--section-y); }
+  .nf__inner { display: grid; gap: var(--s10); align-items: center; }
+  .nf__plate {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(320px, 70vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: inset 0 0 0 1px var(--line), 0 18px 0 -10px var(--sand-soft);
+  }
+  .nf__ring { position: absolute; inset: 16%; border-radius: 50%; border: 2px dashed var(--line-strong); }
+  .nf__code { font-family: var(--font-display); font-weight: var(--display-weight); font-variation-settings: var(--display-axes); font-size: clamp(3.5rem, 2rem + 6vw, 5.5rem); color: var(--chili); letter-spacing: -0.05em; }
+  .nf__copy { display: grid; gap: var(--s5); justify-items: start; }
+  .nf__title { font-size: var(--fs-h1); max-width: 11ch; }
+  .nf__links { display: flex; flex-wrap: wrap; gap: var(--s6); }
+  @media (min-width: 960px) {
+    .nf__inner { grid-template-columns: auto 1fr; gap: var(--s16); }
+  }
+</style>

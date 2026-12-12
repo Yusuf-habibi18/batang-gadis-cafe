@@ -1,0 +1,172 @@
+---
+/**
+ * Ulasan pengunjung — kutipan verbatim dari Google Maps (src/data/reviews.json).
+ * Bintang per ulasan sesuai data (dikonfirmasi pemilik). Tidak ada rating agregat:
+ * ini ulasan pilihan, jadi rata-rata akan menyesatkan.
+ *
+ * Kartu bergerak terus ke kanan seperti eskalator (loop mulus: daftar diduplikasi).
+ * Berhenti saat disorot, disentuh, atau difokus papan ketik, dan diam bila
+ * pengguna memilih "kurangi gerakan".
+ */
+import Icon from './Icon.astro';
+import reviews from '../data/reviews.json';
+import { mapsUrl } from '../lib/business';
+
+// Warna kartu senada dengan panggung menu (kontras teks ≥ 4,5:1).
+const tones = ['emas', 'marun', 'gading', 'zaitun', 'tembaga', 'pasir', 'kopi'] as const;
+const items = reviews.items;
+// Durasi sebanding jumlah kartu supaya kecepatannya tetap.
+const duration = items.length * 5;
+---
+
+<section class="reviews" aria-labelledby="ulasan-title">
+  <svg class="reviews__pola" aria-hidden="true">
+    <defs><pattern id="pola-ulasan" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M28 0l28 28-28 28L0 28zM28 18l10 10-10 10-10-10z" fill="none" stroke="currentColor" /></pattern></defs>
+    <rect width="100%" height="100%" fill="url(#pola-ulasan)" />
+  </svg>
+  <div class="container reviews__head">
+    <div>
+      <p class="eyebrow" data-r="up">Ulasan tamu</p>
+      <h2 id="ulasan-title" data-r="up" style="--d:80ms">Apa kata mereka yang <em>sudah mampir</em></h2>
+    </div>
+    <div class="reviews__src" data-r="up" style="--d:160ms">
+      <p>Dikutip apa adanya dari ulasan {reviews.source}, {reviews.collected}.</p>
+      <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+        <span>Baca semua ulasan</span><Icon name="external" size={16} /><span class="visually-hidden"> di Google Maps (membuka tab baru)</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="marquee" tabindex="0" role="region" aria-label="Ulasan pengunjung" style={`--dur:${duration}s`}>
+    <div class="marquee__track">
+      {
+        [0, 1].map((copy) => (
+          <ul class="marquee__list" role="list" aria-hidden={copy === 1 ? 'true' : undefined} data-copy={copy}>
+            {items.map((r, i) => (
+              <li class={`rv rv--${tones[i % tones.length]}`}>
+                <figure class="rv__fig">
+                  <svg class="rv__motif" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true"><path d="M100 4l96 96-96 96L4 100zM100 34l66 66-66 66-66-66zM100 64l36 36-36 36-36-36z" /><path d="M100 86l14 14-14 14-14-14z" fill="currentColor" /></svg>
+                  <span class="rv__quote" aria-hidden="true">“</span>
+                  <p class="rv__stars" aria-label={copy === 0 ? `Rating ${r.rating} dari 5 bintang` : undefined} role={copy === 0 ? 'img' : undefined}>
+                    {Array.from({ length: 5 }, (_, s) => (
+                      <span class:list={['rv__star', s < r.rating && 'is-on']} aria-hidden="true" />
+                    ))}
+                  </p>
+                  <blockquote class="rv__text">
+                    <p>{r.text}</p>
+                  </blockquote>
+                  <figcaption class="rv__by">
+                    <span class="rv__avatar" aria-hidden="true">{r.name.charAt(0)}</span>
+                    <span>
+                      <span class="rv__name">{r.name}</span>
+                      <span class="rv__meta">
+                        {r.badge ? `${r.badge} · ` : ''}Ulasan {reviews.source}
+                      </span>
+                    </span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+
+</section>
+
+<style>
+  .reviews { position: relative; isolation: isolate; overflow: clip; padding-block: var(--section-y) clamp(40px, 6vw, 80px); background: radial-gradient(60% 55% at 50% 72%, rgb(198 161 91 / 0.3), transparent 75%), var(--paper); }
+  .reviews__pola { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; color: var(--gold); opacity: 0.16; -webkit-mask: linear-gradient(transparent 12%, #000 60%); mask: linear-gradient(transparent 12%, #000 60%); }
+  .reviews__head { display: grid; gap: var(--s6); }
+  .reviews h2 { max-width: 13em; margin-top: var(--s3); font-size: clamp(2.375rem, 1.4rem + 4vw, 4.5rem); line-height: 1; letter-spacing: -0.02em; font-weight: 500; text-wrap: balance; }
+  .reviews__src { display: grid; gap: var(--s4); justify-items: start; color: var(--muted); }
+  .reviews__src p { max-width: 30ch; }
+  @media (min-width: 900px) {
+    .reviews__head { grid-template-columns: 1fr auto; align-items: end; gap: var(--s12); }
+  }
+
+  /* ---------- Barisan kartu ---------- */
+  .marquee { overflow: hidden; margin-top: var(--s4); padding-block: var(--s10) var(--s16); }
+  .marquee__track { display: flex; width: max-content; }
+  .marquee__list { display: flex; align-items: center; gap: clamp(20px, 2.4vw, 36px); padding-right: clamp(20px, 2.4vw, 36px); }
+  @media (min-width: 760px) {
+    /* Tepi memudar: gradasi biasa, lebih ringan daripada mask di atas lapisan bergerak */
+    .marquee { position: relative; }
+    .marquee::before, .marquee::after { content: ''; position: absolute; z-index: 1; inset-block: 0; width: 8%; pointer-events: none; }
+    .marquee::before { left: 0; background: linear-gradient(90deg, var(--paper), transparent); }
+    .marquee::after { right: 0; background: linear-gradient(-90deg, var(--paper), transparent); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee__track { animation: rv-escalator var(--dur) linear infinite; }
+    .marquee:hover .marquee__track,
+    .marquee:focus-within .marquee__track { animation-play-state: paused; }
+  }
+  .marquee:focus-visible .marquee__track { animation-play-state: paused; }
+  /* Bergerak ke kanan: mulai dari salinan kedua, berakhir di salinan pertama. */
+  @keyframes rv-escalator {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { overflow-x: auto; padding-inline: var(--gutter); scroll-snap-type: x mandatory; }
+    .marquee::before, .marquee::after { content: none; }
+    .marquee__list[data-copy='1'] { display: none; }
+    .rv { scroll-snap-align: start; scroll-margin-left: var(--gutter); }
+  }
+
+  /* ---------- Kartu ---------- */
+  .rv { --bg: #fffdf9; --ink: #302922; --soft: #5e554d; --acc: #8e2025; width: min(82vw, 400px); flex: none; }
+  .rv--emas { --bg: #d3a65b; --soft: #463624; --acc: #78141a; }
+  .rv--pasir { --bg: #e8d5b5; --soft: #54483b; }
+  .rv--marun { --bg: #7a1b20; --ink: #f5efe5; --soft: #efd9c4; --acc: #e9c98f; }
+  .rv--zaitun { --bg: #454f31; --ink: #f5efe5; --soft: #e4dcc6; --acc: #e0bd78; }
+  .rv--tembaga { --bg: #98492a; --ink: #fbf7f0; --soft: #fbe9d6; --acc: #ffdfa8; }
+  .rv--kopi { --bg: #3b2b21; --ink: #f5efe5; --soft: #e8d5b5; --acc: #e0b877; }
+  .rv__fig {
+    position: relative; isolation: isolate; overflow: clip; display: grid; gap: var(--s5); margin: 0;
+    padding: clamp(24px, 2.4vw, 34px);
+    border-radius: 22px;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--bg) 90%, #fff), var(--bg) 45%, color-mix(in srgb, var(--bg) 96%, #000));
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent), 0 2px 4px rgb(42 26 20 / 0.1), 0 26px 44px -22px rgb(42 26 20 / 0.5);
+    rotate: -1.1deg; translate: 0 -16px;
+    transition: rotate 600ms var(--e-out), translate 600ms var(--e-out), scale 600ms var(--e-out), box-shadow 400ms ease;
+  }
+  .rv:nth-child(even) .rv__fig { rotate: 1deg; translate: 0 18px; }
+  @media (hover: hover) {
+    .rv:hover .rv__fig, .rv:nth-child(even):hover .rv__fig { rotate: 0deg; translate: 0 -4px; scale: 1.035; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent), 0 40px 60px -26px rgb(42 26 20 / 0.6); }
+    .rv:hover .rv__motif { rotate: 45deg; }
+  }
+  .rv__motif { position: absolute; z-index: -1; right: -84px; bottom: -84px; width: 220px; height: 220px; color: var(--acc); opacity: 0.22; transition: rotate 1200ms var(--e-out); }
+  .rv__quote { position: absolute; z-index: -1; top: 0.06em; right: 0.16em; font-family: var(--font-display); font-weight: 600; font-size: 9rem; line-height: 1; color: var(--acc); opacity: 0.4; }
+  /* Bintang di atas pil gelap supaya emasnya menyala di semua warna kartu */
+  .rv__stars { display: flex; gap: 3px; justify-self: start; margin: 0; padding: 7px 13px; border-radius: 999px; background: #2a201a; box-shadow: inset 0 0 0 1px rgb(246 206 60 / 0.25); }
+  /* Bintang emas: gradasi emas dipotong bentuk bintang. */
+  .rv__star {
+    --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z'/%3E%3C/svg%3E");
+    display: block;
+    width: 21px;
+    height: 21px;
+    background: var(--line-strong);
+    -webkit-mask: var(--star) center / contain no-repeat;
+    mask: var(--star) center / contain no-repeat;
+  }
+  .rv__star.is-on {
+    background: linear-gradient(115deg, #9A6B12 0%, #D9A21B 22%, #F6CE3C 38%, #FFF6C9 50%, #F6CE3C 62%, #D9A21B 78%, #9A6B12 100%);
+  }
+  /* Kilau menyapu bintang di kartu yang disorot saja: 14 kilau sekaligus membuat barisan tersendat */
+  .rv__stars { position: relative; overflow: hidden; }
+  .rv__stars::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 45%; background: linear-gradient(105deg, transparent, rgb(255 246 201 / 0.55) 50%, transparent); transform: translateX(-130%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .rv:hover .rv__stars::after { animation: kilau 1.8s ease-in-out infinite; }
+    @keyframes kilau { 0% { transform: translateX(-130%); } 80%, 100% { transform: translateX(260%); } }
+  }
+  .rv__text { margin: 0; }
+  .rv__text p { font-family: var(--font-display); font-size: clamp(1.3125rem, 1.2rem + 0.4vw, 1.5rem); font-weight: 500; line-height: 1.32; letter-spacing: -0.005em; color: var(--ink); font-variant-numeric: lining-nums; }
+  .rv__by { display: flex; align-items: center; gap: var(--s3); padding-top: var(--s4); border-top: 1px solid color-mix(in srgb, var(--ink) 24%, transparent); }
+  .rv__avatar { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: var(--bg); font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 1.5rem; line-height: 1; box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--acc); }
+  .rv__name { display: block; font-weight: 700; }
+  .rv__meta { display: block; font-size: 0.8125rem; color: var(--soft); }
+  @media (prefers-reduced-motion: reduce) { .rv__fig, .rv__motif { transition: none; } }
+</style>

@@ -1,0 +1,99 @@
+# Konfigurasi Netlify — Batang Gadis
+# Situs statis (Astro). Tidak ada fungsi server dan tidak ada secret.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Header keamanan untuk semua halaman.
+# CSP: hanya satu skrip inline yang diizinkan (penanda class "js" di <head>, lewat hash).
+# Bila isi skrip itu diubah, perbarui hash-nya (lihat README → Keamanan).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' https://plausible.io https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://plausible.io https://cloud.umami.is https://api-gateway.umami.dev; frame-src https://www.google.com https://maps.google.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# Aset ber-hash dari Astro boleh di-cache lama.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/og/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# Situs satu halaman: alamat lama dan alias diarahkan ke bagiannya.
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/about"
+  to = "/#cerita"
+  status = 301
+
+[[redirects]]
+  from = "/tentang"
+  to = "/#cerita"
+  status = 301
+
+[[redirects]]
+  from = "/menu"
+  to = "/#menu"
+  status = 301
+
+[[redirects]]
+  from = "/nongki"
+  to = "/#pengalaman"
+  status = 301
+
+[[redirects]]
+  from = "/kerja"
+  to = "/#pengalaman"
+  status = 301
+
+[[redirects]]
+  from = "/karaoke"
+  to = "/#pengalaman"
+  status = 301
+
+[[redirects]]
+  from = "/acara"
+  to = "/#pengalaman"
+  status = 301
+
+[[redirects]]
+  from = "/gallery"
+  to = "/#galeri"
+  status = 301
+
+[[redirects]]
+  from = "/galeri"
+  to = "/#galeri"
+  status = 301
+
+[[redirects]]
+  from = "/lokasi"
+  to = "/#lokasi"
+  status = 301
+
+[[redirects]]
+  from = "/reservasi"
+  to = "/#kontak"
+  status = 301
+
+[[redirects]]
+  from = "/reservation"
+  to = "/#kontak"
+  status = 301

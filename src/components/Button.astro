@@ -1,0 +1,69 @@
+---
+/**
+ * Tombol / tautan bergaya tombol.
+ * - `href` → <a>; tanpa `href` → <button>.
+ * - `external` menambah target _blank + rel aman.
+ * - `track` mengisi data-track untuk analitik.
+ */
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'quiet' | 'light' | 'outline-light';
+  size?: 'sm' | 'md' | 'lg';
+  icon?: IconName;
+  iconEnd?: IconName;
+  external?: boolean;
+  block?: boolean;
+  type?: 'button' | 'submit' | 'reset';
+  track?: string;
+  trackLabel?: string;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  icon,
+  iconEnd,
+  external = false,
+  block = false,
+  type = 'button',
+  track,
+  trackLabel,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const classes = ['btn', `btn--${variant}`, size !== 'md' && `btn--${size}`, block && 'btn--block', className]
+  .filter(Boolean)
+  .join(' ');
+
+const trackAttrs = track ? { 'data-track': track, ...(trackLabel ? { 'data-track-label': trackLabel } : {}) } : {};
+const iconSize = size === 'sm' ? 18 : 20;
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      class={classes}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      {...trackAttrs}
+      {...rest}
+    >
+      {icon && <Icon name={icon} size={iconSize} />}
+      <span><slot /></span>
+      {external && <span class="visually-hidden">(membuka tab baru)</span>}
+      {iconEnd && <Icon name={iconEnd} size={iconSize} />}
+    </a>
+  ) : (
+    <button type={type} class={classes} {...trackAttrs} {...rest}>
+      {icon && <Icon name={icon} size={iconSize} />}
+      <span><slot /></span>
+      {iconEnd && <Icon name={iconEnd} size={iconSize} />}
+    </button>
+  )
+}

@@ -1,0 +1,163 @@
+---
+/**
+ * Lokasi, jam, kontak, dan perencana kunjungan. Kalimat yang diisi pengunjung
+ * dirakit menjadi pesan WhatsApp di perangkatnya; situs tidak menyimpan apa pun
+ * dan tidak pernah menyatakan reservasi sudah terkonfirmasi.
+ */
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { addressLines, business, directionsUrl, hoursSummary, mapsEmbedUrl, waHref, waMessages } from '../lib/business';
+
+const config = JSON.stringify({ hours: business.hours, rules: business.reservation, offset: business.utcOffsetMinutes, wa: business.phone.whatsapp });
+---
+
+<section id="lokasi" class="band band--low" aria-labelledby="visit-title">
+  <div class="container">
+    <div class="vs">
+      <div class="vs__l">
+        <p class="eyebrow" data-r="up">Lokasi &amp; kunjungan</p>
+        <h2 id="visit-title" data-r="up" style="--d:80ms">Selamat Datang <em>di Meja Kami</em></h2>
+        <dl data-r="up" style="--d:160ms">
+          <div><dt>Alamat</dt><dd>{addressLines.map((l) => <span class="block">{l}</span>)}</dd></div>
+          <div><dt>Jam buka</dt><dd>{hoursSummary}</dd></div>
+          <div><dt>Reservasi &amp; kontak</dt><dd>{business.phone.display}</dd></div>
+          <div><dt>Instagram</dt><dd><a class="ul" href={business.instagram.url} target="_blank" rel="noopener noreferrer">@{business.instagram.handle}</a></dd></div>
+        </dl>
+      </div>
+      <div class="frame vs__map map">
+        <iframe src={mapsEmbedUrl} title={`Peta lokasi ${business.name} di Google Maps`} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div id="kontak" class="pl on-dark" data-r="up">
+      <form class="pl__f" data-rencana data-config={config} novalidate>
+        <p class="eyebrow pl__e">Rencanakan kunjungan</p>
+        <div class="pl__s">
+          <span class="pl__w">Halo, saya <label><span class="visually-hidden">Nama</span><input name="nama" type="text" autocomplete="name" maxlength="60" placeholder="nama kamu" /></label>.</span>
+          <span class="pl__w">Mau datang untuk <label><span class="visually-hidden">Keperluan</span><select name="untuk">{business.reservation.purposes.map((p) => <option value={p}>{p.toLowerCase()}</option>)}</select></label></span>
+          <span class="pl__w">bersama <label><span class="visually-hidden">Jumlah orang</span><select name="jumlah">{business.reservation.partySizes.map((p) => <option value={p}>{p} orang</option>)}</select></label></span>
+          <span class="pl__w">pada <label><span class="visually-hidden">Tanggal</span><input name="tanggal" type="date" /></label></span>
+          <span class="pl__w">pukul <label><span class="visually-hidden">Jam</span><select name="jam"></select></label>.</span>
+        </div>
+        <p class="pl__err" role="alert" data-galat></p>
+        <div class="pl__a">
+          <Button type="submit" variant="light" size="lg" icon="chat" data-magnet>Kirim lewat WhatsApp</Button>
+          <Button href={directionsUrl} external variant="outline-light" size="lg" icon="directions" track="directions_click" trackLabel="kontak">Petunjuk arah</Button>
+        </div>
+        <p class="pl__note">Pesan terbuka di WhatsApp untuk kamu kirim sendiri. Ini permintaan; meja baru pasti setelah dibalas oleh tim kami.</p>
+      </form>
+      <p class="pl__or">Hanya mau bertanya? <a class="ul" href={waHref(waMessages.general)} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="kontak">Chat langsung di WhatsApp</a></p>
+    </div>
+  </div>
+</section>
+
+<a id="wa-melayang" class="wa" href={waHref(waMessages.general)} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="melayang">
+  <Icon name="whatsapp" size={30} /><span class="visually-hidden">Chat via WhatsApp (membuka tab baru)</span>
+</a>
+
+<style>
+  .vs { display: grid; gap: var(--s10); }
+  .vs__l { display: grid; gap: var(--s5); align-content: start; justify-items: start; }
+  dl { width: 100%; display: grid; gap: var(--s5) var(--s8); margin: var(--s3) 0 0; padding-top: var(--s6); border-top: 1px solid var(--gold); font-size: 1rem; line-height: 1.55; }
+  dl > div { display: grid; gap: var(--s1); align-content: start; }
+  dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--chili); }
+  dd { margin: 0; }
+  .block { display: block; }
+  .map { position: relative; min-height: 420px; background: var(--sand); }
+  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .pl { position: relative; margin-top: var(--s12); padding: var(--s8) var(--s6); border-radius: var(--radius); color: var(--cream); background: repeating-linear-gradient(45deg, rgb(198 161 91 / 0.08) 0 1px, transparent 1px 30px), repeating-linear-gradient(-45deg, rgb(198 161 91 / 0.08) 0 1px, transparent 1px 30px), var(--maroon); }
+  .pl__f { display: none; gap: var(--s6); }
+  :global(.js) .pl__f { display: grid; }
+  .pl .pl__e { color: #e9c98f; justify-self: start; }
+  .pl__s { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) 0.4em; font-family: var(--font-display); font-size: clamp(1.75rem, 1.2rem + 2.3vw, 3.25rem); line-height: 1.3; letter-spacing: -0.01em; }
+  .pl__w { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.25em; max-width: 100%; }
+  .pl__s label { display: inline-block; max-width: 100%; }
+  .pl__s input, .pl__s select { field-sizing: content; max-width: 100%; min-height: 48px; padding: 0 0.1em; border: 0; border-bottom: 1px solid var(--gold); border-radius: 0; background: transparent; font: inherit; font-style: italic; line-height: 1.2; color: #f3d9a6; color-scheme: dark; cursor: pointer; transition: background-color 250ms ease; }
+  .pl__s input[type='text'] { cursor: text; min-width: 5.2em; max-width: min(100%, 12em); }
+  .pl__s input::placeholder { color: var(--sand); opacity: 0.75; }
+  .pl__s :is(input, select):hover { background: rgb(245 239 229 / 0.08); }
+  .pl__s :is(input, select):focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+  .pl__s [aria-invalid='true'] { border-bottom: 2px solid #ffb4a8; }
+  .pl__s option { background: var(--cream); color: var(--charcoal); font-family: var(--font-body); font-style: normal; font-size: 1rem; }
+  .pl__err { color: #ffd2c9; font-weight: 700; }
+  .pl__err:empty { display: none; }
+  .pl__a { display: flex; flex-wrap: wrap; gap: var(--s3); }
+  .pl__note, .pl__or { font-size: 0.9375rem; line-height: 1.55; color: var(--sand); max-width: 60ch; }
+  :global(.js) .pl__or { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid rgb(198 161 91 / 0.45); max-width: none; }
+  .pl__or a { color: var(--cream); font-weight: 700; }
+
+  /* Tombol WhatsApp melayang: muncul setelah hero, hilang di dekat kontak */
+  .wa { position: fixed; right: max(var(--s4), env(safe-area-inset-right)); bottom: calc(var(--s4) + env(safe-area-inset-bottom, 0px)); z-index: 30; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #1da851; color: #fff; border: 2px solid #fff; box-shadow: 0 10px 24px -10px rgb(29 23 19 / 0.7); opacity: 0; visibility: hidden; transform: translateY(16px) scale(0.9); transition: opacity 300ms ease, transform 500ms var(--e-out), visibility 0s 300ms, background-color 250ms ease; }
+  .wa.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .wa:hover { background: #128c3f; color: #fff; }
+  @media (prefers-reduced-motion: reduce) { .wa { transition: none; } }
+
+  @media (min-width: 560px) { dl { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) {
+    .vs { grid-template-columns: 6fr 6fr; gap: clamp(48px, 6vw, 88px); }
+    .map { min-height: 520px; }
+    .pl { margin-top: var(--s16); padding: var(--s16) var(--s14); }
+  }
+</style>
+
+<script>
+  import { nowInZone, reservationSlots, type DayHours, type SlotRules } from '../lib/hours.ts';
+  import { track } from '../lib/track.ts';
+  import { buildReservationMessage, waUrl } from '../lib/whatsapp.ts';
+
+  const form = document.querySelector<HTMLFormElement>('[data-rencana]')!;
+  const cfg = JSON.parse(form.dataset.config!) as { hours: DayHours[]; rules: SlotRules; offset: number; wa: string };
+  const field = <T extends HTMLElement>(name: string) => form.elements.namedItem(name) as unknown as T;
+  const nama = field<HTMLInputElement>('nama');
+  const tanggal = field<HTMLInputElement>('tanggal');
+  const jam = field<HTMLSelectElement>('jam');
+  const galat = form.querySelector<HTMLElement>('[data-galat]')!;
+
+  const slots = () => reservationSlots(cfg.hours, tanggal.value, cfg.rules, nowInZone(cfg.offset));
+  const fill = () => {
+    const keep = jam.value;
+    const list = slots();
+    jam.replaceChildren(...(list.length ? list.map((s) => new Option(s.replace(':', '.'), s)) : [new Option('—', '')]));
+    jam.value = list.includes(keep) ? keep : (list.find((s) => s >= '18:00') ?? list[0] ?? '');
+  };
+
+  // Nilai awal: hari ini, atau besok bila jam hari ini sudah habis.
+  const today = nowInZone(cfg.offset).date;
+  tanggal.min = today;
+  tanggal.value = today;
+  if (!slots().length) tanggal.value = nowInZone(cfg.offset, new Date(Date.now() + 86_400_000)).date;
+  fill();
+
+  const clear = () => {
+    galat.textContent = '';
+    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+  };
+  form.addEventListener('input', clear);
+  tanggal.addEventListener('change', fill);
+
+  const fail = (el: HTMLElement, text: string) => {
+    galat.textContent = text;
+    el.setAttribute('aria-invalid', 'true');
+    el.focus();
+  };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    clear();
+    if (!nama.value.trim()) return fail(nama, 'Isi namamu dulu, ya.');
+    if (!slots().length) return fail(tanggal, 'Pilih tanggal hari ini atau setelahnya.');
+    if (!slots().includes(jam.value)) {
+      fill();
+      return fail(jam, 'Jam itu sudah lewat. Pilih jam lain.');
+    }
+    const message = buildReservationMessage({
+      nama: nama.value,
+      tanggal: tanggal.value,
+      jam: jam.value,
+      jumlah: field<HTMLSelectElement>('jumlah').value,
+      untuk: field<HTMLSelectElement>('untuk').value,
+    });
+    track('reservation_submit');
+    window.open(waUrl(cfg.wa, message), '_blank', 'noopener');
+  });
+</script>

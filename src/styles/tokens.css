@@ -1,0 +1,77 @@
+/* =========================================================
+   BATANG GADIS — Design tokens "Kontemporer Heritage Indonesia"
+   Ubah warna/ukuran di sini saja; komponen hanya memakai token.
+   ========================================================= */
+:root {
+  /* Warna merek — hierarki: gading & pasir (latar) > maroon (aksen) > espresso (teks)
+     > zaitun & emas (detail kecil saja). Nama token lama dipertahankan. */
+  --chili: #8e2025;      /* Maroon utama — tombol, tautan, judul penting */
+  --maroon: #6b171b;     /* Maroon tua — hover, section gelap, footer */
+  --cream: #f5efe5;      /* Gading — latar utama */
+  --paper: #fbf7f0;      /* Gading terang — latar selang-seling, kartu */
+  --sand: #e8d5b5;       /* Pasir — latar section hangat, detail */
+  --charcoal: #302922;   /* Espresso — teks utama, section gelap */
+  --earth: #6b5847;      /* Cokelat susu — teks sekunder */
+  --leaf: #5f6b40;       /* Zaitun — aksen botani, status "Buka" */
+  --gold: #c6a15b;       /* Emas redup — garis & ornamen kecil saja, bukan teks */
+
+  /* Turunan (campuran dari token di atas, bukan warna baru) */
+  --sand-soft: color-mix(in srgb, var(--sand) 38%, var(--cream));
+  --sand-faint: color-mix(in srgb, var(--sand) 20%, var(--paper));
+  --line: color-mix(in srgb, var(--earth) 22%, transparent);
+  --line-strong: color-mix(in srgb, var(--earth) 45%, transparent);
+  --maroon-deep: color-mix(in srgb, var(--maroon) 82%, var(--charcoal));
+  --on-dark-muted: color-mix(in srgb, var(--paper) 78%, var(--maroon));
+
+  /* Persis dari mockup */
+  --surface-low: #ede3d2;
+  --outline: #7f756c;
+  --outline-variant: #d1c4ba;
+  --muted: #5e554d;
+
+  /* Tipografi */
+  --font-display: 'Cormorant', 'Cormorant Cadangan', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'PT Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display-weight: 500;
+  --display-axes: normal;
+
+  --fs-xs: 0.8125rem;   /* 13px */
+  --fs-sm: 0.875rem;    /* 14px */
+  --fs-body: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem); /* 16→17px */
+  --fs-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --fs-h4: 1.25rem;
+  --fs-h3: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --fs-h2: clamp(1.75rem, 1.15rem + 2.6vw, 3rem);
+  --fs-h1: clamp(2.5rem, 1.4rem + 4.6vw, 5rem);
+  --fs-mega: clamp(3.25rem, 1.5rem + 8vw, 8.5rem);
+
+  /* Skala spasi 4px */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px;
+  --s8: 32px; --s10: 40px; --s12: 48px; --s14: 56px; --s16: 64px; --s20: 80px; --s24: 96px;
+
+  --section-y: var(--s16);
+  --gutter: var(--s6);
+  --container: 1184px;
+
+  --radius: 2px;
+  --radius-pill: 999px;
+  --tap: 44px;
+
+  --header-h: 80px;
+  --header-slim: 68px;   /* tinggi kepala situs setelah digulir */
+  --bottombar-h: 0px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 220ms;
+
+  --focus: var(--charcoal);
+  --shadow-sheet: 0 -8px 40px color-mix(in srgb, var(--charcoal) 22%, transparent);
+
+  /* Motif tenun merah-hitam-putih (dari papan menu restoran) */
+  --tenun-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Crect width='40' height='20' fill='%238E2025'/%3E%3Crect width='40' height='2' fill='%23302922'/%3E%3Crect y='3' width='40' height='1' fill='%23FBF7F0'/%3E%3Crect y='16' width='40' height='1' fill='%23FBF7F0'/%3E%3Crect y='18' width='40' height='2' fill='%23302922'/%3E%3Cpath d='M10 5l5 5-5 5-5-5z' fill='%23FBF7F0'/%3E%3Cpath d='M10 8l2 2-2 2-2-2z' fill='%23302922'/%3E%3Cpath d='M26.5 6.5l7 7M33.5 6.5l-7 7' stroke='%23302922' stroke-width='1.6'/%3E%3Crect x='19.5' y='5' width='1' height='10' fill='%23302922'/%3E%3Crect x='0' y='5' width='.6' height='10' fill='%23FBF7F0'/%3E%3Crect x='39.4' y='5' width='.6' height='10' fill='%23FBF7F0'/%3E%3C/svg%3E");
+  --tenun-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='40' viewBox='0 0 20 40'%3E%3Crect width='20' height='40' fill='%238E2025'/%3E%3Crect width='2' height='40' fill='%23302922'/%3E%3Crect x='3' width='1' height='40' fill='%23FBF7F0'/%3E%3Crect x='16' width='1' height='40' fill='%23FBF7F0'/%3E%3Crect x='18' width='2' height='40' fill='%23302922'/%3E%3Cpath d='M10 5l5 5-5 5-5-5z' fill='%23FBF7F0'/%3E%3Cpath d='M10 8l2 2-2 2-2-2z' fill='%23302922'/%3E%3Cpath d='M6.5 26.5l7 7M6.5 33.5l7-7' stroke='%23302922' stroke-width='1.6'/%3E%3Crect x='5' y='19.5' width='10' height='1' fill='%23302922'/%3E%3Crect x='5' y='0' width='10' height='.6' fill='%23FBF7F0'/%3E%3Crect x='5' y='39.4' width='10' height='.6' fill='%23FBF7F0'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 768px) {
+  :root { --section-y: var(--s24); --gutter: var(--s12); }
+}

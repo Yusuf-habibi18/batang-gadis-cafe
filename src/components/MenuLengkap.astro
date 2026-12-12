@@ -1,0 +1,140 @@
+---
+/** Menu lengkap dalam dialog: semua kategori dari menu.json, bisa dicari. */
+import Icon from './Icon.astro';
+import { serviceFeeNote } from '../lib/business';
+import { formatPrice, getCategories, getMenu } from '../lib/menu';
+
+const cats = getCategories();
+const { meta } = getMenu();
+---
+
+<dialog class="fx ml" id="menu-lengkap" aria-labelledby="ml-title">
+  <div class="ml__top">
+    <div class="ml__h">
+      <h2 id="ml-title">Menu lengkap</h2>
+      <button type="button" class="ml__x" data-close aria-label="Tutup menu lengkap"><Icon name="close" size={22} /></button>
+    </div>
+    <label class="ml__s">
+      <Icon name="search" size={18} />
+      <span class="visually-hidden">Cari menu</span>
+      <input type="search" placeholder="Cari hidangan atau minuman" autocomplete="off" data-cari />
+    </label>
+    <div class="ml__c" role="group" aria-label="Kategori">
+      <button type="button" aria-pressed="true" data-kat="">Semua</button>
+      {cats.map((c) => <button type="button" aria-pressed="false" data-kat={c.id}>{c.name}</button>)}
+    </div>
+  </div>
+
+  <div class="ml__b" data-isi tabindex="0" role="region" aria-label="Daftar menu">
+    <p class="ml__n">{meta.sourceLabel}. {serviceFeeNote}</p>
+    <p class="visually-hidden" role="status" data-jumlah></p>
+    {cats.map((c) => (
+      <section class="ml__cat" data-cat={c.id}>
+        <h3>{c.name}</h3>
+        <div class="ml__secs">
+          {c.sections.map((s) => (
+            <div class="ml__sec" data-sec>
+              <h4>{s.name}</h4>
+              <ul role="list">
+                {s.items.map((i) => (
+                  <li data-item={[i.name, s.name, ...(i.contents ?? [])].join(' ').toLowerCase()}>
+                    <span class="ml__i">{i.name}{i.contents?.length ? <small>{i.contents.join(' · ')}</small> : null}{i.needsConfirmation && <small>Harga perlu konfirmasi</small>}</span>
+                    {i.price !== null && <span class="ml__p">{formatPrice(i.price)}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+    <p class="ml__none" data-kosong hidden>Tidak ada menu yang cocok. Coba kata lain, misalnya “holat” atau “kopi”.</p>
+  </div>
+</dialog>
+
+<style>
+  .ml { --from: 0 40px; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--cream); color: var(--charcoal); overflow: hidden; }
+  .ml[open] { display: flex; flex-direction: column; }
+  .ml::backdrop { background: rgb(29 23 19 / 0.75); }
+  .ml__top { flex: none; display: grid; gap: var(--s3); padding: var(--s4) var(--s5) var(--s3); background: var(--surface-low); border-bottom: 1px solid var(--gold); }
+  .ml__top > * { min-width: 0; }
+  .ml__h { display: flex; align-items: center; justify-content: space-between; }
+  h2 { font-size: 2rem; }
+  .ml__x { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--outline); border-radius: var(--radius-pill); }
+  .ml__x:hover { background: var(--sand); }
+  .ml__s { display: flex; align-items: center; gap: var(--s3); padding-inline: var(--s4); background: var(--cream); border: 1px solid var(--outline); border-radius: var(--radius-pill); }
+  .ml__s:focus-within { outline: 2px solid var(--charcoal); outline-offset: 1px; }
+  .ml__s input { flex: 1; min-width: 0; min-height: 46px; border: 0; background: none; font-size: 1rem; outline: none; }
+  .ml__s input::placeholder { color: var(--muted); opacity: 1; }
+  .ml__c { display: flex; gap: var(--s2); overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--s5) * -1); padding: 2px var(--s5) var(--s1); }
+  .ml__c button { flex: none; min-height: 44px; padding-inline: var(--s4); border: 1px solid var(--outline-variant); border-radius: var(--radius-pill); font-size: 0.875rem; font-weight: 700; background: var(--cream); transition: background-color 250ms ease, color 250ms ease; }
+  .ml__c button:hover { border-color: var(--charcoal); }
+  .ml__c button[aria-pressed='true'] { background: var(--chili); border-color: var(--chili); color: var(--cream); }
+  .ml__b { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: var(--s5) var(--s5) var(--s16); }
+  .ml__b:focus { outline: none; }
+  .ml__n { font-size: 0.875rem; color: var(--muted); }
+  .ml__cat { padding-top: var(--s8); }
+  .ml__cat h3 { font-size: 2rem; font-style: italic; color: var(--chili); margin-bottom: var(--s4); }
+  .ml__secs { display: grid; gap: var(--s8); }
+  .ml__sec h4 { font-family: var(--font-body); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding-bottom: var(--s2); border-bottom: 1px solid var(--gold); }
+  .ml__sec li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); padding-block: var(--s2); border-bottom: 1px solid var(--outline-variant); }
+  .ml__i small { display: block; font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
+  .ml__p { flex: none; font-size: 0.9375rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .ml__none { padding-block: var(--s12); text-align: center; color: var(--muted); }
+  @media (min-width: 768px) {
+    .ml { width: min(1040px, calc(100vw - 64px)); height: min(860px, calc(100dvh - 64px)); margin: auto; border: 1px solid var(--outline-variant); border-radius: var(--radius); }
+    .ml__top { padding: var(--s5) var(--s8) var(--s4); }
+    .ml__c { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; }
+    .ml__b { padding-inline: var(--s8); }
+    .ml__secs { grid-template-columns: 1fr 1fr; column-gap: var(--s12); align-items: start; }
+  }
+</style>
+
+<script>
+  const dlg = document.getElementById('menu-lengkap') as HTMLDialogElement;
+  const input = dlg.querySelector<HTMLInputElement>('[data-cari]')!;
+  const isi = dlg.querySelector<HTMLElement>('[data-isi]')!;
+  const chips = [...dlg.querySelectorAll<HTMLButtonElement>('[data-kat]')];
+  const cats = [...dlg.querySelectorAll<HTMLElement>('[data-cat]')];
+  const status = dlg.querySelector<HTMLElement>('[data-jumlah]')!;
+  const none = dlg.querySelector<HTMLElement>('[data-kosong]')!;
+  let kat = '';
+
+  const apply = () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let n = 0;
+    cats.forEach((c) => {
+      let inCat = 0;
+      c.querySelectorAll<HTMLElement>('[data-sec]').forEach((s) => {
+        let inSec = 0;
+        s.querySelectorAll<HTMLElement>('[data-item]').forEach((li) => {
+          const ok = (!kat || kat === c.dataset.cat) && words.every((w) => li.dataset.item!.includes(w));
+          li.hidden = !ok;
+          if (ok) inSec++;
+        });
+        s.hidden = !inSec;
+        inCat += inSec;
+      });
+      c.hidden = !inCat;
+      n += inCat;
+    });
+    none.hidden = n > 0;
+    status.textContent = words.length || kat ? `${n} menu ditampilkan` : '';
+    isi.scrollTop = 0;
+  };
+  input.addEventListener('input', apply);
+  const pick = (id: string) => {
+    kat = chips.some((c) => c.dataset.kat === id) ? id : '';
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.kat === kat)));
+    apply();
+  };
+  chips.forEach((b) => b.addEventListener('click', () => pick(b.dataset.kat!)));
+  document.querySelectorAll<HTMLElement>('[data-open-menu]').forEach((b) =>
+    b.addEventListener('click', () => {
+      input.value = '';
+      pick(b.dataset.openMenu ?? '');
+      dlg.showModal();
+      isi.focus({ preventScroll: true }); // jangan langsung memunculkan papan ketik HP
+    }),
+  );
+</script>

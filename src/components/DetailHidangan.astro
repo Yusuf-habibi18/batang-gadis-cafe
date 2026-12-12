@@ -1,0 +1,72 @@
+---
+/** Lembar detail hidangan: pilihan & harga dari bagian menu yang sama. */
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { serviceFeeNote, waHref, waMessages } from '../lib/business';
+import { potongan } from '../lib/foto';
+import { formatPrice, getMenu } from '../lib/menu';
+import { sajian } from '../lib/sajian';
+
+const { meta } = getMenu();
+---
+
+<dialog class="fx dt" id="detail-hidangan" aria-label="Detail hidangan">
+  <button type="button" class="dt__x" data-close aria-label="Tutup detail"><Icon name="close" size={22} /></button>
+  {sajian.map((s) => (
+    <article class="dt__a" data-detail={s.id} data-nama={s.nama} hidden>
+      <div class="dt__ph" style={`--bg:${s.tema.bg};--w:${s.lebar > 80 ? 78 : s.lebar > 50 ? 52 : 26}%`}>
+        <Picture src={potongan(s.foto)} alt={s.alt} formats={['avif', 'webp']} quality={88} fallbackFormat="png" />
+      </div>
+      <div class="dt__b">
+        <p class="dt__k">{s.kategori}</p>
+        <h2>{s.nama}</h2>
+        <p class="dt__p">{s.hargaAwalan} <b>{s.harga}</b>{s.perluKonfirmasi && ' · harga perlu konfirmasi'}</p>
+        <p class="md">{s.teks}</p>
+        <h3>{s.bagianJudul}</h3>
+        <ul role="list">
+          {s.lainnya.slice(0, 7).map((i) => <li><span>{i.name}</span>{i.price !== null && <span>{formatPrice(i.price)}</span>}</li>)}
+        </ul>
+        <button type="button" class="dt__m" data-close data-open-menu={s.kategoriId} aria-haspopup="dialog"><span class="ul">Lihat semua di {s.kategori}</span></button>
+        <a class="btn btn--primary btn--lg btn--block" href={waHref(waMessages.pesan(s.nama))} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label={`detail-${s.id}`}><Icon name="whatsapp" size={20} /><span>Pesan via WhatsApp</span></a>
+        <p class="dt__f">{meta.sourceLabel}. {serviceFeeNote} Foto adalah ilustrasi; penyajian bisa berbeda.</p>
+      </div>
+    </article>
+  ))}
+</dialog>
+
+<style>
+  .dt { --from: 0 60px; width: 100%; max-width: none; height: 92dvh; max-height: none; margin: auto 0 0; padding: 0; border: 0; border-radius: 20px 20px 0 0; background: var(--cream); color: var(--charcoal); overflow-y: auto; overscroll-behavior: contain; }
+  .dt::backdrop { background: rgb(29 23 19 / 0.72); }
+  .dt__x { position: sticky; z-index: 2; top: var(--s4); float: right; margin: var(--s4) var(--s4) -60px 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--cream); border: 1px solid var(--outline); }
+  .dt__x:hover { background: var(--sand); }
+  .dt__ph { display: grid; place-items: center; height: 240px; background: var(--bg); }
+  .dt__ph :global(picture) { display: contents; }
+  .dt__ph :global(img) { width: var(--w); height: auto; max-height: 210px; object-fit: contain; }
+  .dt__b { display: grid; gap: var(--s3); padding: var(--s6) var(--s6) var(--s10); }
+  .dt__k { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--chili); }
+  h2 { font-size: 2.75rem; line-height: 1; font-weight: 500; }
+  .dt__p { font-size: 1.0625rem; } .dt__p b { font-size: 1.25rem; }
+  h3 { margin-top: var(--s4); padding-bottom: var(--s2); border-bottom: 1px solid var(--gold); font-size: 1.5rem; font-style: italic; font-weight: 600; }
+  .dt li { display: flex; justify-content: space-between; gap: var(--s4); padding-block: var(--s2); border-bottom: 1px solid var(--outline-variant); }
+  .dt li span:last-child:not(:first-child) { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .dt__m { justify-self: start; min-height: 44px; font-weight: 700; color: var(--chili); }
+  .dt__f { font-size: 0.8125rem; line-height: 1.5; color: var(--muted); }
+  @media (min-width: 768px) {
+    .dt { --from: 60px 0; width: 460px; height: 100dvh; margin: 0 0 0 auto; border-radius: 0; }
+    .dt__ph { height: 280px; }
+    .dt__b { padding-inline: var(--s8); }
+  }
+</style>
+
+<script>
+  const dlg = document.getElementById('detail-hidangan') as HTMLDialogElement;
+  const parts = [...dlg.querySelectorAll<HTMLElement>('[data-detail]')];
+  document.querySelectorAll<HTMLButtonElement>('[data-detail-buka]').forEach((b) =>
+    b.addEventListener('click', () => {
+      parts.forEach((p) => (p.hidden = p.dataset.detail !== b.dataset.detailBuka));
+      dlg.setAttribute('aria-label', `Detail ${parts.find((p) => !p.hidden)!.dataset.nama}`);
+      dlg.showModal();
+      dlg.scrollTop = 0;
+    }),
+  );
+</script>

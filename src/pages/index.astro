@@ -1,0 +1,38 @@
+---
+/**
+ * Situs satu halaman Batang Gadis. Setiap bagian punya komponennya sendiri.
+ * Nama hidangan & harga: menu.json. Alamat/jam/kontak: business.json.
+ * Ganti foto: timpa file bernama sama di src/assets/photos/beranda/.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Cerita from '../components/Cerita.astro';
+import MenuAndalan from '../components/MenuAndalan.astro';
+import Pengalaman from '../components/Pengalaman.astro';
+import Reviews from '../components/Reviews.astro';
+import Galeri from '../components/Galeri.astro';
+import Kunjungan from '../components/Kunjungan.astro';
+import MenuLengkap from '../components/MenuLengkap.astro';
+import Ornamen from '../components/Ornamen.astro';
+import { business, hoursSummary } from '../lib/business';
+---
+
+<BaseLayout
+  title="Batang Gadis Cibubur — Cita Rasa Mandailing yang Membawa Pulang"
+  description={`${business.name}: masakan khas Mandailing, kopi, ruang berkumpul, dan karaoke di Jatisampurna, Cibubur. ${hoursSummary}.`}
+  jsonLd
+>
+  <Hero />
+  <Cerita />
+  <MenuAndalan />
+  <Pengalaman />
+  <Reviews />
+  <Galeri />
+  <div class="container batas"><Ornamen /></div>
+  <Kunjungan />
+  <MenuLengkap />
+</BaseLayout>
+
+<style>
+  .batas { padding-bottom: var(--section-y); }
+</style>

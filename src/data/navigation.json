@@ -1,0 +1,11 @@
+{
+  "main": [
+    { "label": "Beranda", "href": "#beranda" },
+    { "label": "Cerita", "href": "#cerita" },
+    { "label": "Menu", "href": "#menu" },
+    { "label": "Pengalaman", "href": "#pengalaman" },
+    { "label": "Galeri", "href": "#galeri" },
+    { "label": "Lokasi", "href": "#lokasi" },
+    { "label": "Kontak", "href": "#kontak" }
+  ]
+}

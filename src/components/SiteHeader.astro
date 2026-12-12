@@ -1,0 +1,118 @@
+---
+/**
+ * Kepala situs. Di halaman utama: menempel transparan di atas hero, lalu menjadi
+ * gading dan lebih ramping setelah digulir (kelas .is-solid dari site.ts).
+ * Garis emas di bawahnya menunjukkan kemajuan membaca (CSS scroll-timeline).
+ */
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+import nav from '../data/navigation.json';
+import { business, hoursSummary, waHref, waMessages } from '../lib/business';
+import { diBeranda, jalur } from '../lib/jalur';
+
+// Di luar halaman utama (404), tautan bagian harus kembali ke "/".
+const home = diBeranda(Astro.url.pathname);
+const to = (hash: string) => (home ? hash : jalur(`/${hash}`));
+const [nama1, ...nama2] = business.shortName.split(' ');
+---
+
+<header class:list={['hd', home ? 'hd--over' : 'is-solid']} id="site-header">
+  <div class="container hd__in">
+    <a href={to('#beranda')} class="hd__brand" aria-label={`${business.shortName} — kembali ke atas`}>
+      <BrandMark size={52} eager />
+      <span class="hd__text">{nama1} <em>{nama2.join(' ')}</em></span>
+    </a>
+
+    <nav class="hd__nav" aria-label="Navigasi utama">
+      <ul role="list">
+        {nav.main.map((l, i) => <li><a href={to(l.href)} data-spy aria-current={home && i === 0 ? 'true' : undefined}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="hd__actions">
+      <a href={to('#lokasi')} class="btn btn--primary hd__cta"><span>Kunjungi kami</span></a>
+      <button type="button" class="hd__toggle" id="nav-toggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="nav-drawer">
+        <Icon name="menu" size={22} /><span class="visually-hidden">Buka navigasi</span>
+      </button>
+    </div>
+  </div>
+  <span class="hd__bar" aria-hidden="true"></span>
+</header>
+
+<dialog class="fx dr on-dark" id="nav-drawer" aria-label="Navigasi seluler">
+  <div class="dr__in">
+    <div class="dr__top">
+      <span class="dr__name">{nama1} <em>{nama2.join(' ')}</em></span>
+      <button type="button" class="dr__x" data-close aria-label="Tutup navigasi"><Icon name="close" size={22} /></button>
+    </div>
+    <nav aria-label="Navigasi seluler">
+      <ul role="list">
+        {nav.main.map((l, i) => <li style={`--i:${i}`}><a href={to(l.href)} data-spy>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="dr__ft">
+      <p>{hoursSummary}</p>
+      <a class="btn btn--light btn--block" href={waHref(waMessages.general)} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="navigasi"><Icon name="chat" size={20} /><span>Chat via WhatsApp</span></a>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .hd { position: sticky; top: 0; z-index: 40; color: var(--charcoal); }
+  .hd--over { position: fixed; inset: 0 0 auto; }
+  .hd::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--cream); border-bottom: 1px solid var(--outline-variant); transition: opacity 350ms ease; }
+  .hd__in { display: flex; align-items: center; justify-content: space-between; gap: var(--s6); height: var(--header-h); transition: height 450ms var(--e-out); }
+  .hd.is-solid .hd__in { height: var(--header-slim); }
+  .hd__brand { display: inline-flex; align-items: center; gap: var(--s3); color: inherit; text-decoration: none; }
+  .hd__brand:hover { color: inherit; }
+  .hd__text { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.75rem, 1.6rem + 0.5vw, 2.0625rem); line-height: 1; letter-spacing: -0.025em; white-space: nowrap; }
+  .hd__text em, .dr__name em { font-style: italic; font-weight: 500; }
+  .hd__text em { color: var(--chili); transition: color 350ms ease; }
+  .dr__name em { color: #e9c98f; }
+  .hd__nav { display: none; }
+  .hd__nav ul { display: flex; align-items: center; gap: var(--s6); }
+  .hd__nav a { position: relative; display: flex; align-items: center; min-height: 44px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; color: inherit; }
+  .hd__nav a::after { content: ''; position: absolute; inset: auto 0 8px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 450ms var(--e-out); }
+  .hd__nav a:hover::after, .hd__nav a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
+  .hd.is-solid .hd__nav a:hover, .hd.is-solid .hd__nav a[aria-current] { color: var(--chili); }
+  .hd__actions { display: flex; align-items: center; gap: var(--s4); }
+  .hd__cta { display: none; min-height: 44px; padding: 0 var(--s6); }
+  .hd__toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: var(--radius-pill); }
+  .hd__bar { position: absolute; inset: auto 0 -1px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+
+  :global(.js) .hd--over:not(.is-solid) { color: var(--cream); --focus: var(--paper); }
+  :global(.js) .hd--over:not(.is-solid)::before { opacity: 0; }
+  :global(.js) .hd--over:not(.is-solid) .hd__text em { color: #f0d39c; }
+  :global(.js) .hd--over:not(.is-solid) .hd__text { text-shadow: 0 1px 10px rgb(20 12 8 / 0.55); }
+  /* Di atas foto gelap: garis tepi terang supaya garis cokelat logo tetap terbaca (warna logo tidak diubah) */
+  :global(.js) .hd--over:not(.is-solid) .hd__brand :global(img) { filter: drop-shadow(0 0 0.6px #fbf7f0) drop-shadow(0 0 0.6px #fbf7f0) drop-shadow(0 0 0.8px #fbf7f0); }
+
+  @supports (animation-timeline: scroll()) {
+    .hd__bar { animation: baca linear both; animation-timeline: scroll(root); }
+    @keyframes baca { to { transform: scaleX(1); } }
+  }
+
+  /* ---- Navigasi HP: layar penuh ---- */
+  .dr { --from: 0 -24px; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--maroon); color: var(--cream); overflow-y: auto; }
+  .dr__in { display: flex; flex-direction: column; min-height: 100%; padding: 0 var(--gutter) var(--s6); background: repeating-linear-gradient(45deg, rgb(198 161 91 / 0.07) 0 1px, transparent 1px 28px), repeating-linear-gradient(-45deg, rgb(198 161 91 / 0.07) 0 1px, transparent 1px 28px); }
+  .dr__top { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
+  .dr__name { font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; letter-spacing: -0.025em; }
+  .dr__x { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgb(245 239 229 / 0.45); border-radius: var(--radius-pill); }
+  .dr nav { flex: 1; display: grid; align-content: center; padding-block: var(--s4); }
+  .dr nav a { display: flex; align-items: center; gap: var(--s4); min-height: 52px; padding-block: var(--s1); font-family: var(--font-display); font-size: clamp(1.9rem, 5.6svh, 2.75rem); line-height: 1.1; color: var(--cream); text-decoration: none; }
+  .dr nav a::before { content: ''; width: 9px; height: 9px; background: var(--gold); transform: rotate(45deg) scale(0.45); transition: transform 400ms var(--e-out); }
+  .dr nav a[aria-current]::before, .dr nav a:hover::before { transform: rotate(45deg) scale(1); }
+  .dr nav a[aria-current] { font-style: italic; }
+  .dr__ft { display: grid; gap: var(--s4); font-size: 0.875rem; color: var(--sand); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dr[open] li { animation: dr-in 700ms var(--e-out) both; animation-delay: calc(90ms + var(--i) * 55ms); }
+    @keyframes dr-in { from { opacity: 0; transform: translateY(26px); } }
+  }
+  @media (prefers-reduced-motion: reduce) { .hd::before, .hd__in, .hd__nav a::after { transition: none; } }
+  @media (min-width: 640px) { .hd__cta { display: inline-flex; } }
+  @media (min-width: 1080px) {
+    .hd__nav { display: block; }
+    .hd__toggle { display: none; }
+  }
+</style>

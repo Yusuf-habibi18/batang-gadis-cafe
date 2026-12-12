@@ -1,0 +1,1330 @@
+{
+  "meta": {
+    "sourceLabel": "Menu per Feb 2026",
+    "sourceDate": "2026-02",
+    "sourceNote": "Disalin dari foto menu di Google Maps, Februari 2026. Harga belum diverifikasi ulang oleh pemilik.",
+    "currency": "IDR",
+    "serviceFeePercent": 5
+  },
+  "labels": {
+    "khas-mandailing": {
+      "name": "Khas Mandailing"
+    }
+  },
+  "highlights": [
+    {
+      "id": "khas",
+      "label": "Khas Mandailing",
+      "category": "khas-mandailing",
+      "items": [
+        "daun-ubi-tumbuk",
+        "ikan-sale-balado",
+        "holat-gurame",
+        "sambal-tuk-tuk"
+      ]
+    },
+    {
+      "id": "paket",
+      "label": "Paket",
+      "category": "paket",
+      "items": [
+        "paket-3",
+        "paket-7",
+        "paket-10"
+      ]
+    },
+    {
+      "id": "nasi-mie",
+      "label": "Nasi & mie",
+      "category": "nasi-mie",
+      "items": [
+        "nasgor-batang-gadis"
+      ]
+    },
+    {
+      "id": "kopi",
+      "label": "Kopi",
+      "category": "kopi",
+      "items": [
+        "kopi-mandailing"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "khas-mandailing",
+      "name": "Khas Mandailing",
+      "sections": [
+        {
+          "id": "jajanan",
+          "name": "Jajanan khas Mandailing",
+          "display": "list",
+          "items": [
+            {
+              "id": "toge-panyabungan",
+              "name": "Toge Panyabungan",
+              "price": 30000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "kolak-dingin-kolding",
+              "name": "Kolak Dingin (Kolding)",
+              "price": 30000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "lupis-panyabungan",
+              "name": "Lupis Panyabungan",
+              "price": 20000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "cendol-panyabungan",
+              "name": "Cendol Panyabungan",
+              "price": 20000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "es-lengkong",
+              "name": "Es Lengkong",
+              "price": 20000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "lomang-1-batang",
+              "name": "Lomang 1 Batang",
+              "price": 85000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "lomang-sirup",
+              "name": "Lomang Sirup",
+              "price": 20000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "lomang-rendang",
+              "name": "Lomang Rendang",
+              "price": 30000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "katupek-pisang-goreng",
+              "name": "Katupek Pisang Goreng",
+              "price": 25000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "katupek-rendang",
+              "name": "Katupek Rendang",
+              "price": 30000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "kue-talam",
+              "name": "Kue Talam",
+              "price": 20000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "iced-cream-3-scoop",
+              "name": "Iced Cream 3 Scoop",
+              "price": 25000
+            }
+          ]
+        },
+        {
+          "id": "holat",
+          "name": "Holat",
+          "display": "list",
+          "items": [
+            {
+              "id": "holat-gurame",
+              "name": "Holat Gurame",
+              "price": 85000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "holat-ikan-mas",
+              "name": "Holat Ikan Mas",
+              "price": 55000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "holat-ikan-nila",
+              "name": "Holat Ikan Nila",
+              "price": 55000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "holat-daging",
+              "name": "Holat Daging",
+              "price": 55000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ikan-bakar-muara",
+          "name": "Ikan Bakar Muara Batanggadis",
+          "display": "list",
+          "items": [
+            {
+              "id": "ikan-bakar-bawal",
+              "name": "Ikan Bakar Bawal",
+              "price": 75000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "ikan-bakar-kakap-merah",
+              "name": "Ikan Bakar Kakap Merah",
+              "price": 75000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "ikan-bakar-kue",
+              "name": "Ikan Bakar Kue",
+              "price": 75000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "ikan-gurame-bakar",
+              "name": "Ikan Gurame Bakar",
+              "price": 75000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pilihan-sambal",
+          "name": "Pilihan sambal",
+          "display": "choices",
+          "items": [
+            {
+              "id": "pilihan-sambal-dabu-dabu",
+              "name": "Sambal Dabu-dabu",
+              "price": null
+            },
+            {
+              "id": "pilihan-sambal-colo-colo",
+              "name": "Sambal Colo-colo",
+              "price": null
+            },
+            {
+              "id": "pilihan-sambal-asam-bawang",
+              "name": "Sambal Asam Bawang",
+              "price": null
+            },
+            {
+              "id": "pilihan-sambal-kincung",
+              "name": "Sambal Kincung",
+              "price": null
+            },
+            {
+              "id": "pilihan-sambal-sinyar-nyar",
+              "name": "Sambal Sinyar-nyar",
+              "price": null
+            },
+            {
+              "id": "pilihan-sambal-terasi",
+              "name": "Sambal Terasi",
+              "price": null,
+              "needsConfirmation": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lauk-gulai",
+      "name": "Lauk & Gulai",
+      "sections": [
+        {
+          "id": "lauk-dan-gulai",
+          "name": "Lauk dan gulai",
+          "display": "list",
+          "items": [
+            {
+              "id": "gulai-ayam-kampung-mandailing",
+              "name": "Gulai Ayam Kampung Mandailing",
+              "price": 55000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "rendang-belut",
+              "name": "Rendang Belut",
+              "price": 40000
+            },
+            {
+              "id": "rendang-jengkol",
+              "name": "Rendang Jengkol",
+              "price": 25000
+            },
+            {
+              "id": "belut-sambal-balado",
+              "name": "Belut Sambal Balado",
+              "price": 40000
+            },
+            {
+              "id": "rendang-daging-2-potong",
+              "name": "Rendang Daging (2 potong)",
+              "price": 45000
+            },
+            {
+              "id": "dendeng-basah-2-potong",
+              "name": "Dendeng Basah (2 potong)",
+              "price": 45000
+            },
+            {
+              "id": "daging-bakar-sinyarnyar",
+              "name": "Daging Bakar Sinyarnyar",
+              "price": 45000
+            },
+            {
+              "id": "daging-bakar-padang-bolak",
+              "name": "Daging Bakar Padang Bolak",
+              "price": 45000
+            },
+            {
+              "id": "daging-balado-kentang",
+              "name": "Daging Balado Kentang",
+              "price": 45000
+            },
+            {
+              "id": "daun-ubi-tumbuk",
+              "name": "Daun Ubi Tumbuk",
+              "price": 20000
+            },
+            {
+              "id": "gulai-jantung-pisang",
+              "name": "Gulai Jantung Pisang",
+              "price": 25000
+            },
+            {
+              "id": "tauco-sayur",
+              "name": "Tauco Sayur",
+              "price": 25000
+            },
+            {
+              "id": "bolgang",
+              "name": "Bolgang",
+              "price": 20000
+            },
+            {
+              "id": "gulai-rebung",
+              "name": "Gulai Rebung",
+              "price": 25000
+            },
+            {
+              "id": "gulai-jelok",
+              "name": "Gulai Jelok",
+              "price": 20000
+            },
+            {
+              "id": "gulai-telor-ikan",
+              "name": "Gulai Telor Ikan",
+              "price": 35000
+            },
+            {
+              "id": "telur-dadar-mandailing-2-telor",
+              "name": "Telur Dadar Mandailing (2 telor)",
+              "price": 30000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "gulai-telur-bebek-2-telor",
+              "name": "Gulai Telur Bebek (2 telor)",
+              "price": 35000
+            },
+            {
+              "id": "sambal-teri-medan",
+              "name": "Sambal Teri Medan",
+              "price": 25000
+            },
+            {
+              "id": "sambal-pati",
+              "name": "Sambal Pati",
+              "price": 30000
+            },
+            {
+              "id": "sambal-pangkat",
+              "name": "Sambal Pangkat",
+              "price": 20000,
+              "needsConfirmation": true
+            },
+            {
+              "id": "sambal-tuk-tuk",
+              "name": "Sambal Tuk-tuk",
+              "price": 15000,
+              "needsConfirmation": true
+            }
+          ]
+        },
+        {
+          "id": "ikan-dan-sayur",
+          "name": "Ikan dan sayur",
+          "display": "list",
+          "items": [
+            {
+              "id": "gulai-ikan-mas",
+              "name": "Gulai Ikan Mas",
+              "price": 55000
+            },
+            {
+              "id": "ikan-asam-padeh",
+              "name": "Ikan Asam Padeh",
+              "price": 55000
+            },
+            {
+              "id": "ikan-mas-bakar-sinyaryar",
+              "name": "Ikan Mas Bakar Sinyaryar",
+              "price": 55000
+            },
+            {
+              "id": "ikan-mas-bakar-asam-bawang",
+              "name": "Ikan Mas Bakar Asam Bawang",
+              "price": 55000
+            },
+            {
+              "id": "ikan-mas-goreng-sambal-kincung",
+              "name": "Ikan Mas Goreng Sambal Kincung",
+              "price": 55000
+            },
+            {
+              "id": "ikan-mas-goreng-bawang-batak",
+              "name": "Ikan Mas Goreng Bawang Batak",
+              "price": 55000
+            },
+            {
+              "id": "arsik-ikan-mas",
+              "name": "Arsik Ikan Mas",
+              "price": 55000
+            },
+            {
+              "id": "gulai-ikan-mas-sale",
+              "name": "Gulai Ikan Mas Sale",
+              "price": 55000
+            },
+            {
+              "id": "gulai-sale-ikan-mujair",
+              "name": "Gulai Sale Ikan Mujair",
+              "price": 55000
+            },
+            {
+              "id": "gulai-kepala-kakap",
+              "name": "Gulai Kepala Kakap",
+              "price": 75000
+            },
+            {
+              "id": "asam-padeh-kepala-kakap",
+              "name": "Asam Padeh Kepala Kakap",
+              "price": 75000
+            },
+            {
+              "id": "gulai-ikan-tenggiri",
+              "name": "Gulai Ikan Tenggiri",
+              "price": 38000
+            },
+            {
+              "id": "asam-padeh-tenggiri",
+              "name": "Asam Padeh Tenggiri",
+              "price": 38000
+            },
+            {
+              "id": "tauco-ikan-tenggiri",
+              "name": "Tauco Ikan Tenggiri",
+              "price": 38000
+            },
+            {
+              "id": "tauco-udang",
+              "name": "Tauco Udang",
+              "price": 45000
+            },
+            {
+              "id": "gulai-udang",
+              "name": "Gulai Udang",
+              "price": 45000
+            },
+            {
+              "id": "tauco-ikan-mas",
+              "name": "Tauco Ikan Mas",
+              "price": 55000
+            },
+            {
+              "id": "gulai-ikan-sale",
+              "name": "Gulai Ikan Sale",
+              "price": 40000
+            },
+            {
+              "id": "ikan-sale-balado",
+              "name": "Ikan Sale Balado",
+              "price": 35000
+            },
+            {
+              "id": "jengkol-balado",
+              "name": "Jengkol Balado",
+              "price": 25000
+            },
+            {
+              "id": "petai-bakar",
+              "name": "Petai Bakar",
+              "price": 20000,
+              "needsConfirmation": true
+            },
+            {
+              "id": "terong-bakar",
+              "name": "Terong Bakar",
+              "price": 25000,
+              "needsConfirmation": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paket",
+      "name": "Paket",
+      "sections": [
+        {
+          "id": "paket-nusantara",
+          "name": "Paket menu Nusantara",
+          "display": "list",
+          "items": [
+            {
+              "id": "nasi-tempong-ikan-nila",
+              "name": "Nasi Tempong Ikan Nila",
+              "price": 55000
+            },
+            {
+              "id": "nasi-tempong-ayam",
+              "name": "Nasi Tempong Ayam",
+              "price": 40000
+            },
+            {
+              "id": "nasi-tempong-telur",
+              "name": "Nasi Tempong Telur",
+              "price": 25000
+            },
+            {
+              "id": "ayam-tangkap-aceh",
+              "name": "Ayam Tangkap Aceh",
+              "price": 40000
+            },
+            {
+              "id": "ayam-bakar-kecap",
+              "name": "Ayam Bakar Kecap",
+              "price": 40000
+            },
+            {
+              "id": "ayam-bakar-madu",
+              "name": "Ayam Bakar Madu",
+              "price": 40000
+            },
+            {
+              "id": "ayam-goreng-cabe-ijo",
+              "name": "Ayam Goreng Cabe Ijo",
+              "price": 40000
+            },
+            {
+              "id": "ayam-goreng-rica-rica",
+              "name": "Ayam Goreng Rica-rica",
+              "price": 40000
+            },
+            {
+              "id": "ayam-goreng-sambal-matah",
+              "name": "Ayam Goreng Sambal Matah",
+              "price": 40000
+            },
+            {
+              "id": "bebek-bakar-sambal-kecap",
+              "name": "Bebek Bakar Sambal Kecap",
+              "price": 45000
+            },
+            {
+              "id": "bebek-goreng-rica-rica",
+              "name": "Bebek Goreng Rica-rica",
+              "price": 55000
+            },
+            {
+              "id": "bebek-goreng-sambal-ijo",
+              "name": "Bebek Goreng Sambal Ijo",
+              "price": 55000
+            },
+            {
+              "id": "bebek-goreng-sambal-matah",
+              "name": "Bebek Goreng Sambal Matah",
+              "price": 55000
+            },
+            {
+              "id": "sop-sumsum-dengkul-sapi",
+              "name": "Sop Sumsum Dengkul Sapi",
+              "price": 95000
+            },
+            {
+              "id": "sop-ikan-kakap-merah",
+              "name": "Sop Ikan Kakap Merah",
+              "price": 85000
+            },
+            {
+              "id": "sop-ikan-gurame",
+              "name": "Sop Ikan Gurame",
+              "price": 85000
+            },
+            {
+              "id": "iga-bakar",
+              "name": "Iga Bakar",
+              "price": 85000
+            },
+            {
+              "id": "sop-iga",
+              "name": "Sop Iga",
+              "price": 85000
+            },
+            {
+              "id": "sop-buntut",
+              "name": "Sop Buntut",
+              "price": 125000
+            },
+            {
+              "id": "gurame-pecak",
+              "name": "Gurame Pecak",
+              "price": 75000
+            },
+            {
+              "id": "gurame-asam-manis",
+              "name": "Gurame Asam Manis",
+              "price": 85000,
+              "needsConfirmation": true
+            }
+          ]
+        },
+        {
+          "id": "paket-lengkap",
+          "name": "Paket 1–10",
+          "display": "cards",
+          "items": [
+            {
+              "id": "paket-1",
+              "name": "Paket 1",
+              "price": 55000,
+              "contents": [
+                "Nasi putih",
+                "Gulai ikan sale",
+                "Mie gomak",
+                "Ubi tumbuk",
+                "Sambal tuktuk",
+                "Kerupuk",
+                "Teh tawar",
+                "Mineral",
+                "Timun serut"
+              ]
+            },
+            {
+              "id": "paket-2",
+              "name": "Paket 2",
+              "price": 55000,
+              "contents": [
+                "Nasi putih",
+                "Tauco ikan mas",
+                "Mie gomak",
+                "Ubi tumbuk",
+                "Sambal tuktuk",
+                "Kerupuk",
+                "Mineral",
+                "Teh tong",
+                "Buah potong"
+              ]
+            },
+            {
+              "id": "paket-3",
+              "name": "Paket 3",
+              "price": 65000,
+              "contents": [
+                "Nasi putih",
+                "Gulai ayam kampung",
+                "Telor dadar Mandailing",
+                "Ubi tumbuk",
+                "Sambal tuktuk",
+                "Kerupuk",
+                "Mineral",
+                "Teh tong",
+                "Buah potong"
+              ]
+            },
+            {
+              "id": "paket-4",
+              "name": "Paket 4",
+              "price": 65000,
+              "contents": [
+                "Nasi putih",
+                "Ayam kampung balado",
+                "Gulai telur Mandailing",
+                "Sambal tuktuk",
+                "Kerupuk",
+                "Mineral",
+                "Teh tong",
+                "Es cendol"
+              ]
+            },
+            {
+              "id": "paket-5",
+              "name": "Paket 5",
+              "price": 75000,
+              "contents": [
+                "Nasi putih",
+                "Dendeng basah",
+                "Gulai ikan sale",
+                "Mie gomak",
+                "Ubi tumbuk",
+                "Sambal tuktuk",
+                "Kerupuk",
+                "Mineral",
+                "Teh tawar",
+                "Buah potong"
+              ]
+            },
+            {
+              "id": "paket-6",
+              "name": "Paket 6",
+              "price": 75000,
+              "contents": [
+                "Nasi putih",
+                "Rendang daging",
+                "Sale sambal",
+                "Mie gomak",
+                "Ubi tumbuk",
+                "Sambal tuktuk",
+                "Kerupuk",
+                "Mineral",
+                "Teh tong",
+                "Buah potong"
+              ]
+            },
+            {
+              "id": "paket-7",
+              "name": "Paket 7",
+              "price": 85000,
+              "contents": [
+                "Nasi putih",
+                "Gulai ayam kampung",
+                "Sambal teri Medan",
+                "Mie gomak",
+                "Terong bakar",
+                "Ubi tumbuk",
+                "Sambal tuktuk",
+                "Kerupuk",
+                "Mineral",
+                "Teh tong",
+                "Es cendol"
+              ]
+            },
+            {
+              "id": "paket-8",
+              "name": "Paket 8",
+              "price": 85000,
+              "contents": [
+                "Nasi putih",
+                "Dendeng cabe ijo",
+                "Sambal pati",
+                "Mie gomak",
+                "Terong bakar",
+                "Ubi tumbuk",
+                "Sambal tuktuk",
+                "Kerupuk",
+                "Mineral",
+                "Teh tong",
+                "Es cendol"
+              ]
+            },
+            {
+              "id": "paket-9",
+              "name": "Paket 9",
+              "price": 95000,
+              "contents": [
+                "Nasi putih",
+                "Rendang daging",
+                "Sale sambal",
+                "Mie gomak",
+                "Ubi tumbuk",
+                "Sambal tuktuk",
+                "Kerupuk",
+                "Mineral",
+                "Teh tong",
+                "Toge Panyabungan",
+                "Buah"
+              ]
+            },
+            {
+              "id": "paket-10",
+              "name": "Paket 10",
+              "price": 95000,
+              "contents": [
+                "Nasi putih",
+                "Gulai ayam kampung",
+                "Ikan mas sambal kincung",
+                "Mie gomak",
+                "Ubi tumbuk",
+                "Sambal tuktuk",
+                "Kerupuk",
+                "Mineral",
+                "Teh tong",
+                "Toge Panyabungan",
+                "Buah"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nasi-mie",
+      "name": "Nasi & Mie",
+      "sections": [
+        {
+          "id": "nasi-goreng",
+          "name": "Nasi goreng",
+          "display": "list",
+          "items": [
+            {
+              "id": "nasgor-padang-special",
+              "name": "Nasgor Padang Special",
+              "price": 40000
+            },
+            {
+              "id": "nasgor-batang-gadis",
+              "name": "Nasgor Batang Gadis",
+              "price": 25000
+            },
+            {
+              "id": "nasgor-kampoeng",
+              "name": "Nasgor Kampoeng",
+              "price": 35000
+            },
+            {
+              "id": "nasgor-teri-medan-pete",
+              "name": "Nasgor Teri Medan Pete",
+              "price": 35000
+            },
+            {
+              "id": "nasgor-ayam-kare",
+              "name": "Nasgor Ayam Kare",
+              "price": 30000
+            },
+            {
+              "id": "nasgor-kecombrang",
+              "name": "Nasgor Kecombrang",
+              "price": 30000
+            },
+            {
+              "id": "nasgor-daun-jeruk",
+              "name": "Nasgor Daun Jeruk",
+              "price": 30000
+            },
+            {
+              "id": "nasgor-rendang",
+              "name": "Nasgor Rendang",
+              "price": 35000
+            },
+            {
+              "id": "nasgor-bistik",
+              "name": "Nasgor Bistik",
+              "price": 35000
+            },
+            {
+              "id": "nasgor-iga",
+              "name": "Nasgor Iga",
+              "price": 50000
+            },
+            {
+              "id": "nasgor-bebek",
+              "name": "Nasgor Bebek",
+              "price": 40000
+            }
+          ]
+        },
+        {
+          "id": "rice-bowl",
+          "name": "Rice bowl",
+          "display": "list",
+          "items": [
+            {
+              "id": "rice-bowl-chicken-sambal-matah",
+              "name": "Rice Bowl Chicken Sambal Matah",
+              "price": 35000
+            },
+            {
+              "id": "rice-bowl-dori-sambal-matah",
+              "name": "Rice Bowl Dori Sambal Matah",
+              "price": 35000
+            },
+            {
+              "id": "rice-bowl-dori-asam-manis",
+              "name": "Rice Bowl Dori Asam Manis",
+              "price": 35000
+            },
+            {
+              "id": "rice-bowl-beef-curry",
+              "name": "Rice Bowl Beef Curry",
+              "price": 45000
+            },
+            {
+              "id": "rice-bowl-katsu-curry",
+              "name": "Rice Bowl Katsu Curry",
+              "price": 40000
+            }
+          ]
+        },
+        {
+          "id": "mie",
+          "name": "Mie",
+          "display": "list",
+          "items": [
+            {
+              "id": "indomie-bangladesh",
+              "name": "Indomie Bangladesh",
+              "price": 25000
+            },
+            {
+              "id": "mie-sop-special-plus-telur",
+              "name": "Mie Sop Special + Telur",
+              "price": 35000
+            },
+            {
+              "id": "mie-sop-daging",
+              "name": "Mie Sop Daging",
+              "price": 30000
+            },
+            {
+              "id": "mie-sop-ayam-kampung",
+              "name": "Mie Sop Ayam Kampung",
+              "price": 30000
+            },
+            {
+              "id": "lontong-sayur-mandailing",
+              "name": "Lontong Sayur Mandailing",
+              "price": 25000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "pocal",
+              "name": "Pocal",
+              "price": 25000
+            },
+            {
+              "id": "bihun-goreng-rebus",
+              "name": "Bihun Goreng / Rebus",
+              "price": 35000
+            },
+            {
+              "id": "soto-medan",
+              "name": "Soto Medan",
+              "price": 35000
+            },
+            {
+              "id": "mie-gomak",
+              "name": "Mie Gomak",
+              "price": 35000
+            },
+            {
+              "id": "mie-dokdok",
+              "name": "Mie Dokdok",
+              "price": 35000
+            },
+            {
+              "id": "kwetiau-goreng-rebus",
+              "name": "Kwetiau Goreng / Rebus",
+              "price": 35000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cemilan",
+      "name": "Cemilan",
+      "sections": [
+        {
+          "id": "roti-bakar",
+          "name": "Roti bakar",
+          "display": "list",
+          "items": [
+            {
+              "id": "roti-bakar-keju",
+              "name": "Roti Bakar Keju",
+              "price": 30000
+            },
+            {
+              "id": "roti-bakar-keju-coklat",
+              "name": "Roti Bakar Keju Coklat",
+              "price": 35000
+            },
+            {
+              "id": "roti-bakar-srikaya",
+              "name": "Roti Bakar Srikaya",
+              "price": 28000
+            },
+            {
+              "id": "roti-bakar-skippy-kacang",
+              "name": "Roti Bakar Skippy Kacang",
+              "price": 30000
+            },
+            {
+              "id": "roti-bakar-strawberry-keju",
+              "name": "Roti Bakar Strawberry Keju",
+              "price": 30000
+            },
+            {
+              "id": "roti-bakar-blueberry-keju",
+              "name": "Roti Bakar Blueberry Keju",
+              "price": 30000
+            },
+            {
+              "id": "roti-bakar-nutella-keju",
+              "name": "Roti Bakar Nutella Keju",
+              "price": 35000
+            },
+            {
+              "id": "roti-bakar-chocomaltine",
+              "name": "Roti Bakar Chocomaltine",
+              "price": 30000
+            },
+            {
+              "id": "roti-bakar-tape",
+              "name": "Roti Bakar Tape",
+              "price": 28000
+            },
+            {
+              "id": "roti-bakar-ice-cream",
+              "name": "Roti Bakar Ice Cream",
+              "price": 28000
+            },
+            {
+              "id": "roti-bakar-telur",
+              "name": "Roti Bakar Telur",
+              "price": 30000
+            }
+          ]
+        },
+        {
+          "id": "cemilan-lain",
+          "name": "Cemilan",
+          "display": "list",
+          "items": [
+            {
+              "id": "french-fries",
+              "name": "French Fries",
+              "price": 25000
+            },
+            {
+              "id": "tape-bakar-ice-cream",
+              "name": "Tape Bakar Ice Cream",
+              "price": 25000
+            },
+            {
+              "id": "pisang-goreng",
+              "name": "Pisang Goreng",
+              "price": 25000
+            },
+            {
+              "id": "singkong-goreng",
+              "name": "Singkong Goreng",
+              "price": 25000
+            },
+            {
+              "id": "singkong-goreng-keju",
+              "name": "Singkong Goreng Keju",
+              "price": 28000
+            },
+            {
+              "id": "bakwan-jagung-mandailing",
+              "name": "Bakwan Jagung Mandailing",
+              "price": 25000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "cheese-stick-finger-mozza",
+              "name": "Cheese Stick / Finger Mozza",
+              "price": 35000,
+              "needsConfirmation": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kopi",
+      "name": "Kopi",
+      "sections": [
+        {
+          "id": "kopi-sian-huta",
+          "name": "Kopi Sian Huta",
+          "display": "list",
+          "items": [
+            {
+              "id": "kopi-susu-medan",
+              "name": "Kopi Susu Medan",
+              "price": 25000
+            },
+            {
+              "id": "kopi-takar",
+              "name": "Kopi Takar",
+              "price": 25000
+            },
+            {
+              "id": "kopi-tulang",
+              "name": "Kopi Tulang",
+              "price": 25000
+            },
+            {
+              "id": "kopi-sipirok",
+              "name": "Kopi Sipirok",
+              "price": 25000
+            },
+            {
+              "id": "kopi-mandailing",
+              "name": "Kopi Mandailing",
+              "price": 25000,
+              "labels": [
+                "khas-mandailing"
+              ]
+            },
+            {
+              "id": "kopi-lintong",
+              "name": "Kopi Lintong",
+              "price": 25000
+            },
+            {
+              "id": "kopi-sidikalang",
+              "name": "Kopi Sidikalang",
+              "price": 25000
+            },
+            {
+              "id": "kopi-aceh-gayo",
+              "name": "Kopi Aceh Gayo",
+              "price": 25000,
+              "needsConfirmation": true
+            }
+          ]
+        },
+        {
+          "id": "signature-coffee",
+          "name": "Signature coffee",
+          "display": "list",
+          "items": [
+            {
+              "id": "espresso",
+              "name": "Espresso",
+              "price": 25000
+            },
+            {
+              "id": "americano",
+              "name": "Americano",
+              "price": 25000
+            },
+            {
+              "id": "long-black",
+              "name": "Long Black",
+              "price": 25000
+            },
+            {
+              "id": "cappucino",
+              "name": "Cappucino",
+              "price": 28000
+            },
+            {
+              "id": "coffee-latte",
+              "name": "Coffee Latte",
+              "price": 28000
+            },
+            {
+              "id": "caramel-machiato",
+              "name": "Caramel Machiato",
+              "price": 30000
+            },
+            {
+              "id": "avocado-coffee",
+              "name": "Avocado Coffee",
+              "price": 28000
+            },
+            {
+              "id": "affogato",
+              "name": "Affogato",
+              "price": 25000
+            },
+            {
+              "id": "mocaccino",
+              "name": "Mocaccino",
+              "price": 28000
+            },
+            {
+              "id": "v60",
+              "name": "V60",
+              "price": 25000
+            },
+            {
+              "id": "japanese-v60",
+              "name": "Japanese V60",
+              "price": 27000
+            },
+            {
+              "id": "vietnam-drip",
+              "name": "Vietnam Drip",
+              "price": 25000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teh-non-kopi",
+      "name": "Teh & Non Kopi",
+      "sections": [
+        {
+          "id": "teh",
+          "name": "Teh",
+          "display": "list",
+          "items": [
+            {
+              "id": "mineral-water",
+              "name": "Mineral Water",
+              "price": 10000
+            },
+            {
+              "id": "teh-tawar",
+              "name": "Teh Tawar",
+              "price": 6000
+            },
+            {
+              "id": "teh-manis",
+              "name": "Teh Manis",
+              "price": 12000
+            },
+            {
+              "id": "teh-serai",
+              "name": "Teh Serai",
+              "price": 25000
+            },
+            {
+              "id": "teh-tarik",
+              "name": "Teh Tarik",
+              "price": 27000
+            },
+            {
+              "id": "lemon-tea",
+              "name": "Lemon Tea",
+              "price": 28000
+            },
+            {
+              "id": "orange-tea",
+              "name": "Orange Tea",
+              "price": 25000
+            },
+            {
+              "id": "lychee-tea",
+              "name": "Lychee Tea",
+              "price": 25000
+            },
+            {
+              "id": "thai-tea",
+              "name": "Thai Tea",
+              "price": 28000
+            },
+            {
+              "id": "green-tea",
+              "name": "Green Tea",
+              "price": 27000
+            },
+            {
+              "id": "teh-susu-telur-tst",
+              "name": "Teh Susu Telur (TST)",
+              "price": 28000
+            }
+          ]
+        },
+        {
+          "id": "non-coffee",
+          "name": "Non coffee",
+          "display": "list",
+          "items": [
+            {
+              "id": "matcha-latte",
+              "name": "Matcha Latte",
+              "price": 30000
+            },
+            {
+              "id": "taro-latte",
+              "name": "Taro Latte",
+              "price": 28000
+            },
+            {
+              "id": "chocolate",
+              "name": "Chocolate",
+              "price": 28000
+            },
+            {
+              "id": "red-velvet",
+              "name": "Red Velvet",
+              "price": 28000
+            },
+            {
+              "id": "charcoal",
+              "name": "Charcoal",
+              "price": 28000
+            },
+            {
+              "id": "cookies-and-cream",
+              "name": "Cookies and Cream",
+              "price": 28000
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "Batanggadis Resto & Cafe",
+  "shortName": "Batang Gadis",
+  "wordmark": "BATANG GADIS",
+  "tagline": "Satu tempat untuk makan, nongki, kerja, dan karaoke.",
+  "areaLabel": "Cibubur",
+  "address": {
+    "street": "Jl. Masjid At Taqwa No. RT 001/001, RT.003/RW.007",
+    "village": "Jatirangga",
+    "district": "Kec. Jatisampurna",
+    "city": "Kota Bekasi",
+    "region": "Jawa Barat",
+    "postalCode": "17434",
+    "country": "ID",
+    "needsVerification": true
+  },
+  "phone": {
+    "display": "0853-5388-9465",
+    "e164": "+6285353889465",
+    "whatsapp": "6285353889465"
+  },
+  "instagram": {
+    "handle": "batanggadis_cibubur",
+    "url": "https://instagram.com/batanggadis_cibubur"
+  },
+  "timezone": "Asia/Jakarta",
+  "utcOffsetMinutes": 420,
+  "hours": [
+    { "day": 1, "open": "10:00", "close": "22:00" },
+    { "day": 2, "open": "10:00", "close": "22:00" },
+    { "day": 3, "open": "10:00", "close": "22:00" },
+    { "day": 4, "open": "10:00", "close": "22:00" },
+    { "day": 5, "open": "10:00", "close": "23:00" },
+    { "day": 6, "open": "10:00", "close": "23:00" },
+    { "day": 0, "open": "10:00", "close": "22:00" }
+  ],
+  "reservation": {
+    "lastSlotBeforeCloseMinutes": 60,
+    "slotIntervalMinutes": 30,
+    "minLeadMinutes": 30,
+    "partySizes": ["2", "4", "6", "8+"],
+    "purposes": ["Makan", "Nongki", "Kerja", "Karaoke"]
+  },
+  "priceRange": "Rp25.000–100.000",
+  "priceRangeNote": "per orang",
+  "serviceFeePercent": 5,
+  "servesCuisine": ["Masakan Mandailing", "Masakan Indonesia", "Kopi"],
+  "diningOptions": ["Makan di tempat", "Bawa pulang"],
+  "coffeeName": "Kopi Sian Huta"
+}

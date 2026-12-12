@@ -1,0 +1,70 @@
+{
+  "source": "Google Maps",
+  "collected": "Desember 2026",
+  "note": "Kutipan verbatim dari ulasan publik Google Maps, diberikan pemilik. Rating bintang 5 untuk semua ulasan ini dikonfirmasi pemilik (Des 2026). Ulasan yang terpotong di Google diakhiri '…' — jangan menambah atau mengubah kata. Nama ditulis nama depan + inisial.",
+  "items": [
+    {
+      "id": "akhmad",
+      "name": "Akhmad T.",
+      "badge": "Local Guide",
+      "text": "Baru coba langsung puas sama rasa masakan, pelayanannya juga ramah KK nya udah cantik ramah lagi, tempat bersih. Untuk harga buat saya ga terlalu mahal untuk ukuran resto, kapan\" lagi pengen coba menu lain.",
+      "rating": 5
+    },
+    {
+      "id": "ratna",
+      "name": "Ratna S.",
+      "badge": "Local Guide",
+      "text": "siang ini makan bareng tetangga ber 7 pesen berbagai menu dan enaak semuuuuuanya. cocok untuk lidah jawa seperti saya ini. Harganya terjangkau. dari pisang goreng singkong ke menu utama sampai kolak rasanya the best dah👍 bakalan balik ini mah …",
+      "rating": 5
+    },
+    {
+      "id": "anthoni",
+      "name": "Anthoni P.",
+      "badge": "Local Guide",
+      "text": "Kl kesini bisa lupa pulang, krn teman yg bawa, krn makanan sesuai selera lidah, krn musik ngundang kita nyanyi dan lupa kl blm habis 1 album lagunya",
+      "rating": 5
+    },
+    {
+      "id": "annisah",
+      "name": "Annisah A.",
+      "badge": null,
+      "text": "Makanan nya enak sekali. Harga agak pricey tetapi sesuai dgn rasa dan porsinya ok. Makanan halak hita sampai makanan umum indonesia ada. Coffe jg enak. Parkiran lumayan luas muat bnyk mobil, ada musholla. Ada ruangan ber ac dan di …",
+      "rating": 5
+    },
+    {
+      "id": "lukman",
+      "name": "Lukman A.",
+      "badge": "Local Guide",
+      "text": "Ada kafenya, dan ada juga ruangan privat yang bisa disewa, ber-AC + bisa karaoke. Menu makanannya lumayan enak. Ada lemang (ketan santen yang dibakar dalam batang bambu).",
+      "scores": [
+        {
+          "label": "Makanan",
+          "value": 4
+        },
+        {
+          "label": "Layanan",
+          "value": 4
+        },
+        {
+          "label": "Suasana",
+          "value": 4
+        }
+      ],
+      "rating": 5
+    },
+    {
+      "id": "ika",
+      "name": "Ika S.",
+      "badge": null,
+      "text": "Makanan nya enak2🥰🥰 Saya yang orang perantauan, jadi berasa lagi di kampung halaman🥰🥰 …",
+      "rating": 5
+    },
+    {
+      "id": "divia",
+      "name": "Divia L.",
+      "badge": "Local Guide",
+      "text": "tempatnya luas banget, ada yang konsep cafe cantik dan ada yang bagian resto. Parkiran luas …",
+      "rating": 5
+    }
+  ]
+}

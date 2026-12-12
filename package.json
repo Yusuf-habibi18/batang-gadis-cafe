@@ -1,0 +1,27 @@
+{
+  "name": "batang-gadis-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Website resmi Batanggadis Resto & Cafe, Cibubur.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test \"tests/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.7",
+    "@fontsource-variable/cormorant": "5.3.1",
+    "@fontsource/pt-sans": "5.3.1",
+    "astro": "7.5.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,42 @@
+---
+/**
+ * Logo Batang Gadis (lihat src/lib/brand.ts): file asli bila ada, selain itu
+ * gambar ulang sementara.
+ */
+import { Image } from 'astro:assets';
+import { logo, logoIsOriginal } from '../lib/brand';
+
+interface Props {
+  size: number;
+  class?: string;
+  eager?: boolean;
+}
+const { size, class: className, eager = false } = Astro.props;
+
+---
+
+{
+  logo && (
+    <span class:list={['brandmark', !logoIsOriginal && 'brandmark--redraw', className]} style={`--bm:${size}px`}>
+      <Image src={logo} alt="" width={size * 2} densities={[1, 2]} loading={eager ? 'eager' : 'lazy'} />
+    </span>
+  )
+}
+
+<style>
+  .brandmark {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--bm);
+    height: var(--bm);
+    border-radius: 50%;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 0 0 1.5px var(--line-strong);
+  }
+  .brandmark img { width: 112%; height: 112%; max-width: none; object-fit: contain; }
+  /* Gambar logo sudah transparan: tampil tanpa lingkaran putih. */
+  .brandmark--redraw { border-radius: 0; background: none; overflow: visible; box-shadow: none; }
+  .brandmark--redraw img { width: 122%; height: 122%; transition: filter 350ms ease; }
+</style>

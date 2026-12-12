@@ -1,0 +1,112 @@
+---
+/**
+ * Layar pembuka. Foto sumber hanya ±512 px, jadi suasana layar penuh datang dari
+ * latar yang sengaja buram; foto tajam tampil di depan dengan ukuran terbatas.
+ */
+import { Picture } from 'astro:assets';
+import Button from './Button.astro';
+import { business } from '../lib/business';
+import { foto, pic } from '../lib/foto';
+---
+
+<section id="beranda" class="hero on-dark" aria-labelledby="page-title">
+  <div class="hero__bg" aria-hidden="true">
+    <Picture src={foto('latar-hero')} alt="" loading="eager" formats={['webp']} quality={70} class="hero__bgimg" />
+  </div>
+
+  <div class="container hero__in">
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--gold hero__a" style="--i:0">Warisan Mandailing &amp; Tabagsel</p>
+      <h1 id="page-title">
+        <span class="ln"><span style="--i:0">Cita Rasa</span></span>
+        <span class="ln"><span style="--i:1">yang <em>Membawa</em></span></span>
+        <span class="ln"><span style="--i:2"><em>Pulang.</em></span></span>
+      </h1>
+      <p class="hero__lead hero__a" style="--i:3">
+        Hangatnya dapur tepi sungai di Tapanuli Selatan, kini di {business.areaLabel} — untuk makan bersama keluarga, kopi sore, dan pertemuan yang berarti.
+      </p>
+      <div class="hero__cta hero__a" style="--i:4">
+        <Button href="#menu" size="lg" data-magnet>Lihat menu</Button>
+        <Button href="#kontak" variant="outline-light" size="lg">Rencanakan kunjungan</Button>
+      </div>
+      <p class="hero__cap hero__cap--hp hero__a" style="--i:5" aria-hidden="true">Meja khas Tabagsel · foto ilustrasi</p>
+    </div>
+
+    <div class="hero__art">
+      <svg class="hero__motif" viewBox="0 0 400 400" fill="none" stroke="#C6A15B" aria-hidden="true">
+        <path d="M200 6l194 194-194 194L6 200z" />
+        <path d="M200 40l160 160-160 160L40 200z" stroke-dasharray="2 7" />
+        <path d="M200 74l126 126-126 126L74 200z" />
+        {[0, 90, 180, 270].map((r) => <path d="M200 6l17 17-17 17-17-17z" transform={`rotate(${r} 200 200)`} fill="#C6A15B" fill-opacity=".35" />)}
+      </svg>
+      <figure class="hero__main">
+        <div class="ph"><Picture src={foto('hero')} alt="Ikan bakar, daun ubi tumbuk, sambal, dan nasi hangat di meja kayu (ilustrasi)" loading="eager" fetchpriority="high" {...pic} /></div>
+      </figure>
+      <div class="hero__inset" aria-hidden="true">
+        <div class="ph"><Picture src={foto('sambal-tuktuk')} alt="" loading="eager" {...pic} /></div>
+      </div>
+      <p class="hero__cap hero__a" style="--i:6">Meja khas Tabagsel · foto ilustrasi</p>
+    </div>
+  </div>
+
+  <a class="hero__scroll hero__a" style="--i:7" href="#cerita"><span class="hero__line" aria-hidden="true"></span>Gulir untuk menjelajah</a>
+</section>
+
+<style>
+  .hero { position: relative; display: flex; flex-direction: column; min-height: 100svh; overflow: clip; background: #1d1713; color: var(--cream); }
+  .hero__bg { position: absolute; inset: 0; }
+  .hero__bg :global(.hero__bgimg) { width: 100%; height: 100%; object-fit: cover; }
+  .hero__bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(29 23 19 / 0.94) 0%, rgb(29 23 19 / 0.78) 45%, rgb(29 23 19 / 0.5) 100%), linear-gradient(0deg, rgb(29 23 19 / 0.85), transparent 45%); }
+  .hero__in { position: relative; flex: 1; display: flex; flex-direction: column; padding-top: calc(var(--header-h) + var(--s4)); padding-bottom: var(--s16); }
+  .hero .eyebrow--gold { color: var(--gold); }
+  .hero__copy { position: relative; z-index: 2; display: grid; gap: var(--s5); justify-items: start; margin-top: calc(var(--s10) * -1); }
+  h1 { font-size: clamp(2.5rem, 14vw, 4.25rem); line-height: 0.98; font-weight: 500; letter-spacing: -0.02em; text-shadow: 0 2px 30px rgb(29 23 19 / 0.55); }
+  h1 em { color: #e9c98f; }
+  .ln { display: block; white-space: nowrap; overflow: clip; overflow-clip-margin: 0.05em; padding-block: 0.06em 0.16em; margin-bottom: -0.2em; }
+  .ln > span { display: block; }
+  .hero__lead { max-width: 44ch; font-size: 1.0625rem; line-height: 1.65; color: var(--sand); }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: var(--s3); }
+
+  .hero__art { position: relative; order: -1; margin: calc((var(--header-h) + var(--s4)) * -1) calc(var(--gutter) * -1) 0; }
+  .hero__main { margin: 0; }
+  .hero__main .ph { aspect-ratio: 1; max-height: max(230px, 100svh - 470px); background: none; mask-image: linear-gradient(#000 62%, transparent); }
+  .hero__main .ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(29 23 19 / 0.8) 0%, transparent 50%), linear-gradient(180deg, rgb(29 23 19 / 0.8), transparent 34%); }
+  .hero__motif, .hero__inset, .hero__cap { display: none; }
+  .hero__cap--hp { display: block; font-size: 0.75rem; color: var(--sand); }
+  .hero__scroll { position: absolute; left: var(--gutter); bottom: var(--s4); z-index: 2; display: none; align-items: center; gap: var(--s3); min-height: 44px; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sand); text-decoration: none; }
+  .hero__scroll:hover { color: var(--cream); }
+  .hero__line { position: relative; width: 1px; height: 44px; overflow: clip; background: rgb(232 213 181 / 0.3); }
+  .hero__line::after { content: ''; position: absolute; inset: 0; background: var(--gold); }
+
+  @media (min-width: 900px) {
+    .hero__in { display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; padding-block: calc(var(--header-h) + var(--s6)) var(--s20); }
+    .hero__copy { grid-column: 1 / 8; grid-row: 1; margin: 0; gap: var(--s6); }
+    h1 { font-size: clamp(3.75rem, min(8vw, 13svh), 7.75rem); }
+    .hero__art { grid-column: 6 / 13; grid-row: 1; order: 0; margin: 0; }
+    .hero__main .ph { aspect-ratio: 5 / 4; max-height: calc(100svh - var(--header-h) - 180px); border-radius: var(--radius); mask-image: none; }
+    .hero__main .ph::after { background: linear-gradient(90deg, rgb(29 23 19 / 0.82) 0%, rgb(29 23 19 / 0.2) 42%, transparent 60%); }
+    .hero__motif { display: block; position: absolute; width: 74%; right: -22%; top: -20%; opacity: 0.5; }
+    .hero__inset { display: block; position: absolute; right: -24px; bottom: -44px; width: 30%; padding: 6px; background: var(--cream); box-shadow: 0 24px 50px -20px rgb(0 0 0 / 0.7); }
+    .hero__inset .ph { aspect-ratio: 4 / 3; }
+    .hero__cap--hp { display: none; }
+    .hero__art .hero__cap { display: block; position: absolute; left: 34%; top: calc(100% + 12px); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--sand); }
+    .hero__scroll { display: inline-flex; left: max(var(--gutter), calc((100% - var(--container)) / 2)); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ln > span { animation: ln 1200ms var(--e-out) both; animation-delay: calc(250ms + var(--i) * 130ms); }
+    .hero__a { animation: rise 1000ms var(--e-out) both; animation-delay: calc(300ms + var(--i) * 120ms); }
+    .hero__main .ph { animation: curtain 1500ms var(--e-inout) 100ms both; }
+    .hero__main :global(.img) { animation: slow 16s ease-out both; }
+    .hero__inset { animation: rise 1100ms var(--e-out) 1200ms both; }
+    .hero__bg :global(.hero__bgimg) { animation: slow 20s ease-out both; }
+    .hero__motif { animation: spin 140s linear infinite; }
+    .hero__line::after { animation: drop 2.4s var(--e-inout) infinite; }
+    @keyframes ln { from { transform: translateY(115%) rotate(2deg); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+    @keyframes curtain { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+    @keyframes slow { from { transform: scale(1.16); } to { transform: scale(1.02); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes drop { from { transform: translateY(-101%); } to { transform: translateY(101%); } }
+  }
+</style>
