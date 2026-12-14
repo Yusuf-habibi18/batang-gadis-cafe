@@ -1,7 +1,8 @@
 ---
 /**
  * Panggung menu: satu hidangan, satu suasana. Berpindah dengan panah di tepi, geser di mana saja
- * dalam kotak (jari, tetikus, touchpad), klik piringnya, atau papan ketik; warna panggung ikut berubah.
+ * dalam kotak (jari, tetikus, touchpad), klik piringnya, gambar kecil di bawah, atau papan ketik;
+ * warna panggung ikut berubah dan garis progres menunjukkan posisinya.
  * Data di lib/sajian.ts (narasi + visual) dan menu.json (nama + harga).
  * Tanpa JavaScript: semua hidangan tampil berurutan ke bawah.
  */
@@ -103,6 +104,18 @@ const besar = (n: string, lebar: number) => {
       ))}
     </ol>
 
+    <div class="container pg__bawah">
+      <p class="pg__no" aria-hidden="true"><b data-no>01</b><span>/</span><span data-jml>{String(sajian.length).padStart(2, '0')}</span></p>
+      <span class="pg__prog" aria-hidden="true"><i data-prog style={`transform:scaleX(${1 / sajian.length})`}></i></span>
+      <div class="pg__kecil" role="group" aria-label="Pilih hidangan">
+        {sajian.map((s, i) => (
+          <button type="button" class="pg__tb" data-pilih={i} aria-label={s.nama} aria-current={i === 0 ? 'true' : undefined} style={`--tb:${s.tema.bg}`}>
+            <Picture src={potongan(s.foto)} alt="" formats={['avif', 'webp']} fallbackFormat="png" quality={70} widths={[112]} sizes="56px" draggable="false" />
+          </button>
+        ))}
+      </div>
+    </div>
+
     <button type="button" class="pg__ke pg__ke--kiri" data-ke="-1" aria-label="Hidangan sebelumnya"><Icon name="arrow-left" size={22} /></button>
     <button type="button" class="pg__ke pg__ke--kanan" data-ke="1" aria-label="Hidangan berikutnya"><Icon name="arrow" size={22} /></button>
     <p class="visually-hidden" aria-live="polite" data-kabar></p>
@@ -178,12 +191,33 @@ const besar = (n: string, lebar: number) => {
     .pg__ke--kanan:hover { translate: 3px 0; }
   }
 
+  /* ---------- Gambar kecil & progres ---------- */
+  .pg__bawah { position: relative; z-index: 2; display: none; grid-template-columns: auto 1fr; align-items: center; gap: var(--s3) var(--s4); padding-bottom: var(--s5); }
+  .pg__no { display: flex; gap: 6px; align-items: baseline; margin: 0; font-family: var(--font-display); font-size: 1.125rem; line-height: 1; font-variant-numeric: lining-nums tabular-nums; color: var(--soft); }
+  .pg__no b { font-size: 1.5rem; font-weight: 600; color: var(--ink); }
+  .pg__prog { display: block; height: 2px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--ink) 22%, transparent); }
+  .pg__prog i { display: block; height: 100%; background: var(--ink); transform-origin: left; transition: transform 700ms var(--e-out); }
+  .pg__kecil { grid-column: 1 / -1; display: flex; gap: var(--s2); justify-content: center; }
+  .pg__tb { position: relative; display: grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 5px; border-radius: 50%; background: var(--tb); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent); opacity: 0.72; transition: opacity 300ms ease, translate 400ms var(--e-out), box-shadow 300ms ease; }
+  .pg__tb :global(picture) { display: contents; }
+  .pg__tb :global(img) { width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; user-select: none; }
+  .pg__tb:hover { opacity: 1; translate: 0 -3px; }
+  .pg__tb[aria-current='true'] { opacity: 1; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }
+  .pg__tb[hidden] { display: none; }
+  @media (min-width: 760px) {
+    .pg__bawah { grid-template-columns: auto minmax(80px, 1fr) auto; gap: var(--s5); padding-bottom: clamp(16px, 3svh, 32px); }
+    .pg__kecil { grid-column: auto; gap: var(--s3); }
+    .pg__tb { width: 56px; height: 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pg__prog i, .pg__tb { transition: none; } }
+
   /* ---------- Dengan JavaScript: hidangan ditumpuk, satu yang tampil ---------- */
   :global(.js) .pg__kat { display: flex; }
   :global(.js) .pg__ke { display: grid; }
+  :global(.js) .pg__bawah { display: grid; }
   :global(.js) .pg { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
   .pg__kat { touch-action: pan-x pan-y; }
-  :global(.js) .pg__list { display: grid; flex: 1; padding-bottom: var(--s6); }
+  :global(.js) .pg__list { display: grid; flex: 1; padding-bottom: var(--s4); }
   :global(.js) .ds__img { cursor: pointer; }
   :global(.js) .ds { grid-area: 1 / 1; visibility: hidden; background: none; }
   :global(.js) .ds.is-on, :global(.js) .ds.is-out { visibility: visible; }
@@ -202,7 +236,7 @@ const besar = (n: string, lebar: number) => {
     .pg__kat { margin: 0; padding: 0; gap: var(--s6); overflow: visible; }
     .ds { grid-template-columns: 5fr 7fr; grid-template-rows: auto; align-items: center; align-content: center; gap: var(--s6); padding-block: var(--s4); }
     /* Tinggi ikut lebar layar juga, supaya di tablet tegak piring tidak mengambang jauh dari bayangannya */
-    .ds__art { --tinggi: clamp(250px, min(100svh - 290px, 44vw), 600px); order: 0; width: 100%; height: var(--tinggi); }
+    .ds__art { --tinggi: clamp(240px, min(100svh - 360px, 42vw), 580px); order: 0; width: 100%; height: var(--tinggi); }
     .ds__plate { width: var(--w); max-width: none; }
     .ds__plate :global(.ds__img) { max-height: var(--tinggi); }
     .bh { width: var(--s); }
@@ -301,6 +335,10 @@ const besar = (n: string, lebar: number) => {
   const arrows = [...pg.querySelectorAll<HTMLButtonElement>('[data-ke]')];
   const filters = [...pg.querySelectorAll<HTMLButtonElement>('[data-kel]')];
   const kabar = pg.querySelector<HTMLElement>('[data-kabar]')!;
+  const kecil = [...pg.querySelectorAll<HTMLButtonElement>('[data-pilih]')];
+  const no = pg.querySelector<HTMLElement>('[data-no]')!;
+  const jml = pg.querySelector<HTMLElement>('[data-jml]')!;
+  const prog = pg.querySelector<HTMLElement>('[data-prog]')!;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   // ---------- Satu sumber keadaan
@@ -316,6 +354,16 @@ const besar = (n: string, lebar: number) => {
     pg.style.setProperty('--n', String(turn));
     arrows.forEach((a) => (a.disabled = order.length < 2));
     slides.forEach((s, i) => (s.inert = i !== on));
+    // Gambar kecil & progres mengikuti kelompok yang dipilih
+    const ke = order.indexOf(on);
+    kecil.forEach((k, i) => {
+      k.hidden = !order.includes(i);
+      if (i === on) k.setAttribute('aria-current', 'true');
+      else k.removeAttribute('aria-current');
+    });
+    no.textContent = String(Math.max(ke, 0) + 1).padStart(2, '0');
+    jml.textContent = String(order.length).padStart(2, '0');
+    prog.style.transform = `scaleX(${(Math.max(ke, 0) + 1) / order.length})`;
   };
 
   /** Warna lama bertahan sebagai latar, warna baru menyebar di atasnya. */
@@ -390,6 +438,14 @@ const besar = (n: string, lebar: number) => {
     step(d);
   });
 
+  // ---------- Gambar kecil: langsung ke hidangan itu, arah sesuai letaknya
+  kecil.forEach((k, i) =>
+    k.addEventListener('click', () => {
+      touched = true;
+      go(i, order.indexOf(i) > order.indexOf(on) ? 1 : -1, true);
+    }),
+  );
+
   // ---------- Kelompok
   filters.forEach((f) =>
     f.addEventListener('click', () => {
@@ -397,8 +453,9 @@ const besar = (n: string, lebar: number) => {
       filters.forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
       const kel = f.dataset.kel!;
       order = slides.flatMap((s, i) => (!kel || s.dataset.kelSlide === kel ? [i] : []));
-      if (order.includes(on)) paint();
-      else go(order[0], order[0] > on ? 1 : -1, true);
+      paint();
+      if (order.includes(on)) return;
+      go(order[0], order[0] > on ? 1 : -1, true);
     }),
   );
 

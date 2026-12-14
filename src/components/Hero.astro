@@ -2,12 +2,23 @@
 /**
  * Layar pembuka: meja makan dilihat lewat lensa. Latar (foto yang sama dengan `hero`) sengaja
  * lepas fokus, hidangan di depan tajam, uap digambar langsung. Saat digulir kamera mendekat
- * ke meja lalu layar berikutnya menutupnya. Belum ada rekaman asli, jadi tidak memakai video.
+ * ke meja lalu layar berikutnya menutupnya.
+ *
+ * Video latar (opsional): taruh dua berkas MP4 tanpa suara di public/video/ (layar lebar 1920x1080 dan
+ * HP 720x1280, 8 sampai 15 detik, ujungnya menyambung), simpan satu bingkainya sebagai poster di
+ * src/assets/photos/beranda/, lalu isi VIDEO di bawah. Video dimuat setelah halaman selesai dimuat,
+ * tidak diputar saat "kurangi gerakan" atau mode hemat data (poster saja), dan berhenti saat hero tertutup.
+ * Gunakan hanya rekaman Batang Gadis sendiri atau video berlisensi; label `ket` tampil di pojok bawah.
  */
 import { Picture } from 'astro:assets';
 import Button from './Button.astro';
 import { business } from '../lib/business';
 import { foto, potongan } from '../lib/foto';
+import { jalur } from '../lib/jalur';
+
+/** Contoh: { besar: '/video/hero-1080.mp4', hp: '/video/hero-hp.mp4', poster: 'poster-hero', ket: 'Video ilustrasi' } */
+type Video = { besar: string; hp: string; poster: string; ket: string };
+const VIDEO = { besar: '/video/hero-dapur-1080.mp4', hp: '/video/hero-dapur-hp.mp4', poster: 'poster-hero-video', ket: 'Video ilustrasi' } as Video | null;
 
 // Urut dari belakang ke depan. z = kedalaman (0 jauh, 1 dekat) untuk paralaks.
 const meja = [
@@ -20,7 +31,8 @@ const meja = [
 
 <section class="hero on-dark" aria-labelledby="page-title" data-hero>
   <div class="hero__bg" aria-hidden="true" data-bg>
-    <Picture src={foto('latar-hero')} alt="" loading="eager" formats={['avif', 'webp']} quality={78} widths={[720, 1440]} sizes="(max-width: 899px) 150vw, 100vw" class="hero__bgimg" />
+    <Picture src={foto(VIDEO?.poster ?? 'latar-hero')} alt="" loading="eager" formats={['avif', 'webp']} quality={78} widths={[720, 1440]} sizes="(max-width: 899px) 150vw, 100vw" class="hero__bgimg" />
+    {VIDEO && <video class="hero__vid" data-vid data-besar={jalur(VIDEO.besar)} data-hp={jalur(VIDEO.hp)} muted loop playsinline preload="none" disablepictureinpicture disableRemotePlayback tabindex="-1"></video>}
   </div>
 
   <div class="hero__meja" role="img" aria-label="Ikan sale balado, holat, daun ubi tumbuk, dan sambal tuk-tuk di atas meja (ilustrasi)">
@@ -49,7 +61,8 @@ const meja = [
         <Button href="#kontak" variant="outline-light" size="lg">Rencanakan kunjungan</Button>
       </div>
     </div>
-    <p class="hero__cap hero__a" style="--i:2">Foto ilustrasi</p>
+    <p class="hero__cap hero__a" style="--i:2">{VIDEO ? VIDEO.ket : 'Foto ilustrasi'}</p>
+    <div class="hero__gulir" data-gulir><a class="hero__a" href="#cerita" style="--i:3"><span>Gulir</span><i aria-hidden="true"></i><span class="visually-hidden"> ke cerita Batang Gadis</span></a></div>
   </div>
   <span class="hero__tirai" data-tirai aria-hidden="true"></span>
 </section>
@@ -58,6 +71,19 @@ const meja = [
   .hero { position: sticky; top: 0; height: 100svh; min-height: 600px; overflow: clip; background: #17110d; color: var(--cream); }
   .hero__bg { position: absolute; inset: -4%; }
   .hero__bg :global(.hero__bgimg) { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
+  /* Video di atas posternya; baru tampil setelah benar-benar berputar, jadi tidak pernah berkedip hitam */
+  .hero__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; opacity: 0; transition: opacity 1600ms ease; }
+  .hero__vid.is-main { opacity: 1; }
+  /* Rona hangat tipis supaya rekaman apa pun menyatu dengan warna situs */
+  .hero__bg:has(.hero__vid)::after { content: ''; position: absolute; inset: 0; background: rgb(120 62 26 / 0.18); mix-blend-mode: multiply; }
+  /* Dengan video: gelapnya dikurangi supaya rekamannya terlihat; sisi teks tetap cukup gelap */
+  .hero:has(.hero__vid)::before { background:
+    linear-gradient(180deg, rgb(23 17 13 / 0.6), transparent 22%),
+    linear-gradient(90deg, rgb(23 17 13 / 0.82) 0%, rgb(23 17 13 / 0.5) 34%, rgb(23 17 13 / 0.08) 66%, transparent 100%),
+    linear-gradient(0deg, rgb(23 17 13 / 0.7), transparent 40%); }
+  @media (max-width: 899px) {
+    .hero:has(.hero__vid)::before { background: linear-gradient(0deg, #17110d 16%, rgb(23 17 13 / 0.7) 32%, rgb(23 17 13 / 0.15) 52%, transparent 66%), linear-gradient(180deg, rgb(23 17 13 / 0.7), rgb(23 17 13 / 0.2) 26%, transparent 40%); }
+  }
   /* Pencahayaan: gelap di sisi teks, hangat di meja */
   .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background:
     linear-gradient(180deg, rgb(23 17 13 / 0.72), transparent 26%),
@@ -71,18 +97,29 @@ const meja = [
   /* Lapisan sendiri supaya guliran hanya menggeser, tidak menggambar ulang */
   .hero__bg, .sj { will-change: translate, scale; }
   .ln, .hero__b { will-change: translate; }
-  h1 { font-size: clamp(2.75rem, 13.4vw, 5.5rem); line-height: 0.9; font-weight: 500; letter-spacing: -0.035em; text-shadow: 0 4px 40px rgb(23 17 13 / 0.6); }
-  h1 em { font-weight: 400; color: #e9c98f; }
+  h1 { font-size: clamp(2.375rem, 10.8vw, 4.25rem); line-height: 0.95; font-weight: 500; letter-spacing: -0.025em; color: #f3ebdf; text-shadow: 0 2px 24px rgb(23 17 13 / 0.55); }
+  h1 em { font-weight: 400; color: #d9b878; }
   .ln { display: block; overflow: clip; overflow-clip-margin: 0.06em; padding-block: 0.06em 0.2em; margin-bottom: -0.16em; }
   .ln > span { display: block; }
   .hero__b { display: grid; gap: var(--s5); justify-items: start; }
-  .hero__lead { max-width: 40ch; font-size: 1.0625rem; line-height: 1.6; color: var(--sand); }
+  .hero__lead { max-width: 40ch; font-size: 1.0625rem; line-height: 1.6; color: #e2d3bb; }
   .hero__cta { display: flex; flex-wrap: wrap; gap: var(--s3); }
   .hero__cap { position: absolute; right: var(--gutter); bottom: 10px; font-size: 0.75rem; color: var(--sand); text-shadow: 0 1px 4px #17110d; }
 
+  /* Penanda gulir: muncul paling akhir, hilang begitu halaman digulir */
+  .hero__gulir { position: absolute; right: var(--gutter); bottom: 2px; }
+  .hero__gulir a { display: flex; align-items: center; gap: 10px; min-height: 28px; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sand); text-decoration: none; text-shadow: 0 1px 4px #17110d; }
+  .hero__gulir a:hover { color: var(--cream); }
+  .hero__gulir i { position: relative; display: block; width: 1px; height: 20px; overflow: hidden; background: rgb(232 213 181 / 0.3); }
+  .hero__gulir i::after { content: ''; position: absolute; left: 0; top: 0; width: 1px; height: 45%; background: #e9c98f; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__gulir i::after { animation: tetes 2.2s var(--e-inout) 2s infinite; }
+    @keyframes tetes { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(230%); } }
+  }
+
   /* ---------- Meja ---------- */
   /* HP & tablet tegak: susunan sama dengan laptop, semua hidangan utuh di dalam layar (judul di atas, hidangan menyentuh judul, teks dan tombol di bawah) */
-  .hero__meja { --u: min(1vw, 0.47svh); --v: var(--u); position: absolute; z-index: 2; left: 50%; top: calc(var(--header-h) + 4.5svh + min(23vw, 14svh)); width: calc(100 * var(--u)); height: calc(88 * var(--u)); margin-left: calc(-50 * var(--u)); }
+  .hero__meja { --u: min(0.88vw, 0.42svh); --v: var(--u); position: absolute; z-index: 2; left: 50%; top: calc(var(--header-h) + 4.5svh + min(23vw, 14svh)); width: calc(100 * var(--u)); height: calc(88 * var(--u)); margin-left: calc(-50 * var(--u)); }
   .sj { position: absolute; width: calc(var(--w) * var(--u)); }
   .sj__m { position: relative; }
   .sj :global(picture) { display: contents; }
@@ -97,13 +134,13 @@ const meja = [
   .hero__uap.is-hidup { opacity: 1; }
 
   /* HP tinggi: jarak tegak antarpiring dilonggarkan supaya layarnya terisi */
-  @media (max-aspect-ratio: 1/2) { .hero__meja { --v: min(1.25vw, 0.56svh); } }
-  @media (min-width: 600px) and (max-width: 899px) { .hero__meja { --u: min(0.94vw, 0.56svh); } }
+  @media (max-aspect-ratio: 1/2) { .hero__meja { --v: min(1.1vw, 0.5svh); } }
+  @media (min-width: 600px) and (max-width: 899px) { .hero__meja { --u: min(0.8vw, 0.48svh); } }
   @media (max-width: 899px) {
     /* Gelap di bawah untuk teks; letaknya di belakang piring, jadi hidangannya tetap terang */
     .hero::before { background: linear-gradient(0deg, #17110d 20%, rgb(23 17 13 / 0.82) 34%, rgb(23 17 13 / 0.4) 50%, transparent 68%), linear-gradient(180deg, rgb(23 17 13 / 0.8), rgb(23 17 13 / 0.35) 30%, transparent 46%), linear-gradient(90deg, rgb(23 17 13 / 0.55), transparent 70%); }
     .hero__in { justify-content: space-between; padding-bottom: 34px; }
-    .hero__lead { font-size: 1rem; line-height: 1.5; }
+    .hero__lead { font-size: 0.9375rem; line-height: 1.55; }
     .hero__b { gap: var(--s4); width: 100%; }
     .hero__cap { right: auto; left: var(--gutter); bottom: 9px; }
   }
@@ -114,11 +151,15 @@ const meja = [
   }
 
   @media (min-width: 900px) {
-    .hero__in { padding-top: calc(var(--header-h) + 5svh); padding-bottom: 8svh; justify-content: space-between; }
-    h1 { font-size: clamp(4.5rem, min(10.4vw, 19svh), 12rem); }
-    .hero__b { width: min(40%, 460px); }
+    /* Judul, teks, dan tombol satu kelompok di kiri bawah; bagian atas dibiarkan untuk video */
+    .hero__in { padding-top: calc(var(--header-h) + 5svh); padding-bottom: 9svh; justify-content: flex-end; gap: clamp(20px, 3.2svh, 32px); }
+    h1 { font-size: clamp(3.5rem, min(5.6vw, 11svh), 7rem); }
+    .hero__b { width: min(40%, 440px); }
+    .hero__lead { font-size: 1rem; line-height: 1.6; }
     .hero__cap { right: auto; left: max(var(--gutter), (100% - var(--container)) / 2); bottom: 2.6svh; }
-    .hero__meja { --u: min(1vw, 1.72svh); left: auto; top: auto; right: 0; bottom: 0; margin: 0; width: calc(66 * var(--u)); height: calc(40 * var(--u)); }
+    .hero__gulir { right: auto; left: calc(max(var(--gutter), (100% - var(--container)) / 2) + 120px); bottom: calc(2.6svh - 10px); }
+    .hero__gulir i { height: 34px; }
+    .hero__meja { --u: min(0.8vw, 1.36svh); left: auto; top: auto; right: 0; bottom: 0; margin: 0; width: calc(66 * var(--u)); height: calc(40 * var(--u)); }
     .sj--0 { --w: 27; top: auto; left: calc(1 * var(--u)); bottom: calc(13 * var(--u)); }
     .sj--1 { --w: 34; top: auto; left: calc(27 * var(--u)); bottom: calc(11 * var(--u)); }
     .sj--2 { --w: 47; top: auto; left: calc(7 * var(--u)); bottom: calc(-4 * var(--u)); }
@@ -126,7 +167,7 @@ const meja = [
     .hero__uap { top: auto; bottom: calc(12 * var(--u)); height: calc(36 * var(--u)); }
   }
 
-  @media (min-width: 900px) and (max-width: 1199px) { .hero__meja { --u: min(0.94vw, 1.5svh); } .hero__b { width: 31%; } }
+  @media (min-width: 900px) and (max-width: 1199px) { .hero__meja { --u: min(0.84vw, 1.3svh); } .hero__b { width: 31%; } }
 
   /* ---------- Pembukaan: cahaya, meja ditata, lalu judul ---------- */
   @media (prefers-reduced-motion: no-preference) {
@@ -148,11 +189,33 @@ const meja = [
   const hero = document.querySelector<HTMLElement>('[data-hero]')!;
   pasangUap(hero.querySelector('canvas')!);
 
+  // ---------- Video latar (bila diisi): dimuat setelah halaman siap supaya tidak memperlambat tampilan pertama
+  const vid = hero.querySelector<HTMLVideoElement>('[data-vid]');
+  const hemat = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  let vidJalan = false;
+  if (vid && !tenang.matches && !hemat) {
+    const mulai = () => {
+      vid.src = matchMedia('(max-width: 899px)').matches ? vid.dataset.hp! : vid.dataset.besar!;
+      vid.addEventListener('playing', () => vid.classList.add('is-main'), { once: true });
+      vidJalan = true;
+      vid.play().catch(() => (vidJalan = false)); // diblokir browser: poster tetap tampil
+    };
+    if (document.readyState === 'complete') mulai();
+    else addEventListener('load', mulai, { once: true });
+    // Tab disembunyikan: berhenti, hemat baterai
+    document.addEventListener('visibilitychange', () => {
+      if (!vidJalan) return;
+      if (document.hidden) vid.pause();
+      else if (hero.style.visibility !== 'hidden') vid.play().catch(() => {});
+    });
+  }
+
   // Gaya dipasang langsung ke elemen yang bergerak. (Variabel CSS di induk memaksa browser
   // menghitung ulang gaya seluruh isi hero di setiap gambar.)
   const satu = (q: string) => hero.querySelector<HTMLElement>(q)!;
   const bg = satu('[data-bg]');
   const isi = satu('[data-isi-hero]');
+  const gulir = satu('[data-gulir]');
   const tirai = satu('[data-tirai]');
   const piring = [...hero.querySelectorAll<HTMLElement>('[data-z]')].map((el) => ({ el, z: Number(el.dataset.z) }));
   const baris = [...hero.querySelectorAll<HTMLElement>('[data-baris]')].map((el) => ({ el, d: Number(el.dataset.baris) }));
@@ -169,6 +232,8 @@ const meja = [
     for (const { el, d } of baris) el.style.translate = `${p * d}vw 0`;
     isi.style.translate = `0 ${p * -60}px`;
     isi.style.opacity = String(Math.max(0, 1 - p * 1.6));
+    gulir.style.opacity = String(Math.max(0, 1 - p * 8));
+    gulir.style.visibility = p > 0.12 ? 'hidden' : '';
     tirai.style.opacity = String(p * 0.75);
   };
 
@@ -178,7 +243,12 @@ const meja = [
       () => jepit(scrollY / hero.offsetHeight),
       (v) => {
         p = v;
-        hero.style.visibility = p > 0.995 ? 'hidden' : '';
+        const tutup = p > 0.995;
+        if (vid && vidJalan && tutup !== (hero.style.visibility === 'hidden')) {
+          if (tutup) vid.pause();
+          else vid.play().catch(() => {});
+        }
+        hero.style.visibility = tutup ? 'hidden' : '';
         gambar();
       },
       0.2,
