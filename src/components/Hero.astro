@@ -58,11 +58,10 @@ const meja = [
       </p>
       <div class="hero__cta hero__a" style="--i:1">
         <Button href="#menu" size="lg" data-magnet>Lihat menu</Button>
-        <Button href="#kontak" variant="outline-light" size="lg">Rencanakan kunjungan</Button>
       </div>
     </div>
     <p class="hero__cap hero__a" style="--i:2">{VIDEO ? VIDEO.ket : 'Foto ilustrasi'}</p>
-    <div class="hero__gulir" data-gulir><a class="hero__a" href="#cerita" style="--i:3"><span>Gulir</span><i aria-hidden="true"></i><span class="visually-hidden"> ke cerita Batang Gadis</span></a></div>
+    <div class="hero__gulir" data-gulir><a class="hero__a" href="#cerita" style="--i:3"><i aria-hidden="true"></i><span>Gulir</span><span class="visually-hidden"> ke cerita Batang Gadis</span></a></div>
   </div>
   <span class="hero__tirai" data-tirai aria-hidden="true"></span>
 </section>
@@ -103,7 +102,6 @@ const meja = [
   .ln > span { display: block; }
   .hero__b { display: grid; gap: var(--s5); justify-items: start; }
   .hero__lead { max-width: 40ch; font-size: 1.0625rem; line-height: 1.6; color: #e2d3bb; }
-  .hero__cta { display: flex; flex-wrap: wrap; gap: var(--s3); }
   .hero__cap { position: absolute; right: var(--gutter); bottom: 10px; font-size: 0.75rem; color: var(--sand); text-shadow: 0 1px 4px #17110d; }
 
   /* Penanda gulir: muncul paling akhir, hilang begitu halaman digulir */
@@ -134,31 +132,35 @@ const meja = [
   .hero__uap.is-hidup { opacity: 1; }
 
   /* HP tinggi: jarak tegak antarpiring dilonggarkan supaya layarnya terisi */
-  @media (max-aspect-ratio: 1/2) { .hero__meja { --v: min(1.1vw, 0.5svh); } }
-  @media (min-width: 600px) and (max-width: 899px) { .hero__meja { --u: min(0.8vw, 0.48svh); } }
+  @media (max-aspect-ratio: 1/2) { .hero__meja { --v: min(1.1vw, 0.5svh); margin-top: 2.5svh; } }
   @media (max-width: 899px) {
     /* Gelap di bawah untuk teks; letaknya di belakang piring, jadi hidangannya tetap terang */
     .hero::before { background: linear-gradient(0deg, #17110d 20%, rgb(23 17 13 / 0.82) 34%, rgb(23 17 13 / 0.4) 50%, transparent 68%), linear-gradient(180deg, rgb(23 17 13 / 0.8), rgb(23 17 13 / 0.35) 30%, transparent 46%), linear-gradient(90deg, rgb(23 17 13 / 0.55), transparent 70%); }
-    .hero__in { justify-content: space-between; padding-bottom: 34px; }
+    .hero__in { justify-content: space-between; padding-bottom: 50px; }
     .hero__lead { font-size: 0.9375rem; line-height: 1.55; }
     .hero__b { gap: var(--s4); width: 100%; }
     .hero__cap { right: auto; left: var(--gutter); bottom: 9px; }
   }
-  /* Dua tombol sejajar seperti di laptop */
-  @media (max-width: 479px) {
-    .hero__cta { flex-wrap: nowrap; gap: var(--s2); width: 100%; }
-    .hero__cta :global(.btn) { flex: 1 1 auto; padding-inline: 10px; font-size: 0.75rem; letter-spacing: 0.02em; white-space: nowrap; }
+  /* Tablet tegak: huruf dan hidangan lebih besar supaya layarnya terisi */
+  @media (min-width: 600px) and (max-width: 899px) {
+    h1 { font-size: min(10.4vw, 7.6svh); }
+    .hero__lead { font-size: 1.1875rem; }
+    .hero__meja { --u: min(0.88vw, 0.56svh); margin-top: 2svh; }
+    .hero__cap { font-size: 0.8125rem; }
   }
-
   @media (min-width: 900px) {
     /* Judul, teks, dan tombol satu kelompok di kiri bawah; bagian atas dibiarkan untuk video */
-    .hero__in { padding-top: calc(var(--header-h) + 5svh); padding-bottom: 9svh; justify-content: flex-end; gap: clamp(20px, 3.2svh, 32px); }
+    .hero__in { padding-top: calc(var(--header-h) + 5svh); padding-bottom: 13svh; justify-content: flex-end; gap: clamp(18px, 2.8svh, 28px); }
     h1 { font-size: clamp(3.5rem, min(5.6vw, 11svh), 7rem); }
-    .hero__b { width: min(40%, 440px); }
-    .hero__lead { font-size: 1rem; line-height: 1.6; }
-    .hero__cap { right: auto; left: max(var(--gutter), (100% - var(--container)) / 2); bottom: 2.6svh; }
-    .hero__gulir { right: auto; left: calc(max(var(--gutter), (100% - var(--container)) / 2) + 120px); bottom: calc(2.6svh - 10px); }
-    .hero__gulir i { height: 34px; }
+    .ln + .ln { padding-left: 0.42em; } /* baris kedua menjorok, seperti judul majalah */
+    .hero__b { width: min(40%, 460px); }
+    .hero__lead { font-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.25rem); line-height: 1.55; text-wrap: pretty; }
+    /* Baris kaki: penanda gulir di kiri, keterangan video menyusul di garis yang sama */
+    .hero__gulir, .hero__cap { right: auto; bottom: 3.4svh; height: 32px; display: flex; align-items: center; font-size: 0.8125rem; line-height: 1; }
+    .hero__gulir { left: max(var(--gutter), (100% - var(--container)) / 2); }
+    .hero__gulir a { min-height: 32px; font-size: 0.75rem; }
+    .hero__gulir i { height: 32px; }
+    .hero__cap { left: calc(max(var(--gutter), (100% - var(--container)) / 2) + 108px); opacity: 0.85; }
     .hero__meja { --u: min(0.8vw, 1.36svh); left: auto; top: auto; right: 0; bottom: 0; margin: 0; width: calc(66 * var(--u)); height: calc(40 * var(--u)); }
     .sj--0 { --w: 27; top: auto; left: calc(1 * var(--u)); bottom: calc(13 * var(--u)); }
     .sj--1 { --w: 34; top: auto; left: calc(27 * var(--u)); bottom: calc(11 * var(--u)); }
@@ -167,7 +169,7 @@ const meja = [
     .hero__uap { top: auto; bottom: calc(12 * var(--u)); height: calc(36 * var(--u)); }
   }
 
-  @media (min-width: 900px) and (max-width: 1199px) { .hero__meja { --u: min(0.84vw, 1.3svh); } .hero__b { width: 31%; } }
+  @media (min-width: 900px) and (max-width: 1199px) { .hero__meja { --u: min(0.84vw, 1.3svh); } .hero__b { width: 37%; } }
 
   /* ---------- Pembukaan: cahaya, meja ditata, lalu judul ---------- */
   @media (prefers-reduced-motion: no-preference) {
